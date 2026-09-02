@@ -1,0 +1,50 @@
+[
+  {
+    "id": "201",
+    "name": "Coastal Fitness Studio",
+    "location": "Alicante, Spain",
+    "price": "€180,000",
+    "sector": "Health & Fitness",
+    "summary": "Modern boutique gym with 450 active members and strong recurring revenue."
+  },
+  {
+    "id": "202",
+    "name": "Sunrise Bakery",
+    "location": "Murcia, Spain",
+    "price": "€95,000",
+    "sector": "Food & Retail",
+    "summary": "Family-run bakery with daily footfall and wholesale café contracts."
+  },
+  {
+    "id": "203",
+    "name": "TechHive Repairs",
+    "location": "Valencia, Spain",
+    "price": "€120,000",
+    "sector": "Technology Services",
+    "summary": "IT repair and device service shop with corporate maintenance agreements."
+  },
+  {
+    "id": "204",
+    "name": "Blue Horizon Tours",
+    "location": "Torrevieja, Spain",
+    "price": "€210,000",
+    "sector": "Tourism",
+    "summary": "Boat tour and coastal excursion business with seasonal peak demand."
+  },
+  {
+    "id": "205",
+    "name": "Urban Cuts Barbers",
+    "location": "Cartagena, Spain",
+    "price": "€75,000",
+    "sector": "Health & Beauty",
+    "summary": "High‑traffic barbershop with 3 chairs and strong walk‑in flow."
+  },
+  {
+    "id": "206",
+    "name": "Bright Minds Nursery",
+    "location": "Elche, Spain",
+    "price": "€260,000",
+    "sector": "Education",
+    "summary": "Licensed nursery with 40‑child capacity and a long waiting list."
+  }
+]

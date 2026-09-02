@@ -1,0 +1,44 @@
+import { NextResponse } from "next/server";
+
+export async function GET(req: Request) {
+  const { searchParams } = new URL(req.url);
+  const query = searchParams.get("q")?.toLowerCase() || "";
+
+  // Mock data — replace with DB queries later
+  const users = [
+    { id: 1, name: "John Smith", type: "Borrower" },
+    { id: 2, name: "BlueWave Finance", type: "Lender" },
+  ];
+
+  const applications = [
+    { id: 3, borrower: "BlueWave Logistics", amount: "€75,000" },
+    { id: 14, borrower: "GreenTech Solutions", amount: "€120,000" },
+  ];
+
+  const messages = [
+    { id: 1, from: "John Smith" },
+    { id: 2, from: "BlueWave Logistics" },
+  ];
+
+  const documents = [
+    { id: 1, name: "Payslip", owner: "John Smith" },
+    { id: 2, name: "Business Registration", owner: "BlueWave Finance" },
+  ];
+
+  // Filter logic
+  const filter = (items: any[], fields: string[]) =>
+    items.filter((item) =>
+      fields.some((field) =>
+        item[field]?.toLowerCase().includes(query)
+      )
+    );
+
+  const results = {
+    users: filter(users, ["name", "type"]),
+    applications: filter(applications, ["borrower", "amount"]),
+    messages: filter(messages, ["from"]),
+    documents: filter(documents, ["name", "owner"]),
+  };
+
+  return NextResponse.json(results);
+}

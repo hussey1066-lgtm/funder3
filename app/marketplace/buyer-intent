@@ -1,0 +1,246 @@
+"use client";
+
+import { useState } from "react";
+
+export default function BuyerIntentMatch() {
+  const [intent, setIntent] = useState({
+    type: "", // business or property
+    sector: "",
+    propertyType: "",
+    transactionType: "",
+    budget: "",
+    finance: "",
+    financeAmount: "",
+    location: "",
+    risk: "",
+  });
+
+  const listings = [
+    {
+      id: "cafe-madrid",
+      name: "Café Madrid",
+      type: "business",
+      sector: "Hospitality",
+      price: 250000,
+      location: "London",
+      risk: "Low",
+    },
+    {
+      id: "fresh-bites",
+      name: "Fresh Bites Deli",
+      type: "business",
+      sector: "Food",
+      price: 180000,
+      location: "Manchester",
+      risk: "Medium",
+    },
+    {
+      id: "office-unit-12",
+      name: "Office Unit 12",
+      type: "property",
+      propertyType: "Commercial",
+      transactionType: "Buy",
+      price: 320000,
+      location: "Birmingham",
+      risk: "Low",
+    },
+    {
+      id: "residential-flat-9",
+      name: "Residential Flat 9",
+      type: "property",
+      propertyType: "Residential",
+      transactionType: "Rent",
+      price: 1200,
+      location: "London",
+      risk: "Low",
+    },
+  ];
+
+  function score(listing) {
+    let s = 0;
+
+    if (intent.type && intent.type === listing.type) s += 20;
+
+    if (listing.type === "business" && intent.sector && intent.sector === listing.sector)
+      s += 20;
+
+    if (listing.type === "property" && intent.propertyType && intent.propertyType === listing.propertyType)
+      s += 20;
+
+    if (listing.type === "property" && intent.transactionType && intent.transactionType === listing.transactionType)
+      s += 20;
+
+    if (intent.budget && Number(intent.budget) >= listing.price) s += 20;
+
+    if (intent.location && intent.location === listing.location) s += 10;
+
+    if (intent.risk && intent.risk === listing.risk) s += 10;
+
+    if (intent.finance === "yes" && intent.financeAmount) {
+      const total = Number(intent.financeAmount) + Number(intent.budget || 0);
+      if (total >= listing.price) s += 20;
+    }
+
+    return s;
+  }
+
+  const matches = listings
+    .map((l) => ({ ...l, score: score(l) }))
+    .sort((a, b) => b.score - a.score);
+
+  return (
+    <main className="max-w-7xl mx-auto py-20 px-6 space-y-20">
+      <header className="text-center space-y-4">
+        <h1 className="text-5xl font-bold">Buyer Intent Match Engine</h1>
+        <p className="text-gray-600 text-lg">
+          Tell us what you're looking for — Funder finds the perfect match.
+        </p>
+      </header>
+
+      {/* BUYER INTENT FORM */}
+      <section className="p-10 border rounded-xl bg-white shadow space-y-8">
+        <h2 className="text-2xl font-bold">What Are You Looking For?</h2>
+
+        <select
+          className="w-full border rounded-xl p-4 text-lg"
+          value={intent.type}
+          onChange={(e) => setIntent({ ...intent, type: e.target.value })}
+        >
+          <option value="">Select Type</option>
+          <option value="business">Business</option>
+          <option value="property">Property</option>
+        </select>
+
+        {intent.type === "business" && (
+          <input
+            className="w-full border rounded-xl p-4 text-lg"
+            placeholder="Business Sector (e.g., Hospitality)"
+            value={intent.sector}
+            onChange={(e) => setIntent({ ...intent, sector: e.target.value })}
+          />
+        )}
+
+        {intent.type === "property" && (
+          <>
+            <select
+              className="w-full border rounded-xl p-4 text-lg"
+              value={intent.propertyType}
+              onChange={(e) =>
+                setIntent({ ...intent, propertyType: e.target.value })
+              }
+            >
+              <option value="">Property Type</option>
+              <option value="Commercial">Commercial</option>
+              <option value="Residential">Residential</option>
+            </select>
+
+            <select
+              className="w-full border rounded-xl p-4 text-lg"
+              value={intent.transactionType}
+              onChange={(e) =>
+                setIntent({ ...intent, transactionType: e.target.value })
+              }
+            >
+              <option value="">Buy or Rent</option>
+              <option value="Buy">Buy</option>
+              <option value="Rent">Rent</option>
+            </select>
+          </>
+        )}
+
+        <input
+          className="w-full border rounded-xl p-4 text-lg"
+          placeholder="Budget (£)"
+          value={intent.budget}
+          onChange={(e) => setIntent({ ...intent, budget: e.target.value })}
+        />
+
+        <select
+          className="w-full border rounded-xl p-4 text-lg"
+          value={intent.finance}
+          onChange={(e) => setIntent({ ...intent, finance: e.target.value })}
+        >
+          <option value="">Will you need finance?</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+
+        {intent.finance === "yes" && (
+          <input
+            className="w-full border rounded-xl p-4 text-lg"
+            placeholder="Finance Amount (£)"
+            value={intent.financeAmount}
+            onChange={(e) =>
+              setIntent({ ...intent, financeAmount: e.target.value })
+            }
+          />
+        )}
+
+        <input
+          className="w-full border rounded-xl p-4 text-lg"
+          placeholder="Preferred Location"
+          value={intent.location}
+          onChange={(e) => setIntent({ ...intent, location: e.target.value })}
+        />
+
+        <select
+          className="w-full border rounded-xl p-4 text-lg"
+          value={intent.risk}
+          onChange={(e) => setIntent({ ...intent, risk: e.target.value })}
+        >
+          <option value="">Risk Preference</option>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+      </section>
+
+      {/* MATCH RESULTS */}
+      <section className="space-y-10">
+        <h2 className="text-2xl font-bold">Your Matches</h2>
+
+        {matches.map((m) => (
+          <div
+            key={m.id}
+            className="p-8 border rounded-xl bg-white shadow space-y-4"
+          >
+            <div className="flex justify-between">
+              <h3 className="text-3xl font-bold">{m.name}</h3>
+              <span className="text-3xl font-bold text-blue-600">
+                {m.score}%
+              </span>
+            </div>
+
+            <p className="text-gray-700">{m.location}</p>
+            <p className="text-gray-700">
+              {m.type === "business"
+                ? `Sector: ${m.sector}`
+                : `${m.propertyType} • ${m.transactionType}`}
+            </p>
+
+            <p className="text-gray-800 font-semibold">
+              £{m.price.toLocaleString()}
+            </p>
+
+            <a
+              href={`/deal-room/${m.id}/dashboard`}
+              className="block mt-4 px-6 py-3 bg-blue-600 text-white rounded-xl text-center font-semibold hover:bg-blue-700 transition"
+            >
+              Open Deal Room
+            </a>
+          </div>
+        ))}
+      </section>
+
+      {/* AI SUMMARY */}
+      <section className="p-10 border rounded-xl bg-white shadow space-y-4">
+        <h2 className="text-2xl font-bold">AI Match Summary</h2>
+        <p className="text-gray-800 text-lg leading-relaxed">
+          Your intent profile has been matched across business and property
+          listings. Budget, sector/property type, finance availability, and risk
+          preference strongly influence match scoring.
+        </p>
+      </section>
+    </main>
+  );
+}

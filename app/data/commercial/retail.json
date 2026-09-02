@@ -1,0 +1,14 @@
+[
+  {
+    "title": "High Street Retail Unit",
+    "description": "Prime high‑street shop with heavy foot traffic.",
+    "location": "Manchester City Centre",
+    "price": "£2,500 / month"
+  },
+  {
+    "title": "Shopping Mall Kiosk",
+    "description": "Compact kiosk ideal for boutique retail.",
+    "location": "Liverpool One",
+    "price": "£1,200 / month"
+  }
+]

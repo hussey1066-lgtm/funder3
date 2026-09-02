@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Logistics Warehouse",
+    "description": "Large warehouse with loading bays and secure yard.",
+    "location": "Leeds Industrial Estate",
+    "price": "£6,200 / month"
+  },
+  {
+    "title": "Manufacturing Unit",
+    "description": "Heavy‑use industrial unit with reinforced flooring.",
+    "location": "Sheffield Manufacturing Park",
+    "price": "£8,900 / month"
+  }
+]

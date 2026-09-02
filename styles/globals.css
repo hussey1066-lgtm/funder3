@@ -1,0 +1,156 @@
+/* -----------------------------------------
+   HOMEPAGE CORE ANIMATIONS
+------------------------------------------*/
+
+/* Hero fade-in */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobile-hero {
+  animation: fadeInUp 1s ease forwards;
+}
+
+/* AI bubble slide-in (desktop) */
+@keyframes bubbleSlide {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ai-bubble {
+  animation: bubbleSlide 0.9s ease forwards;
+}
+
+/* -----------------------------------------
+   HOMEPAGE STRUCTURE
+------------------------------------------*/
+
+.homepage-fullscreen {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.bg-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+}
+
+.content {
+  position: relative;
+  z-index: 10;
+}
+
+/* -----------------------------------------
+   AI OPTION FLOAT-IN ANIMATION
+------------------------------------------*/
+
+.ai-option {
+  opacity: 0;
+  transform: translateX(40px);
+  animation: floatInRight 0.6s ease forwards;
+}
+
+.ai-option:nth-child(1) { animation-delay: 0.1s; }
+.ai-option:nth-child(2) { animation-delay: 0.2s; }
+.ai-option:nth-child(3) { animation-delay: 0.3s; }
+.ai-option:nth-child(4) { animation-delay: 0.4s; }
+.ai-option:nth-child(5) { animation-delay: 0.5s; }
+.ai-option:nth-child(6) { animation-delay: 0.6s; }
+.ai-option:nth-child(7) { animation-delay: 0.7s; }
+.ai-option:nth-child(8) { animation-delay: 0.8s; }
+
+@keyframes floatInRight {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* -----------------------------------------
+   MOBILE RESPONSIVE FIXES
+------------------------------------------*/
+
+@media (max-width: 640px) {
+  main {
+    padding: 1.5rem;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+
+  section h2 {
+    font-size: 2.2rem;
+    line-height: 1.2;
+  }
+
+  section p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .ai-option {
+    padding: 14px 18px;
+    font-size: 1rem;
+  }
+
+  .bg-white {
+    padding: 1.25rem !important;
+  }
+
+  .max-w-xl {
+    max-width: 100% !important;
+  }
+
+  .text-lg {
+    font-size: 1.05rem;
+  }
+
+  .text-gray-200 {
+    font-size: 1rem;
+  }
+}
+
+/* -----------------------------------------
+   MOBILE AI BUBBLE SLIDE-IN
+------------------------------------------*/
+
+@media (max-width: 640px) {
+  .ai-bubble {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: aiSlideIn 0.6s ease forwards;
+    animation-delay: 0.2s;
+  }
+}
+
+@keyframes aiSlideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Modern Office Suite",
+    "description": "Fully serviced office with meeting rooms and reception.",
+    "location": "London Canary Wharf",
+    "price": "£4,800 / month"
+  },
+  {
+    "title": "Co‑Working Space",
+    "description": "Flexible desks and private pods for startups.",
+    "location": "Birmingham Tech Quarter",
+    "price": "£350 / desk"
+  }
+]

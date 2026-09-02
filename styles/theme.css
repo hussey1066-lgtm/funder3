@@ -1,0 +1,13 @@
+/* Light theme (default) */
+:root {
+    --theme-bg: var(--background);
+    --theme-surface: var(--surface);
+    --theme-text: var(--grey-900);
+}
+
+/* Dark theme (future toggle) */
+[data-theme="dark"] {
+    --theme-bg: var(--grey-900);
+    --theme-surface: var(--grey-800);
+    --theme-text: var(--grey-100);
+}

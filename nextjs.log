@@ -1,0 +1,113 @@
+
+> funder-frontend@1.0.0 start
+> next start
+
+   ▲ Next.js 14.0.0
+   - Local:        http://localhost:3000
+
+ ✓ Ready in 420ms
+Missing `origin` header from a forwarded Server Actions request.
+null
+TypeError: Cannot read properties of null (reading 'message')
+    at /var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:110:912
+    at ek (/var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:12516)
+    at /var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:23215
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+Missing `origin` header from a forwarded Server Actions request.
+null
+TypeError: Cannot read properties of null (reading 'message')
+    at /var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:110:912
+    at ek (/var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:12516)
+    at /var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:23215
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+Missing `origin` header from a forwarded Server Actions request.
+null
+TypeError: Cannot read properties of null (reading 'message')
+    at /var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:110:912
+    at ek (/var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:12516)
+    at /var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:23215
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+Missing `origin` header from a forwarded Server Actions request.
+null
+TypeError: Cannot read properties of null (reading 'message')
+    at /var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:110:912
+    at ek (/var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:12516)
+    at /var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:23215
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+Missing `origin` header from a forwarded Server Actions request.
+Failed to find Server Action "x". This request might be from an older or newer deployment.
+Missing `origin` header from a forwarded Server Actions request.
+Failed to find Server Action "x". This request might be from an older or newer deployment.
+Missing `origin` header from a forwarded Server Actions request.
+Failed to find Server Action "x". This request might be from an older or newer deployment.
+Missing `origin` header from a forwarded Server Actions request.
+Failed to find Server Action "x". This request might be from an older or newer deployment.
+Missing `origin` header from a forwarded Server Actions request.
+Failed to find Server Action "x". This request might be from an older or newer deployment.
+Missing `origin` header from a forwarded Server Actions request.
+null
+TypeError: Cannot read properties of null (reading 'message')
+    at /var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:110:912
+    at ek (/var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:12516)
+    at /var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:23215
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+Missing `origin` header from a forwarded Server Actions request.
+Failed to find Server Action "x". This request might be from an older or newer deployment.
+Missing `origin` header from a forwarded Server Actions request.
+Failed to find Server Action "x". This request might be from an older or newer deployment.
+Missing `origin` header from a forwarded Server Actions request.
+Failed to find Server Action "x". This request might be from an older or newer deployment.
+Missing `origin` header from a forwarded Server Actions request.
+Failed to find Server Action "x". This request might be from an older or newer deployment.
+Missing `origin` header from a forwarded Server Actions request.
+Failed to find Server Action "x". This request might be from an older or newer deployment.
+Missing `origin` header from a forwarded Server Actions request.
+Failed to find Server Action "x". This request might be from an older or newer deployment.
+Missing `origin` header from a forwarded Server Actions request.
+null
+TypeError: Cannot read properties of null (reading 'message')
+    at /var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:110:912
+    at ek (/var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:12516)
+    at /var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:23215
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+Missing `origin` header from a forwarded Server Actions request.
+Failed to find Server Action "x". This request might be from an older or newer deployment.
+Missing `origin` header from a forwarded Server Actions request.
+Failed to find Server Action "x". This request might be from an older or newer deployment.
+Missing `origin` header from a forwarded Server Actions request.
+Failed to find Server Action "x". This request might be from an older or newer deployment.
+Missing `origin` header from a forwarded Server Actions request.
+Failed to find Server Action "x". This request might be from an older or newer deployment.
+Missing `origin` header from a forwarded Server Actions request.
+Failed to find Server Action "x". This request might be from an older or newer deployment.
+Missing `origin` header from a forwarded Server Actions request.
+Failed to find Server Action "x". This request might be from an older or newer deployment.
+Missing `origin` header from a forwarded Server Actions request.
+null
+TypeError: Cannot read properties of null (reading 'message')
+    at /var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:110:912
+    at ek (/var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:12516)
+    at /var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:23215
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+Missing `origin` header from a forwarded Server Actions request.
+null
+TypeError: Cannot read properties of null (reading 'message')
+    at /var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:110:912
+    at ek (/var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:12516)
+    at /var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:23215
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+Missing `origin` header from a forwarded Server Actions request.
+null
+TypeError: Cannot read properties of null (reading 'message')
+    at /var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:110:912
+    at ek (/var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:12516)
+    at /var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:23215
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+Missing `origin` header from a forwarded Server Actions request.
+null
+TypeError: Cannot read properties of null (reading 'message')
+    at /var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:110:912
+    at ek (/var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:12516)
+    at /var/www/funder/frontend/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:76:23215
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+Killed
