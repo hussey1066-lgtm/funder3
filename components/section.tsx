@@ -1,20 +1,16 @@
 "use client";
 
-import { ReactNode } from "react";
+import React from "react";
 
 interface SectionProps {
   title?: string;
-  children: ReactNode;
+  children?: React.ReactNode;
 }
 
 export default function Section({ title, children }: SectionProps) {
   return (
-    <section className="mb-6">
-      {title && (
-        <h2 className="text-xl font-semibold mb-3">
-          {title}
-        </h2>
-      )}
+    <section style={{ padding: "20px", borderBottom: "1px solid #ccc" }}>
+      {title && <h2>{title}</h2>}
       <div>{children}</div>
     </section>
   );

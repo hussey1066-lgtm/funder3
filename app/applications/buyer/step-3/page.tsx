@@ -1,115 +1,55 @@
 "use client";
-"use client";
 
-
-
-import { useEffect, useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
-export default function BuyerApplicationStep3() {
+export default function BuyerStep3Page() {
   const router = useRouter();
-
-  const [type, setType] = useState("");
-  const [form, setForm] = useState({});
+  const [form, setForm] = useState({ name: "", email: "" });
 
   useEffect(() => {
-    const step2 = JSON.parse(localStorage.getItem("buyer_step_2") || "{}");
-    if (!step2.opportunityType) {
-      router.push("/applications/buyer/step-2");
-      return;
+    // Example: redirect if form is incomplete
+    if (!form.name) {
+      console.log("Waiting for user input...");
     }
-    setType(step2.opportunityType);
   }, [router]);
 
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    localStorage.setItem("buyer_step_3", JSON.stringify(form));
-    router.push("/applications/buyer/review");
+    console.log("Form submitted:", form);
+    router.push("/applications/buyer/step-4");
   };
 
-  const renderBusinessFields = () => (
-    <>
-      <Field label="Preferred Sector" name="sector" placeholder="Hospitality, Retail, Services..." />
-      <Field label="Minimum Revenue (€)" name="minRevenue" placeholder="e.g., 100,000" />
-      <Field label="Minimum Profit (€)" name="minProfit" placeholder="e.g., 20,000" />
-      <Field label="Business Size" name="size" placeholder="Small, Medium, Large" />
-    </>
-  );
-
-  const renderCommercialFields = () => (
-    <>
-      <Field label="Location" name="location" placeholder="Madrid, Barcelona, Valencia..." />
-      <Field label="Minimum Size (m²)" name="size" placeholder="e.g., 150" />
-      <Field label="Usage Type" name="usage" placeholder="Retail, Office, Industrial..." />
-    </>
-  );
-
-  const renderResidentialFields = () => (
-    <>
-      <Field label="Location" name="location" placeholder="Murcia, Alicante, Málaga..." />
-      <Field label="Bedrooms" name="bedrooms" placeholder="e.g., 3" />
-      <Field label="Bathrooms" name="bathrooms" placeholder="e.g., 2" />
-      <Field label="Condition" name="condition" placeholder="New, Renovated, Needs Work" />
-    </>
-  );
-
-  const renderRentalFields = () => (
-    <>
-      <Field label="Target Yield (%)" name="yield" placeholder="e.g., 6%" />
-      <Field label="Occupancy Requirement" name="occupancy" placeholder="e.g., 90%" />
-      <Field label="Location" name="location" placeholder="Murcia, Valencia, Sevilla..." />
-    </>
-  );
-
-  const Field = ({ label, name, placeholder }) => (
-    <div>
-      <label className="block text-gray-700 font-medium mb-2">{label}</label>
-      <input
-        name={name}
-        onChange={handleChange}
-        className="w-full border rounded-xl p-3"
-        placeholder={placeholder}
-        required
-      />
-    </div>
-  );
-
   return (
-    <main className="max-w-3xl mx-auto py-20 px-6 space-y-16">
-      <section>
-        <h1 className="text-4xl font-bold">Buyer Application — Step 3</h1>
-        <p className="text-gray-600 text-lg mt-2">
-          Provide your requirements so we can match you with the right opportunities.
-        </p>
-      </section>
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <label className="block font-medium mb-1">Name</label>
+      <input
+        type="text"
+        name="name"
+        value={form.name}
+        onChange={handleChange}
+        className="border rounded px-3 py-2 w-full"
+      />
 
-      <form
-        onSubmit={handleSubmit}
-        className="border rounded-xl p-8 bg-white shadow-sm space-y-8"
+      <label className="block font-medium mb-1">Email</label>
+      <input
+        type="email"
+        name="email"
+        value={form.email}
+        onChange={handleChange}
+        className="border rounded px-3 py-2 w-full"
+      />
+
+      <button
+        type="submit"
+        className="bg-blue-600 text-white px-4 py-2 rounded"
       >
-        {type === "business" && renderBusinessFields()}
-        {type === "commercial" && renderCommercialFields()}
-        {type === "residential" && renderResidentialFields()}
-        {type === "rental" && renderRentalFields()}
-
-        <button
-          type="submit"
-          className="w-full bg-blue-600 text-white py-3 rounded-xl font-medium"
-        >
-          Continue to Review
-        </button>
-      </form>
-
-      <a
-        href="/applications/buyer/step-2"
-        className="block text-center mt-10 px-5 py-3 bg-gray-100 border rounded-xl"
-      >
-        Back to Step‑2
-      </a>
-    </main>
+        Continue
+      </button>
+    </form>
   );
 }

@@ -1,19 +1,33 @@
 "use client";
 
-import { createContext, useContext, useState } from "react";
+import React, { createContext, useState, ReactNode } from "react";
 
-const AuthContext = createContext(null);
+type AuthContextType = {
+  user: any;
+  setUser: React.Dispatch<React.SetStateAction<any>>;
+  logout: () => void;
+};
 
-export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
+const AuthContext = createContext<AuthContextType | null>(null);
 
-  return (
-    <AuthContext.Provider value={{ user, setUser }}>
-      {children}
-    </AuthContext.Provider>
-  );
+type AuthProviderProps = {
+  children: ReactNode;
+};
+
+export function AuthProvider({ children }: AuthProviderProps) {
+  const [user, setUser] = useState<any>(null);
+
+  const logout = () => {
+    setUser(null);
+  };
+
+  const value: AuthContextType = {
+    user,
+    setUser,
+    logout,
+  };
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
-export function useAuth() {
-  return useContext(AuthContext);
-}
+export default AuthContext;

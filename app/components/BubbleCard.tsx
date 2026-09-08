@@ -1,27 +1,21 @@
 "use client";
 
-export default function BubbleCard({ title, link, onSelect }) {
+import React from "react";
+
+type BubbleCardProps = {
+  title: string;
+  link: string;
+  onSelect: (bubble: { title: string; link: string }) => void;
+};
+
+export default function BubbleCard({ title, link, onSelect }: BubbleCardProps) {
   return (
     <div
       onClick={() => onSelect({ title, link })}
-      style={{
-        width: 112,
-        height: 112,
-        backgroundColor: "#ffffff",
-        borderRadius: "50%",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        textAlign: "center",
-        padding: 10,
-        cursor: "pointer",
-        boxShadow: "0 4px 10px rgba(0,0,0,0.25)",
-        fontSize: 14,
-        fontWeight: "600",
-        color: "#003366"
-      }}
+      className="cursor-pointer border rounded p-4 hover:bg-gray-100"
     >
-      {title}
+      <h3 className="text-lg font-bold">{title}</h3>
+      <p className="text-sm text-blue-600">{link}</p>
     </div>
   );
 }

@@ -1,8 +1,12 @@
-[
-  {
-    "title": "3‑Bedroom Family Home",
-    "description": "Spacious detached home with garden and driveway.",
-    "location": "Bristol",
-    "price": "£1,450 / month"
-  }
-]
+import React from "react";
+
+export default function Page({ params }: { params: { id: string } }) {
+  const { id } = params;
+
+  return (
+    <div className="p-6">
+      <h2 className="text-xl font-bold">Page for ID {id}</h2>
+      {/* Render content specific to this route here */}
+    </div>
+  );
+}

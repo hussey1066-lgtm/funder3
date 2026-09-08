@@ -1,31 +1,12 @@
-"use client";
+import React from "react";
 
-interface InputProps {
-  name?: string;
-  type: string;
-  defaultValue?: string | number;
-  defaultChecked?: boolean;
-  placeholder?: string;
-  onChange?: (value: string) => void;
-}
+interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {}
 
-export default function Input({
-  name,
-  type,
-  defaultValue,
-  defaultChecked,
-  placeholder,
-  onChange,
-}: InputProps) {
+export default function Input(props: InputProps) {
   return (
     <input
-      name={name}
-      type={type}
-      defaultValue={defaultValue}
-      defaultChecked={defaultChecked}
-      placeholder={placeholder}
-      onChange={(e) => onChange?.(e.target.value)}
-      className="w-full rounded border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+      {...props}
+      className={`border rounded px-3 py-2 w-full ${props.className ?? ""}`}
     />
   );
 }

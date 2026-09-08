@@ -81,11 +81,11 @@ export default function RotatingBubbles({ onSelect }: RotatingBubblesProps) {
     top: y
   }}
 >
-  <BubbleCard
-    title={bubble.title}
-    link={bubble.link}
-    onSelect={onSelect}
-  />
+<BubbleCard
+  title={bubble.title}
+  link={bubble.link}
+  onSelect={onSelect ?? (() => {})}
+/>
 </div>
         );
       })}

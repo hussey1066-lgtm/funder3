@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "id": 1,
+    "sender": "Business A",
+    "message": "Initial enquiry",
+    "investorId": 101,
+    "businessEmail": "businessA@example.com",
+    "messages": [
+      { "sender": "Investor", "message": "Tell me more" },
+      { "sender": "Business A", "message": "We are seeking funding for expansion." }
+    ]
+  },
+  {
+    "id": 2,
+    "sender": "Business B",
+    "message": "Looking for seed investment",
+    "investorId": 102,
+    "businessEmail": "businessB@example.com",
+    "messages": [
+      { "sender": "Investor", "message": "What’s your current valuation?" }
+    ]
+  }
+]

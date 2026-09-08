@@ -1,22 +1,26 @@
 "use client";
 
-export default function WatchWheel({ freeze }) {
+import React from "react";
+
+type WatchWheelProps = {
+  freeze: boolean;
+};
+
+export default function WatchWheel({ freeze }: WatchWheelProps) {
   return (
     <div className="relative w-[360px] h-[360px] overflow-hidden rounded-full">
       <img
-        src="/images/watch-mechanics.jpg"
-        alt="Wheel"
-        className="absolute inset-0 w-full h-full object-cover rounded-full"
+        src="/watch-face.png"
+        alt="Watch Face"
+        className="w-full h-full object-contain"
       />
-
-      {/* Hands lowered to match true visual center */}
-      <div className="absolute inset-0 flex items-center justify-center translate-y-[30px]">
+      {!freeze && (
         <img
-          src="/images/watch-hands.png"
+          src="/watch-hands.png"
           alt="Watch Hands"
-          className="w-[110px] h-[110px] object-contain"
+          className="absolute inset-0 w-full h-full object-contain animate-spin"
         />
-      </div>
+      )}
     </div>
   );
 }

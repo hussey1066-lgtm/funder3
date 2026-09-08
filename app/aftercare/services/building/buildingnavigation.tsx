@@ -1,25 +1,49 @@
 "use client";
 
-import { buildingCards } from "./buildingcards";
-import Link from "next/link";
-import * as Icons from "react-icons/fi";
+import React from "react";
+import { FiHome, FiSettings, FiUsers, FiFileText } from "react-icons/fi";
 
 export default function BuildingNavigation() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-10">
-      {buildingCards.map((item) => {
-        const Icon = Icons[item.icon];
-
-        return (
-          <Link key={item.title} href={item.href} className="block">
-            <div className="bg-[#121a2e] border border-[#1f2a45] rounded-2xl p-8 shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all cursor-pointer text-center">
-              <Icon className="text-5xl mx-auto mb-6 text-[#4da3ff]" />
-              <h2 className="text-2xl font-semibold mb-4 text-white">{item.title}</h2>
-              <p className="text-gray-300">{item.description}</p>
-            </div>
-          </Link>
-        );
-      })}
-    </div>
+    <nav className="space-y-4">
+      <ul className="space-y-2">
+        <li>
+          <a
+            href="/aftercare/services/building/home"
+            className="flex items-center space-x-2 text-slate-700 hover:text-slate-900"
+          >
+            <FiHome />
+            <span>Home</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="/aftercare/services/building/settings"
+            className="flex items-center space-x-2 text-slate-700 hover:text-slate-900"
+          >
+            <FiSettings />
+            <span>Settings</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="/aftercare/services/building/users"
+            className="flex items-center space-x-2 text-slate-700 hover:text-slate-900"
+          >
+            <FiUsers />
+            <span>Users</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="/aftercare/services/building/reports"
+            className="flex items-center space-x-2 text-slate-700 hover:text-slate-900"
+          >
+            <FiFileText />
+            <span>Reports</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
   );
 }
