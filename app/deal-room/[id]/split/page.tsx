@@ -1,11 +1,41 @@
+"use client";
 
+type Message = {
+  from: string;
+  text: string;
+};
 
+type Party = {
+  name: string;
+  messages: Message[];
+  status: string;
+};
 
-export default function DealRoomSplit({ params }) {
-  const { id } = params;
+type TimelineItem = {
+  label: string;
+  date: string;
+};
 
-  // Demo data
-  const rooms = {
+type Room = {
+  business: string;
+  buyer: Party;
+  seller: Party;
+  timeline: TimelineItem[];
+};
+
+type Rooms = {
+  [key: string]: Room;
+};
+
+export default async function DealRoomSplit({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+
+  // ✅ Demo data
+  const rooms: Rooms = {
     "1": {
       business: "Coffee Shop",
       buyer: {
@@ -35,7 +65,8 @@ export default function DealRoomSplit({ params }) {
     },
   };
 
-  const room = rooms[id];
+  // ✅ Explicitly typed indexing
+  const room = rooms[id as keyof Rooms];
 
   if (!room) {
     return (
@@ -47,104 +78,46 @@ export default function DealRoomSplit({ params }) {
   }
 
   return (
-    <main className="max-w-7xl mx-auto py-20 px-6 space-y-16">
-
-      {/* HEADER */}
-      <header className="space-y-2">
-        <h1 className="text-4xl font-bold">Deal Room — Split View</h1>
-        <p className="text-gray-600 text-lg">
-          Buyer vs Seller split‑view deal room (demo mode).
-        </p>
+    <main className="max-w-6xl mx-auto py-20 px-6 space-y-10">
+      <header>
+        <h1 className="text-4xl font-bold">{room.business}</h1>
+        <p className="text-gray-600">Deal room {id}</p>
       </header>
 
-      {/* SPLIT VIEW */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-
-        {/* BUYER SIDE */}
-        <div className="p-8 border rounded-xl bg-white shadow space-y-8">
-          <h2 className="text-2xl font-bold">Buyer View</h2>
-
-          <p className="text-gray-700">
-            <span className="font-semibold">Buyer:</span> {room.buyer.name}
-          </p>
-
-          <p className="text-blue-600 font-semibold">
-            Status: {room.buyer.status}
-          </p>
-
-          <h3 className="text-xl font-semibold mt-6">Messages</h3>
-          <div className="space-y-4">
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div className="p-6 border rounded-xl bg-white shadow space-y-4">
+          <h2 className="text-2xl font-bold">Buyer: {room.buyer.name}</h2>
+          <p>Status: {room.buyer.status}</p>
+          <div className="space-y-2">
             {room.buyer.messages.map((m, idx) => (
-              <div
-                key={idx}
-                className={`p-4 rounded-xl max-w-xl ${
-                  m.from === "buyer"
-                    ? "bg-blue-600 text-white ml-auto"
-                    : "bg-gray-100 text-gray-800"
-                }`}
-              >
-                {m.text}
-              </div>
+              <p key={idx} className="text-gray-700">
+                <strong>{m.from}:</strong> {m.text}
+              </p>
             ))}
           </div>
         </div>
 
-        {/* SELLER SIDE */}
-        <div className="p-8 border rounded-xl bg-white shadow space-y-8">
-          <h2 className="text-2xl font-bold">Seller View</h2>
-
-          <p className="text-gray-700">
-            <span className="font-semibold">Seller:</span> {room.seller.name}
-          </p>
-
-          <p className="text-blue-600 font-semibold">
-            Status: {room.seller.status}
-          </p>
-
-          <h3 className="text-xl font-semibold mt-6">Messages</h3>
-          <div className="space-y-4">
+        <div className="p-6 border rounded-xl bg-white shadow space-y-4">
+          <h2 className="text-2xl font-bold">Seller: {room.seller.name}</h2>
+          <p>Status: {room.seller.status}</p>
+          <div className="space-y-2">
             {room.seller.messages.map((m, idx) => (
-              <div
-                key={idx}
-                className={`p-4 rounded-xl max-w-xl ${
-                  m.from === "seller"
-                    ? "bg-blue-600 text-white ml-auto"
-                    : "bg-gray-100 text-gray-800"
-                }`}
-              >
-                {m.text}
-              </div>
+              <p key={idx} className="text-gray-700">
+                <strong>{m.from}:</strong> {m.text}
+              </p>
             ))}
           </div>
         </div>
-
       </section>
 
-      {/* TIMELINE */}
-      <section className="space-y-6">
-        <h2 className="text-2xl font-bold">Shared Timeline</h2>
-
-        <div className="space-y-4">
-          {room.timeline.map((t, idx) => (
-            <div
-              key={idx}
-              className="p-4 border rounded-lg bg-gray-50 shadow-sm flex justify-between"
-            >
-              <span className="font-semibold">{t.label}</span>
-              <span className="text-gray-600">{t.date}</span>
-            </div>
-          ))}
-        </div>
+      <section className="p-6 border rounded-xl bg-white shadow space-y-4">
+        <h2 className="text-2xl font-bold">Timeline</h2>
+        {room.timeline.map((t, idx) => (
+          <p key={idx} className="text-gray-700">
+            {t.label} — {t.date}
+          </p>
+        ))}
       </section>
-
-      {/* BACK */}
-      <a
-        href="/deal-room"
-        className="block text-gray-600 underline text-sm text-center"
-      >
-        Back to Deal Rooms
-      </a>
     </main>
   );
 }
-      

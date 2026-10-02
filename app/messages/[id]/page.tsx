@@ -1,122 +1,111 @@
 "use client";
-"use client";
 
+import { useState, useEffect } from "react";
 
+// ✅ Define Message type
+type Message = {
+  id: string;
+  from: string;
+  content: string;
+  time: string;
+};
 
-import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+export default async function MessagesPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
 
-export default function MessagingThread() {
-  const { id } = useParams();
-
-  const [thread, setThread] = useState(null);
-  const [messages, setMessages] = useState([]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [content, setContent] = useState("");
 
-  // Load conversation
+  // ✅ Load conversation thread from API
   useEffect(() => {
     async function loadThread() {
       try {
         const res = await fetch(`/api/messages/thread/${id}`);
+        if (!res.ok) throw new Error("Failed to fetch thread");
         const data = await res.json();
 
-        setThread(data);
+        // Expecting { messages: [...] } from your GET Thread API
         setMessages(data.messages || []);
       } catch (err) {
-        console.error("Failed to load thread:", err);
+        console.error("Thread load error:", err);
       }
     }
 
     loadThread();
   }, [id]);
 
-  // Send message
-  const sendMessage = async (e) => {
+  // ✅ Explicitly typed event parameter
+  const sendMessage = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!content.trim()) return;
 
-    const res = await fetch("/api/messages/send", {
-      method: "POST",
-      body: JSON.stringify({
-        conversationId: id,
-        sender: "buyer",
-        content,
-      }),
-    });
-
-    const newMessage = await res.json();
+    const newMessage: Message = {
+      id: `${messages.length + 1}`,
+      from: "Buyer",
+      content,
+      time: new Date().toLocaleString(),
+    };
 
     setMessages((prev) => [...prev, newMessage]);
     setContent("");
   };
 
-  if (!thread) {
-    return (
-      <main className="max-w-4xl mx-auto py-20 px-6">
-        <h1 className="text-3xl font-bold">Loading conversation...</h1>
-      </main>
-    );
-  }
-
   return (
-    <main className="max-w-4xl mx-auto py-20 px-6 space-y-16">
-      {/* Header */}
-      <section>
-        <h1 className="text-4xl font-bold">{thread.subject}</h1>
-        <p className="text-gray-600 mt-2">
-          Conversation ID: {thread.id}
+    <main className="max-w-4xl mx-auto py-20 px-6 space-y-10">
+      {/* HEADER */}
+      <header className="space-y-2">
+        <h1 className="text-4xl font-bold">Messages</h1>
+        <p className="text-gray-600 text-lg">
+          Conversation thread for deal room {id}.
         </p>
+      </header>
+
+      {/* MESSAGE LIST */}
+      <section className="p-10 border rounded-xl bg-white shadow space-y-6">
+        <h2 className="text-2xl font-bold">Conversation</h2>
+        <div className="space-y-4 max-h-96 overflow-y-auto border p-4 rounded-xl bg-gray-50">
+          {messages.map((m) => (
+            <div key={m.id} className="space-y-1 p-3 border-b">
+              <div className="flex justify-between">
+                <span className="font-semibold">{m.from}</span>
+                <span className="text-gray-500 text-sm">{m.time}</span>
+              </div>
+              <p className="text-gray-800">{m.content}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
-      {/* Messages */}
-      <section className="space-y-6">
-        {messages.map((msg) => (
-          <div
-            key={msg.id}
-            className={`p-4 rounded-xl max-w-xl ${
-              msg.sender === "buyer"
-                ? "bg-blue-100 ml-0"
-                : "bg-gray-100 ml-auto"
-            }`}
-          >
-            <p className="text-sm text-gray-500 mb-1">
-              {msg.sender === "buyer" ? "You" : "Seller"}
-            </p>
-            <p className="text-gray-800">{msg.content}</p>
-            <p className="text-xs text-gray-400 mt-2">
-              {new Date(msg.createdAt).toLocaleString()}
-            </p>
-          </div>
-        ))}
-      </section>
-
-      {/* Composer */}
-      <section className="border rounded-xl p-6 bg-white shadow-sm">
+      {/* SEND MESSAGE FORM */}
+      <section className="p-10 border rounded-xl bg-white shadow space-y-6">
+        <h2 className="text-2xl font-bold">Send a Message</h2>
         <form onSubmit={sendMessage} className="space-y-4">
           <textarea
+            className="w-full border rounded-xl p-3"
+            placeholder="Type your message..."
             value={content}
             onChange={(e) => setContent(e.target.value)}
-            className="w-full border rounded-xl p-3 h-32"
-            placeholder="Write a message..."
-            required
           />
-
           <button
             type="submit"
-            className="w-full bg-blue-600 text-white py-3 rounded-xl font-medium"
+            className="px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold shadow hover:bg-blue-700 transition"
           >
-            Send Message
+            Send
           </button>
         </form>
       </section>
 
-      {/* Back */}
+      {/* BACK */}
       <a
-        href="/messages"
+        href={`/deal-room/${id}/dashboard`}
         className="block text-center mt-10 px-5 py-3 bg-gray-100 border rounded-xl"
       >
-        Back to Inbox
+        Back to Deal Room Dashboard
       </a>
     </main>
   );

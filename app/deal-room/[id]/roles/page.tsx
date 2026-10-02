@@ -1,7 +1,7 @@
 
 
 
-export default function DealRoomRolesAccess({ params }) {
+export default function DealRoomRolesAccess({ params }: any) {
   const { id } = params;
 
   // Demo-mode roles (replace with API later)

@@ -6,10 +6,18 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-export default function DealRoomMessagingPage({ params }) {
+export default function DealRoomMessagingPage({ params }: any) {
   const { id } = params;
 
-  const [threads, setThreads] = useState([]);
+type Thread = {
+  id: string;
+  buyerName: string;
+  sellerName: string;
+  lastMessage: string;
+  date: string;
+};
+
+const [threads, setThreads] = useState<Thread[]>([]);
 
   useEffect(() => {
     // Demo-mode threads (replace with API later)

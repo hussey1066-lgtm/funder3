@@ -6,7 +6,7 @@
 import { useState } from "react";
 import Link from "next/link";
 
-export default function DealRoomOnboarding({ params }) {
+export default function DealRoomOnboarding({ params }: any) {
   const { id } = params;
 
   const [step, setStep] = useState(1);

@@ -5,7 +5,7 @@
 
 import { useState } from "react";
 
-export default function DealRoomIntegrationsHub({ params }) {
+export default function DealRoomIntegrationsHub({ params }: any) {
   const { id } = params;
 
   // Demo-mode integrations (replace with API later)
@@ -86,7 +86,7 @@ export default function DealRoomIntegrationsHub({ params }) {
 
   const [integrations, setIntegrations] = useState(initialIntegrations);
 
-  function toggleIntegration(id) {
+function toggleIntegration(id: string) {
     setIntegrations((prev) =>
       prev.map((i) => (i.id === id ? { ...i, connected: !i.connected } : i))
     );

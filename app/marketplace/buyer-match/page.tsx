@@ -1,166 +1,128 @@
 "use client";
-"use client";
-
-
 
 import { useState } from "react";
 
-export default function BuyerMatchEngine() {
-  const [buyer, setBuyer] = useState({
-    budget: "",
-    location: "",
-    sector: "",
-    risk: "",
-  });
+// ✅ Define Listing type
+type Listing = {
+  id: string;
+  title: string;
+  price: number;
+  industry: string;
+  location: string;
+};
 
-  const listings = [
+export default function BuyerMatchPage() {
+  // Demo buyer profile (replace with API later)
+  const buyer = {
+    id: "demo-buyer",
+    name: "John Carter",
+    budget: "100000",
+    industry: "Food & Beverage",
+    location: "Madrid",
+  };
+
+  // Demo listings (replace with API later)
+  const listings: Listing[] = [
     {
-      id: "cafe-madrid",
-      name: "Café Madrid",
-      price: 250000,
-      location: "London",
-      sector: "Hospitality",
-      risk: "Low",
-      revenue: "£42,500/mo",
+      id: "l1",
+      title: "Coffee Shop",
+      price: 50000,
+      industry: "Food & Beverage",
+      location: "Madrid",
     },
     {
-      id: "fresh-bites",
-      name: "Fresh Bites Deli",
-      price: 180000,
-      location: "Manchester",
-      sector: "Food",
-      risk: "Medium",
-      revenue: "£31,200/mo",
+      id: "l2",
+      title: "Tech Startup",
+      price: 200000,
+      industry: "Technology",
+      location: "Barcelona",
     },
     {
-      id: "tech-hub",
-      name: "Tech Hub Repairs",
-      price: 320000,
-      location: "Birmingham",
-      sector: "Technology",
-      risk: "Low",
-      revenue: "£55,000/mo",
+      id: "l3",
+      title: "Bakery",
+      price: 75000,
+      industry: "Food & Beverage",
+      location: "Valencia",
+    },
+    {
+      id: "l4",
+      title: "Gym",
+      price: 120000,
+      industry: "Health & Fitness",
+      location: "Madrid",
     },
   ];
 
-  function scoreMatch(listing) {
+  // ✅ Explicitly typed scoring function
+  function scoreMatch(listing: Listing): number {
     let score = 0;
-
     if (buyer.budget && Number(buyer.budget) >= listing.price) score += 30;
-    if (buyer.location && buyer.location === listing.location) score += 25;
-    if (buyer.sector && buyer.sector === listing.sector) score += 25;
-    if (buyer.risk && buyer.risk === listing.risk) score += 20;
-
+    if (buyer.industry && buyer.industry === listing.industry) score += 40;
+    if (buyer.location && buyer.location === listing.location) score += 30;
     return score;
   }
 
-  const matches = listings
-    .map((l) => ({ ...l, score: scoreMatch(l) }))
-    .sort((a, b) => b.score - a.score);
+  const [selectedListing, setSelectedListing] = useState<Listing | null>(null);
 
   return (
-    <main className="max-w-7xl mx-auto py-20 px-6 space-y-20">
+    <main className="max-w-6xl mx-auto py-20 px-6 space-y-20">
       {/* HEADER */}
-      <header className="space-y-4 text-center">
-        <h1 className="text-5xl font-bold">Buyer Match Engine</h1>
+      <header className="space-y-2">
+        <h1 className="text-4xl font-bold">Buyer Match</h1>
         <p className="text-gray-600 text-lg">
-          AI‑powered matching between buyers and marketplace listings.
+          Matching buyer profile with marketplace listings.
         </p>
       </header>
 
       {/* BUYER PROFILE */}
+      <section className="p-10 border rounded-xl bg-white shadow space-y-4">
+        <h2 className="text-2xl font-bold">Buyer Profile</h2>
+        <p className="text-gray-800">Name: {buyer.name}</p>
+        <p className="text-gray-800">Budget: €{buyer.budget}</p>
+        <p className="text-gray-800">Industry: {buyer.industry}</p>
+        <p className="text-gray-800">Location: {buyer.location}</p>
+      </section>
+
+      {/* LISTINGS */}
       <section className="p-10 border rounded-xl bg-white shadow space-y-6">
-        <h2 className="text-2xl font-bold">Your Buyer Profile</h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <input
-            className="border rounded-xl p-4 text-lg"
-            placeholder="Budget (£)"
-            value={buyer.budget}
-            onChange={(e) =>
-              setBuyer({ ...buyer, budget: e.target.value })
-            }
-          />
-
-          <input
-            className="border rounded-xl p-4 text-lg"
-            placeholder="Preferred Location"
-            value={buyer.location}
-            onChange={(e) =>
-              setBuyer({ ...buyer, location: e.target.value })
-            }
-          />
-
-          <input
-            className="border rounded-xl p-4 text-lg"
-            placeholder="Preferred Sector"
-            value={buyer.sector}
-            onChange={(e) =>
-              setBuyer({ ...buyer, sector: e.target.value })
-            }
-          />
-
-          <select
-            className="border rounded-xl p-4 text-lg"
-            value={buyer.risk}
-            onChange={(e) =>
-              setBuyer({ ...buyer, risk: e.target.value })
-            }
-          >
-            <option value="">Risk Preference</option>
-            <option value="Low">Low</option>
-            <option value="Medium">Medium</option>
-            <option value="High">High</option>
-          </select>
+        <h2 className="text-2xl font-bold">Marketplace Listings</h2>
+        <div className="space-y-4">
+          {listings.map((listing) => (
+            <div
+              key={listing.id}
+              className="p-6 bg-gray-50 border rounded-xl shadow-sm space-y-2"
+            >
+              <p className="text-xl font-semibold">{listing.title}</p>
+              <p className="text-gray-800">Price: €{listing.price}</p>
+              <p className="text-gray-800">Industry: {listing.industry}</p>
+              <p className="text-gray-800">Location: {listing.location}</p>
+              <p className="text-gray-700">
+                Match Score: {scoreMatch(listing)}%
+              </p>
+              <button
+                onClick={() => setSelectedListing(listing)}
+                className="mt-2 px-4 py-2 bg-blue-600 text-white rounded-xl"
+              >
+                View Details
+              </button>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* MATCH RESULTS */}
-      <section className="space-y-10">
-        <h2 className="text-2xl font-bold">Matched Businesses</h2>
-
-        {matches.map((m) => (
-          <div
-            key={m.id}
-            className="border rounded-xl bg-white shadow p-8 space-y-4"
-          >
-            <div className="flex justify-between">
-              <h3 className="text-3xl font-bold">{m.name}</h3>
-              <span className="text-3xl font-bold text-blue-600">
-                {m.score}%
-              </span>
-            </div>
-
-            <p className="text-gray-700">{m.location}</p>
-            <p className="text-gray-700">Sector: {m.sector}</p>
-            <p className="text-gray-700">Risk: {m.risk}</p>
-            <p className="text-gray-800 font-semibold">
-              £{m.price.toLocaleString()}
-            </p>
-            <p className="text-gray-600 text-sm">
-              Revenue: {m.revenue}
-            </p>
-
-            <a
-              href={`/deal-room/${m.id}/dashboard`}
-              className="block mt-4 px-6 py-3 bg-blue-600 text-white rounded-xl text-center font-semibold hover:bg-blue-700 transition"
-            >
-              Open Deal Room
-            </a>
-          </div>
-        ))}
-      </section>
-
-      {/* AI SUMMARY */}
-      <section className="p-10 border rounded-xl bg-white shadow space-y-4">
-        <h2 className="text-2xl font-bold">AI Match Summary</h2>
-        <p className="text-gray-800 text-lg leading-relaxed">
-          Based on your buyer profile, Café Madrid and Tech Hub Repairs show the
-          strongest alignment. Budget fit, sector alignment, and risk preference
-          significantly influence match scoring. You can refine your profile to
-          adjust recommendations.
-        </p>
-      </section>
+      {/* SELECTED LISTING DETAILS */}
+      {selectedListing && (
+        <section className="p-10 border rounded-xl bg-white shadow space-y-4">
+          <h2 className="text-2xl font-bold">Selected Listing</h2>
+          <p className="text-gray-800">Title: {selectedListing.title}</p>
+          <p className="text-gray-800">Price: €{selectedListing.price}</p>
+          <p className="text-gray-800">Industry: {selectedListing.industry}</p>
+          <p className="text-gray-800">Location: {selectedListing.location}</p>
+          <p className="text-gray-700">
+            Match Score: {scoreMatch(selectedListing)}%
+          </p>
+        </section>
+      )}
 
       {/* BACK */}
       <a

@@ -1,7 +1,7 @@
 
 
 
-export default function DealRoomRiskAssessment({ params }) {
+export default function DealRoomRiskAssessment({ params }: any) {
   const { id } = params;
 
   // Demo-mode risk data (replace with API later)
@@ -54,18 +54,18 @@ export default function DealRoomRiskAssessment({ params }) {
     ],
   };
 
-  function riskColor(level) {
-    switch (level) {
-      case "high":
-        return "bg-red-600 text-white";
-      case "medium":
-        return "bg-orange-600 text-white";
-      case "low":
-        return "bg-green-600 text-white";
-      default:
-        return "bg-gray-600 text-white";
-    }
+function riskColor(level: string) {
+  switch (level) {
+    case "high":
+      return "bg-red-600 text-white";
+    case "medium":
+      return "bg-yellow-500 text-black";
+    case "low":
+      return "bg-green-600 text-white";
+    default:
+      return "bg-gray-400 text-black";
   }
+}
 
   return (
     <main className="max-w-6xl mx-auto py-20 px-6 space-y-20">

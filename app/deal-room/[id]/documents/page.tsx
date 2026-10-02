@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 
-export default function DealRoomDocumentsPage({ params }) {
+export default function DealRoomDocumentsPage({ params }: any) {
   const { id } = params;
 
   // Demo-mode documents (replace with API later)

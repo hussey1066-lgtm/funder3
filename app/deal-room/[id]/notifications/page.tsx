@@ -6,7 +6,7 @@
 import { useState } from "react";
 import Link from "next/link";
 
-export default function DealRoomNotifications({ params }) {
+export default function DealRoomNotifications({ params }: any) {
   const { id } = params;
 
   // Demo-mode notifications (replace with API later)
@@ -55,17 +55,18 @@ export default function DealRoomNotifications({ params }) {
 
   const [notifications, setNotifications] = useState(initialNotifications);
 
-  function markRead(id) {
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, read: true } : n))
-    );
-  }
+function markRead(id: string) {
+  setNotifications((prev) =>
+    prev.map((n) => (n.id === id ? { ...n, read: true } : n))
+  );
+}
+function markAllRead() {
+  setNotifications((prev) =>
+    prev.map((n) => ({ ...n, read: true }))
+  );
+}
 
-  function markAllRead() {
-    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
-  }
-
-  function badge(type) {
+function badge(type: string) {
     switch (type) {
       case "document":
         return "bg-blue-600 text-white";

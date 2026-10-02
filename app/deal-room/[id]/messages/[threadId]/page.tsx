@@ -1,7 +1,7 @@
 
 
 
-export default function DealRoomMessagingThread({ params }) {
+export default function DealRoomMessagingThread({ params }: any) {
   const id = params?.id ?? null;
   const threadId = params?.threadId ?? null;
 

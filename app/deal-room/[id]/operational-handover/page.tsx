@@ -1,12 +1,13 @@
 "use client";
-"use client";
-
-
 
 import { useState } from "react";
 
-export default function DealRoomOperationalHandover({ params }) {
-  const { id } = params;
+export default async function DealRoomOperationalHandover({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
 
   const assets = [
     "POS System Credentials",
@@ -30,17 +31,21 @@ export default function DealRoomOperationalHandover({ params }) {
     "Shift schedule handed over",
   ];
 
-  const [assetStatus, setAssetStatus] = useState({});
-  const [supplierStatus, setSupplierStatus] = useState({});
-  const [onboardingStatus, setOnboardingStatus] = useState({});
+  const [assetStatus, setAssetStatus] = useState<Record<string, boolean>>({});
+  const [supplierStatus, setSupplierStatus] = useState<Record<string, boolean>>({});
+  const [onboardingStatus, setOnboardingStatus] = useState<Record<string, boolean>>({});
 
-  function toggle(setter, key) {
+  // ✅ Properly closed toggle function
+  function toggle(
+    setter: React.Dispatch<React.SetStateAction<Record<string, boolean>>>,
+    key: string
+  ) {
     setter((prev) => ({ ...prev, [key]: !prev[key] }));
   }
 
   const aiAdvice = `
-Operational handover is progressing well. Prioritize supplier onboarding and 
-credential transfer to ensure business continuity. Employee onboarding is the 
+Operational handover is progressing well. Prioritize supplier onboarding and
+credential transfer to ensure business continuity. Employee onboarding is the
 next critical milestone to stabilize operations in the first 30 days.
 `;
 
@@ -57,7 +62,6 @@ next critical milestone to stabilize operations in the first 30 days.
       {/* OPERATIONAL ASSETS */}
       <section className="p-10 border rounded-xl bg-white shadow space-y-6">
         <h2 className="text-2xl font-bold">Operational Assets</h2>
-
         <div className="space-y-4">
           {assets.map((asset, idx) => {
             const done = assetStatus[asset];
@@ -86,12 +90,10 @@ next critical milestone to stabilize operations in the first 30 days.
       {/* SUPPLIER HANDOVER */}
       <section className="p-10 border rounded-xl bg-white shadow space-y-6">
         <h2 className="text-2xl font-bold">Supplier Handover</h2>
-
         <div className="space-y-4">
           {suppliers.map((sup, idx) => {
             const key = sup.name;
             const done = supplierStatus[key] || sup.status === "Completed";
-
             return (
               <div
                 key={idx}
@@ -107,17 +109,16 @@ next critical milestone to stabilize operations in the first 30 days.
                     {done ? "Completed" : "Pending"}
                   </span>
                 </div>
-
-                <p className="text-gray-700 text-sm">Contact: {sup.contact}</p>
-
-                {!done && (
-                  <button
-                    onClick={() => toggle(setSupplierStatus, key)}
-                    className="px-6 py-2 bg-blue-600 text-white rounded-xl font-semibold shadow hover:bg-blue-700 transition"
-                  >
-                    Mark Completed
-                  </button>
-                )}
+                <button
+                  onClick={() => toggle(setSupplierStatus, key)}
+                  className={`px-6 py-2 rounded-xl font-semibold shadow ${
+                    done
+                      ? "bg-green-600 text-white hover:bg-green-700"
+                      : "bg-blue-600 text-white hover:bg-blue-700"
+                  }`}
+                >
+                  {done ? "Completed" : "Mark Complete"}
+                </button>
               </div>
             );
           })}
@@ -127,7 +128,6 @@ next critical milestone to stabilize operations in the first 30 days.
       {/* EMPLOYEE ONBOARDING */}
       <section className="p-10 border rounded-xl bg-white shadow space-y-6">
         <h2 className="text-2xl font-bold">Employee Onboarding</h2>
-
         <div className="space-y-4">
           {onboarding.map((item, idx) => {
             const done = onboardingStatus[item];

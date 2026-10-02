@@ -5,7 +5,7 @@
 
 import { useState } from "react";
 
-export default function DealRoomInvite({ params }) {
+export default function DealRoomInvite({ params }: any) {
   const { id } = params;
 
   const [email, setEmail] = useState("");
@@ -13,7 +13,7 @@ export default function DealRoomInvite({ params }) {
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
 
-  const sendInvite = (e) => {
+  const sendInvite = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     // Demo mode: simulate sending

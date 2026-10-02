@@ -15,9 +15,9 @@ export default function Page() {
     profit: "",
   });
 
-  function updateField(field, value) {
-    setForm((prev) => ({ ...prev, [field]: value }));
-  }
+function updateField(field: string, value: string) {
+  setForm((prev) => ({ ...prev, [field]: value }));
+}
 
   function save() {
     alert("Demo mode: Listing created!");

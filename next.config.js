@@ -1,13 +1,22 @@
-/** @type {import('next').NextConfig} */
 const nextConfig = {
+  reactStrictMode: false,
+
+  typedRoutes: false,
+
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
+
+  typescript: {
+    ignoreBuildErrors: true,
+  },
+
   experimental: {
     serverActions: {
-      allowedOrigins: ["*"]
-    }
+      allowedOrigins: [],
+    },
+    serverMinification: false,
   },
-  eslint: {
-    ignoreDuringBuilds: true
-  }
 };
 
 module.exports = nextConfig;

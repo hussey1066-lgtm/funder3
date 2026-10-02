@@ -1,14 +1,36 @@
 "use client";
-"use client";
-
-
 
 import { useState } from "react";
 
-export default function DealRoomPermissions({ params }) {
-  const { id } = params;
+// Permission type definitions
+type BuyerPermissions = {
+  canViewDocuments: boolean;
+  canSendMessages: boolean;
+  canScheduleCalls: boolean;
+  ndaSigned: boolean;
+  verified: boolean;
+};
 
-  const [permissions, setPermissions] = useState({
+type SellerPermissions = {
+  canViewBuyerInfo: boolean;
+  canSendMessages: boolean;
+  canUploadDocuments: boolean;
+  verified: boolean;
+};
+
+type Permissions = {
+  buyer: BuyerPermissions;
+  seller: SellerPermissions;
+};
+
+export default async function DealRoomPermissions({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+
+  const [permissions, setPermissions] = useState<Permissions>({
     buyer: {
       canViewDocuments: true,
       canSendMessages: true,
@@ -24,145 +46,81 @@ export default function DealRoomPermissions({ params }) {
     },
   });
 
-  function toggle(role, field) {
-    setPermissions((prev) => ({
-      ...prev,
-      [role]: {
-        ...prev[role],
-        [field]: !prev[role][field],
-      },
-    }));
+  // ✅ toggle with safe indexing
+  function toggle(
+    role: keyof Permissions,
+    field: keyof BuyerPermissions | keyof SellerPermissions
+  ) {
+    setPermissions((prev) => {
+      const updatedRole = { ...prev[role] } as any; // safe cast
+      updatedRole[field] = !updatedRole[field];
+      return {
+        ...prev,
+        [role]: updatedRole,
+      };
+    });
   }
 
   return (
-    <main className="max-w-5xl mx-auto py-20 px-6 space-y-16">
-      {/* HEADER */}
+    <main className="max-w-4xl mx-auto py-20 px-6 space-y-10">
       <header className="space-y-2">
-        <h1 className="text-4xl font-bold">Deal Room Permissions</h1>
-        <p className="text-gray-600 text-lg">
-          Manage access and capabilities for this deal room.
+        <h1 className="text-3xl font-bold">Permissions Management</h1>
+        <p className="text-gray-600">
+          Manage buyer and seller permissions for deal room {id}.
         </p>
       </header>
 
-      {/* BUYER PERMISSIONS */}
-      <section className="p-8 border rounded-xl bg-white shadow space-y-6">
+      {/* Buyer Permissions */}
+      <section className="p-6 border rounded-xl bg-white shadow space-y-4">
         <h2 className="text-2xl font-bold">Buyer Permissions</h2>
-
-        <div className="space-y-4">
-          <label className="flex items-center gap-3">
-            <input
-              type="checkbox"
-              checked={permissions.buyer.canViewDocuments}
-              onChange={() => toggle("buyer", "canViewDocuments")}
-              className="w-5 h-5"
-            />
-            <span className="text-lg">Can view documents</span>
-          </label>
-
-          <label className="flex items-center gap-3">
-            <input
-              type="checkbox"
-              checked={permissions.buyer.canSendMessages}
-              onChange={() => toggle("buyer", "canSendMessages")}
-              className="w-5 h-5"
-            />
-            <span className="text-lg">Can send messages</span>
-          </label>
-
-          <label className="flex items-center gap-3">
-            <input
-              type="checkbox"
-              checked={permissions.buyer.canScheduleCalls}
-              onChange={() => toggle("buyer", "canScheduleCalls")}
-              className="w-5 h-5"
-            />
-            <span className="text-lg">Can schedule calls</span>
-          </label>
-
-          <label className="flex items-center gap-3">
-            <input
-              type="checkbox"
-              checked={permissions.buyer.ndaSigned}
-              onChange={() => toggle("buyer", "ndaSigned")}
-              className="w-5 h-5"
-            />
-            <span className="text-lg">NDA signed</span>
-          </label>
-
-          <label className="flex items-center gap-3">
-            <input
-              type="checkbox"
-              checked={permissions.buyer.verified}
-              onChange={() => toggle("buyer", "verified")}
-              className="w-5 h-5"
-            />
-            <span className="text-lg">Buyer verified</span>
-          </label>
-        </div>
+        {Object.keys(permissions.buyer).map((field) => {
+          const typedField = field as keyof BuyerPermissions;
+          return (
+            <div
+              key={field}
+              className="flex justify-between items-center p-4 bg-gray-50 border rounded-xl shadow-sm"
+            >
+              <span className="text-gray-800">{field}</span>
+              <button
+                onClick={() => toggle("buyer", typedField)}
+                className={`px-6 py-2 rounded-xl font-semibold shadow ${
+                  permissions.buyer[typedField]
+                    ? "bg-green-600 text-white hover:bg-green-700"
+                    : "bg-blue-600 text-white hover:bg-blue-700"
+                }`}
+              >
+                {permissions.buyer[typedField] ? "Enabled" : "Disabled"}
+              </button>
+            </div>
+          );
+        })}
       </section>
 
-      {/* SELLER PERMISSIONS */}
-      <section className="p-8 border rounded-xl bg-white shadow space-y-6">
+      {/* Seller Permissions */}
+      <section className="p-6 border rounded-xl bg-white shadow space-y-4">
         <h2 className="text-2xl font-bold">Seller Permissions</h2>
-
-        <div className="space-y-4">
-          <label className="flex items-center gap-3">
-            <input
-              type="checkbox"
-              checked={permissions.seller.canViewBuyerInfo}
-              onChange={() => toggle("seller", "canViewBuyerInfo")}
-              className="w-5 h-5"
-            />
-            <span className="text-lg">Can view buyer information</span>
-          </label>
-
-          <label className="flex items-center gap-3">
-            <input
-              type="checkbox"
-              checked={permissions.seller.canSendMessages}
-              onChange={() => toggle("seller", "canSendMessages")}
-              className="w-5 h-5"
-            />
-            <span className="text-lg">Can send messages</span>
-          </label>
-
-          <label className="flex items-center gap-3">
-            <input
-              type="checkbox"
-              checked={permissions.seller.canUploadDocuments}
-              onChange={() => toggle("seller", "canUploadDocuments")}
-              className="w-5 h-5"
-            />
-            <span className="text-lg">Can upload documents</span>
-          </label>
-
-          <label className="flex items-center gap-3">
-            <input
-              type="checkbox"
-              checked={permissions.seller.verified}
-              onChange={() => toggle("seller", "verified")}
-              className="w-5 h-5"
-            />
-            <span className="text-lg">Seller verified</span>
-          </label>
-        </div>
+        {Object.keys(permissions.seller).map((field) => {
+          const typedField = field as keyof SellerPermissions;
+          return (
+            <div
+              key={field}
+              className="flex justify-between items-center p-4 bg-gray-50 border rounded-xl shadow-sm"
+            >
+              <span className="text-gray-800">{field}</span>
+              <button
+                onClick={() => toggle("seller", typedField)}
+                className={`px-6 py-2 rounded-xl font-semibold shadow ${
+                  permissions.seller[typedField]
+                    ? "bg-green-600 text-white hover:bg-green-700"
+                    : "bg-blue-600 text-white hover:bg-blue-700"
+                }`}
+              >
+                {permissions.seller[typedField] ? "Enabled" : "Disabled"}
+              </button>
+            </div>
+          );
+        })}
       </section>
-
-      {/* SAVE BUTTON */}
-      <button
-        onClick={() => alert("Demo mode: Permissions saved!")}
-        className="w-full px-10 py-4 bg-blue-600 text-white text-lg font-semibold rounded-lg shadow hover:bg-blue-700 transition"
-      >
-        Save Permissions
-      </button>
-
-      {/* BACK */}
-      <a
-        href={`/deal-room/${id}/dashboard`}
-        className="block text-gray-600 underline text-sm text-center"
-      >
-        Back to Deal Room Dashboard
-      </a>
     </main>
   );
 }

@@ -1,7 +1,7 @@
 
 
 
-export default function DealRoomTimeline({ params }) {
+export default function DealRoomTimeline({ params }: any) {
   const { id } = params;
 
   // Demo-mode timeline (replace with API later)

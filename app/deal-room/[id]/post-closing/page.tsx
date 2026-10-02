@@ -1,11 +1,10 @@
 "use client";
-"use client";
 
 
 
 import { useState } from "react";
 
-export default function DealRoomPostClosing({ params }) {
+export default function DealRoomPostClosing({ params }: any) {
   const { id } = params;
 
   const summary = {
@@ -39,9 +38,9 @@ export default function DealRoomPostClosing({ params }) {
     riskLevel: "Low",
   };
 
-  const [completed, setCompleted] = useState({});
+const [completed, setCompleted] = useState<Record<string, boolean>>({});
 
-  function toggleTask(task) {
+function toggleTask(task: string) {
     setCompleted((prev) => ({
       ...prev,
       [task]: !prev[task],

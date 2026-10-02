@@ -5,7 +5,7 @@
 
 import { useState } from "react";
 
-export default function DealRoomMilestones({ params }) {
+export default function DealRoomMilestones({ params }: any) {
   const { id } = params;
 
   const initialMilestones = [
@@ -20,7 +20,7 @@ export default function DealRoomMilestones({ params }) {
 
   const [milestones, setMilestones] = useState(initialMilestones);
 
-  function toggle(id) {
+function toggle(id: string) {
     const updated = milestones.map((m) =>
       m.id === id ? { ...m, done: !m.done } : m
     );

@@ -1,10 +1,15 @@
+"use client";
 
+type BreachLevel = "high" | "medium" | "low";
 
+export default async function DealRoomSLA({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
 
-export default function DealRoomSLA({ params }) {
-  const { id } = params;
-
-  // Demo-mode SLA data (replace with API later)
+  // ✅ Demo-mode SLA data (replace with API later)
   const sla = {
     overallScore: 86, // %
     buyerResponseTime: "1h 05m",
@@ -16,19 +21,20 @@ export default function DealRoomSLA({ params }) {
       {
         type: "seller-response",
         text: "Seller response exceeded 24h SLA",
-        level: "medium",
+        level: "medium" as BreachLevel,
         time: "2026-07-21 18:10",
       },
       {
         type: "document-turnaround",
         text: "Document upload delayed beyond SLA",
-        level: "high",
+        level: "high" as BreachLevel,
         time: "2026-07-22 09:30",
       },
     ],
   };
 
-  function badge(level) {
+  // ✅ Explicitly typed badge function
+  function badge(level: BreachLevel) {
     switch (level) {
       case "high":
         return "bg-red-600 text-white";
@@ -56,8 +62,7 @@ export default function DealRoomSLA({ params }) {
         <h2 className="text-2xl font-bold">Overall SLA Score</h2>
         <p className="text-6xl font-bold text-blue-600">{sla.overallScore}%</p>
         <p className="text-gray-700">
-          Score based on responsiveness, turnaround, compliance reaction, and
-          checklist speed.
+          Score based on responsiveness, turnaround, compliance reaction, and checklist speed.
         </p>
       </section>
 
@@ -65,55 +70,38 @@ export default function DealRoomSLA({ params }) {
       <section className="grid grid-cols-1 md:grid-cols-2 gap-10">
         <div className="p-10 border rounded-xl bg-white shadow space-y-4">
           <h3 className="text-xl font-bold">Buyer Response Time</h3>
-          <p className="text-4xl font-bold text-blue-600">
-            {sla.buyerResponseTime}
-          </p>
+          <p className="text-4xl font-bold text-blue-600">{sla.buyerResponseTime}</p>
           <p className="text-gray-700">Average time for buyer to reply.</p>
         </div>
 
         <div className="p-10 border rounded-xl bg-white shadow space-y-4">
           <h3 className="text-xl font-bold">Seller Response Time</h3>
-          <p className="text-4xl font-bold text-blue-600">
-            {sla.sellerResponseTime}
-          </p>
+          <p className="text-4xl font-bold text-blue-600">{sla.sellerResponseTime}</p>
           <p className="text-gray-700">Average time for seller to reply.</p>
         </div>
 
         <div className="p-10 border rounded-xl bg-white shadow space-y-4">
           <h3 className="text-xl font-bold">Document Turnaround</h3>
-          <p className="text-4xl font-bold text-blue-600">
-            {sla.documentTurnaround}
-          </p>
-          <p className="text-gray-700">
-            Average time for seller to upload requested documents.
-          </p>
+          <p className="text-4xl font-bold text-blue-600">{sla.documentTurnaround}</p>
+          <p className="text-gray-700">Average time for seller to upload requested documents.</p>
         </div>
 
         <div className="p-10 border rounded-xl bg-white shadow space-y-4">
           <h3 className="text-xl font-bold">Checklist Completion Speed</h3>
-          <p className="text-4xl font-bold text-blue-600">
-            {sla.checklistCompletionSpeed}
-          </p>
-          <p className="text-gray-700">
-            Average time for buyer to complete checklist tasks.
-          </p>
+          <p className="text-4xl font-bold text-blue-600">{sla.checklistCompletionSpeed}</p>
+          <p className="text-gray-700">Average time for buyer to complete checklist tasks.</p>
         </div>
 
         <div className="p-10 border rounded-xl bg-white shadow space-y-4 md:col-span-2">
           <h3 className="text-xl font-bold">Compliance Reaction Time</h3>
-          <p className="text-4xl font-bold text-blue-600">
-            {sla.complianceReactionTime}
-          </p>
-          <p className="text-gray-700">
-            Average time to respond to compliance alerts.
-          </p>
+          <p className="text-4xl font-bold text-blue-600">{sla.complianceReactionTime}</p>
+          <p className="text-gray-700">Average time to respond to compliance alerts.</p>
         </div>
       </section>
 
       {/* SLA BREACHES */}
       <section className="space-y-6">
         <h2 className="text-2xl font-bold">SLA Breaches</h2>
-
         {sla.breaches.map((b, idx) => (
           <div
             key={idx}
@@ -123,7 +111,6 @@ export default function DealRoomSLA({ params }) {
               <span className="font-semibold">{b.text}</span>
               <span className="text-gray-500 text-sm">{b.time}</span>
             </div>
-
             <span className={`px-3 py-1 rounded-full ${badge(b.level)}`}>
               {b.level.toUpperCase()}
             </span>

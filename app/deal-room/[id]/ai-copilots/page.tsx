@@ -1,7 +1,7 @@
 
 
 
-export default function DealRoomSentiment({ params }) {
+export default function DealRoomSentiment({ params }: any) {
   const { id } = params;
 
   // Demo-mode sentiment data (replace with API later)

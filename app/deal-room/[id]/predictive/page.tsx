@@ -1,7 +1,7 @@
 
 
 
-export default function DealRoomPredictiveAnalytics({ params }) {
+export default function DealRoomPredictiveAnalytics({ params }: any) {
   const { id } = params;
 
   // Demo-mode predictive analytics (replace with API later)

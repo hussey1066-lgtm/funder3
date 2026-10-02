@@ -1,65 +1,57 @@
 "use client";
-"use client";
-
-
 
 import { useState } from "react";
 
-export default function SellerMessageThread({ params }) {
+export default function SellerMessageThread({ params }: any) {
   const { id } = params;
+  const [reply, setReply] = useState("");
 
-  // Demo conversation data
-  const threads = {
+  // Demo conversation data: multiple threads
+  const demoThreads: Record<string, {
+    business: string;
+    buyer: string;
+    messages: { from: string; text: string }[];
+  }> = {
     "1": {
-      buyer: "John Carter",
-      business: "Coffee Shop",
+      business: "Coffee Supplies Ltd",
+      buyer: "Alice",
       messages: [
-        { from: "buyer", text: "Hi, I'm interested in this business. Is it still available?" },
-        { from: "seller", text: "Hi John! Yes, it's available. Happy to answer any questions." },
-        { from: "buyer", text: "Great! Can you share the monthly revenue?" },
+        { from: "seller", text: "Hello Alice, thanks for your order." },
+        { from: "buyer", text: "When will it ship?" },
+        { from: "seller", text: "It will ship tomorrow morning." },
       ],
     },
     "2": {
-      buyer: "Emily Stone",
-      business: "Retail Store",
+      business: "Office Furniture Co",
+      buyer: "Bob",
       messages: [
-        { from: "buyer", text: "Can you share more financial details?" },
-        { from: "seller", text: "Absolutely. What specifically would you like to know?" },
+        { from: "buyer", text: "Do you have bulk discounts?" },
+        { from: "seller", text: "Yes, we offer 10% off for 20+ units." },
       ],
     },
     "3": {
-      buyer: "Michael Reyes",
-      business: "Gym",
+      business: "Tech Gadgets Inc",
+      buyer: "Charlie",
       messages: [
-        { from: "buyer", text: "I'd like to schedule a visit this week." },
-        { from: "seller", text: "Sure! I can arrange a tour anytime after Wednesday." },
+        { from: "seller", text: "Hi Charlie, your invoice is attached." },
+        { from: "buyer", text: "Got it, thanks." },
       ],
     },
   };
 
-  const thread = threads[id];
-
-  const [reply, setReply] = useState("");
-
-  function sendMessage() {
-    alert("Demo mode: Message sent!");
-    setReply("");
-  }
+  const thread = demoThreads[id];
 
   if (!thread) {
     return (
       <main className="max-w-4xl mx-auto p-10">
         <h1 className="text-3xl font-bold">Conversation Not Found</h1>
-        <p className="text-gray-600 mt-4">
-          This conversation does not exist.
-        </p>
+        <p className="text-gray-600 mt-4">This conversation does not exist.</p>
       </main>
     );
   }
 
   return (
     <main className="max-w-4xl mx-auto py-20 px-6 space-y-12">
-
       {/* HEADER */}
       <header className="space-y-2">
         <h1 className="text-3xl font-bold">{thread.business}</h1>
@@ -92,7 +84,7 @@ export default function SellerMessageThread({ params }) {
         />
 
         <button
-          onClick={sendMessage}
+          onClick={() => console.log("sendMessage")}
           className="w-full px-10 py-4 bg-blue-600 text-white text-lg font-semibold rounded-lg shadow hover:bg-blue-700 transition"
         >
           Send Reply
@@ -105,7 +97,6 @@ export default function SellerMessageThread({ params }) {
           Back to Messages
         </a>
       </section>
-
     </main>
   );
 }

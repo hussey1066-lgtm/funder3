@@ -2,80 +2,66 @@
 
 import { useState, useRef } from "react";
 
-export default function DocumentUpload({ onUpload }) {
-  const [files, setFiles] = useState([]);
-  const dropRef = useRef(null);
+// ✅ Define props type
+type DocumentUploadProps = {
+  onUpload: (files: File[]) => void;
+};
 
-  const handleFiles = (selected) => {
-    const arr = Array.from(selected);
-    setFiles(arr);
+export default function DocumentUpload({ onUpload }: DocumentUploadProps) {
+  const [files, setFiles] = useState<File[]>([]);
+  const dropRef = useRef<HTMLDivElement | null>(null);
 
-    if (onUpload) {
-      onUpload(arr);
+  const handleFiles = (newFiles: FileList) => {
+    const fileArray = Array.from(newFiles);
+    setFiles((prev) => [...prev, ...fileArray]);
+    onUpload(fileArray);
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      handleFiles(e.dataTransfer.files);
+      e.dataTransfer.clearData();
     }
   };
 
-  const handleInputChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
       handleFiles(e.target.files);
     }
   };
 
-  const handleDrop = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    const dropped = e.dataTransfer.files;
-    if (dropped.length > 0) {
-      handleFiles(dropped);
-    }
-  };
-
-  const handleDragOver = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-  };
-
   return (
-    <div className="space-y-6">
-      {/* Upload Box */}
-      <div
-        ref={dropRef}
-        onDrop={handleDrop}
-        onDragOver={handleDragOver}
-        className="border-2 border-dashed border-gray-300 rounded-xl p-10 text-center cursor-pointer bg-gray-50 hover:bg-gray-100 transition"
+    <div
+      ref={dropRef}
+      onDragOver={(e) => e.preventDefault()}
+      onDrop={handleDrop}
+      className="border-2 border-dashed border-gray-400 rounded-xl p-10 text-center cursor-pointer"
+    >
+      <p className="text-gray-600 mb-4">Drag & drop documents here or click to upload</p>
+      <input
+        type="file"
+        multiple
+        onChange={handleChange}
+        className="hidden"
+        id="fileInput"
+      />
+      <label
+        htmlFor="fileInput"
+        className="px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold shadow hover:bg-blue-700 transition cursor-pointer"
       >
-        <p className="text-gray-700 mb-4">Drag & drop documents here</p>
+        Select Files
+      </label>
 
-        <p className="text-gray-500 text-sm mb-6">or</p>
-
-        <label className="inline-block bg-blue-600 text-white px-6 py-3 rounded-xl cursor-pointer">
-          Select Files
-          <input
-            type="file"
-            multiple
-            className="hidden"
-            onChange={handleInputChange}
-          />
-        </label>
-      </div>
-
-      {/* File List */}
+      {/* File list */}
       {files.length > 0 && (
-        <div className="border rounded-xl p-6 bg-white shadow-sm">
-          <h3 className="text-xl font-semibold mb-4">Selected Documents</h3>
-
-          <ul className="space-y-2 text-gray-700">
-            {files.map((file, index) => (
-              <li key={index} className="flex justify-between items-center">
-                <span>{file.name}</span>
-                <span className="text-gray-500 text-sm">
-                  {(file.size / 1024).toFixed(1)} KB
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="mt-6 space-y-2 text-left">
+          {files.map((file, idx) => (
+            <li key={idx} className="text-gray-800">
+              {file.name}
+            </li>
+          ))}
+        </ul>
       )}
     </div>
   );

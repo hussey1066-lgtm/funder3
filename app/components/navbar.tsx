@@ -1,7 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 
-export default function NavBar() {
+export default function Navbar() {
   const router = useRouter();
 
   return (
@@ -30,18 +30,15 @@ export default function NavBar() {
           investors
         </span>
 
-        <span style={{ cursor: "pointer" }} onClick={() => router.push("/businesses")}>
+        <span style={{ cursor: "pointer" }} onClick={() => router.push("/business")}>
           businesses
         </span>
 
-        <span style={{ cursor: "pointer" }} onClick={() => router.push("/business-market")}>
+        <span style={{ cursor: "pointer" }} onClick={() => router.push("/business")}>
           business market
         </span>
 
-        <span
-          style={{ cursor: "pointer" }}
-          onClick={() => router.push("/public-pages/property")}
-        >
+        <span style={{ cursor: "pointer" }} onClick={() => router.push("/property")}>
           property
         </span>
 
@@ -51,13 +48,6 @@ export default function NavBar() {
 
         <span style={{ cursor: "pointer" }} onClick={() => router.push("/aftercare")}>
           aftercare
-        </span>
-
-        <span
-          style={{ cursor: "pointer" }}
-          onClick={() => router.push("/public-pages/what-is-funder")}
-        >
-          what is funder?
         </span>
       </div>
 

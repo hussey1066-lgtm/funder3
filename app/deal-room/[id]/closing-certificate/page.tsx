@@ -1,169 +1,64 @@
 "use client";
-"use client";
-
-
 
 import { useState } from "react";
 
-export default function DealRoomClosingCertificate({ params }) {
+export default function DealRoomClosingCertificate({ params }: any) {
   const { id } = params;
 
   const [form, setForm] = useState({
-    buyerName: "",
-    sellerName: "",
-    businessName: "",
-    closingDate: "",
-    amount: "",
-    reference: "",
+    signedBy: "",
+    date: "",
+    notes: "",
   });
 
-  const [generated, setGenerated] = useState(false);
-
-  function updateField(field: string, value: string) {
-    setForm((prev) => ({ ...prev, [field]: value }));
-  }
-
-  function generate() {
-    if (
-      !form.buyerName ||
-      !form.sellerName ||
-      !form.businessName ||
-      !form.closingDate ||
-      !form.amount ||
-      !form.reference
-    ) {
-      setGenerated(false);
-      return;
-    }
-    setGenerated(true);
-  }
-
   return (
-    <main className="max-w-6xl mx-auto py-20 px-6 space-y-20">
+    <main className="max-w-5xl mx-auto py-20 px-6 space-y-16">
       {/* HEADER */}
       <header className="space-y-2">
-        <h1 className="text-4xl font-bold">Closing Certificate Generator</h1>
+        <h1 className="text-4xl font-bold">Deal Room Closing Certificate</h1>
         <p className="text-gray-600 text-lg">
-          Generate a formal closing certificate for this deal room.
+          Closing certificate for deal room {id}.
         </p>
       </header>
 
       {/* FORM */}
-      <section className="p-10 border rounded-xl bg-white shadow space-y-8">
-        <h2 className="text-2xl font-bold">Closing Details</h2>
+      <section className="space-y-6">
+        <div className="flex flex-col gap-4">
+          <label className="flex flex-col">
+            <span className="font-semibold">Signed By</span>
+            <input
+              type="text"
+              value={form.signedBy}
+              onChange={(e) => setForm({ ...form, signedBy: e.target.value })}
+              className="border rounded px-3 py-2"
+            />
+          </label>
 
-        <div className="space-y-4">
-          <input
-            className="w-full border rounded-xl p-3 text-lg"
-            placeholder="Buyer Name"
-            value={form.buyerName}
-            onChange={(e) => updateField("buyerName", e.target.value)}
-          />
-          <input
-            className="w-full border rounded-xl p-3 text-lg"
-            placeholder="Seller Name"
-            value={form.sellerName}
-            onChange={(e) => updateField("sellerName", e.target.value)}
-          />
-          <input
-            className="w-full border rounded-xl p-3 text-lg"
-            placeholder="Business Name"
-            value={form.businessName}
-            onChange={(e) => updateField("businessName", e.target.value)}
-          />
-          <input
-            type="date"
-            className="w-full border rounded-xl p-3 text-lg"
-            value={form.closingDate}
-            onChange={(e) => updateField("closingDate", e.target.value)}
-          />
-          <input
-            type="number"
-            className="w-full border rounded-xl p-3 text-lg"
-            placeholder="Closing Amount (£)"
-            value={form.amount}
-            onChange={(e) => updateField("amount", e.target.value)}
-          />
-          <input
-            className="w-full border rounded-xl p-3 text-lg"
-            placeholder="Closing Reference ID"
-            value={form.reference}
-            onChange={(e) => updateField("reference", e.target.value)}
-          />
+          <label className="flex flex-col">
+            <span className="font-semibold">Date</span>
+            <input
+              type="date"
+              value={form.date}
+              onChange={(e) => setForm({ ...form, date: e.target.value })}
+              className="border rounded px-3 py-2"
+            />
+          </label>
 
-          <button
-            onClick={generate}
-            className="w-full mt-4 px-10 py-4 bg-blue-600 text-white text-lg font-semibold rounded-xl shadow hover:bg-blue-700 transition"
-          >
-            Generate Certificate
-          </button>
+          <label className="flex flex-col">
+            <span className="font-semibold">Notes</span>
+            <textarea
+              value={form.notes}
+              onChange={(e) => setForm({ ...form, notes: e.target.value })}
+              className="border rounded px-3 py-2"
+            />
+          </label>
         </div>
       </section>
-
-      {/* CERTIFICATE PREVIEW */}
-      {generated && (
-        <section className="p-10 border rounded-2xl bg-white shadow space-y-8">
-          <div className="text-center space-y-2">
-            <h2 className="text-3xl font-bold tracking-wide">
-              DEAL CLOSING CERTIFICATE
-            </h2>
-            <p className="text-gray-500 text-sm">
-              Deal Room ID: <span className="font-semibold">{id}</span>
-            </p>
-          </div>
-
-          <div className="space-y-4 text-lg text-gray-800">
-            <p>
-              This certificate confirms that{" "}
-              <span className="font-semibold">{form.buyerName}</span> has
-              completed the acquisition of{" "}
-              <span className="font-semibold">{form.businessName}</span> from{" "}
-              <span className="font-semibold">{form.sellerName}</span>.
-            </p>
-
-            <p>
-              The transaction was completed on{" "}
-              <span className="font-semibold">
-                {form.closingDate || "—"}
-              </span>{" "}
-              for a total consideration of{" "}
-              <span className="font-semibold">
-                £
-                {form.amount
-                  ? Number(form.amount).toLocaleString()
-                  : "—"}
-              </span>
-              .
-            </p>
-
-            <p>
-              Closing Reference:{" "}
-              <span className="font-semibold">{form.reference}</span>
-            </p>
-
-            <p className="text-sm text-gray-600 mt-6">
-              This certificate is generated by the Funder Deal Room Closing
-              Engine and reflects the final agreed terms recorded in the
-              platform.
-            </p>
-          </div>
-
-          <div className="flex justify-between items-center pt-6 border-t mt-4">
-            <div className="text-left text-sm text-gray-700">
-              <p>Buyer Signature: ______________________</p>
-              <p className="mt-2">Seller Signature: ______________________</p>
-            </div>
-            <div className="text-right text-sm text-gray-500">
-              <p>Generated by Deal Room Closing Certificate Generator</p>
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* BACK */}
       <a
         href={`/deal-room/${id}/dashboard`}
-        className="block text-center mt-10 px-5 py-3 bg-gray-100 border rounded-xl"
+        className="block text-gray-600 underline text-sm text-center"
       >
         Back to Deal Room Dashboard
       </a>

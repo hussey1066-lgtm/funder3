@@ -1,7 +1,7 @@
 
 
 
-export default function DealRoom({ params }) {
+export default function DealRoom({ params }: any) {
   const id = params?.id ?? null;
 
   return (

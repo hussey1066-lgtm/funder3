@@ -1,12 +1,19 @@
 "use client";
-"use client";
-
-
 
 import { useState } from "react";
 
-export default function DealRoomTransitionSupport({ params }) {
-  const { id } = params;
+type ChatMessage = {
+  from: string;
+  text: string;
+  time: string;
+};
+
+export default async function DealRoomTransitionSupport({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
 
   const supportContacts = [
     {
@@ -48,19 +55,19 @@ export default function DealRoomTransitionSupport({ params }) {
     },
   ];
 
-  const [messages, setMessages] = useState([]);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
 
   function sendMessage() {
     if (!input.trim()) return;
 
-    const newMessage = {
+    const newMessage: ChatMessage = {
       from: "Buyer",
       text: input,
       time: new Date().toLocaleString(),
     };
 
-    const aiReply = {
+    const aiReply: ChatMessage = {
       from: "AI Support",
       text:
         "Thanks for your message. I’ll help you with that. If this requires seller or advisor input, I’ll route it to the correct party.",
@@ -84,7 +91,6 @@ export default function DealRoomTransitionSupport({ params }) {
       {/* SUPPORT CONTACTS */}
       <section className="p-10 border rounded-xl bg-white shadow space-y-6">
         <h2 className="text-2xl font-bold">Support Contacts</h2>
-
         <div className="space-y-6">
           {supportContacts.map((c, idx) => (
             <div
@@ -103,7 +109,6 @@ export default function DealRoomTransitionSupport({ params }) {
       {/* FAQ SECTION */}
       <section className="p-10 border rounded-xl bg-white shadow space-y-6">
         <h2 className="text-2xl font-bold">Frequently Asked Questions</h2>
-
         <div className="space-y-4">
           {faqs.map((f, idx) => (
             <div
@@ -120,7 +125,6 @@ export default function DealRoomTransitionSupport({ params }) {
       {/* SUPPORT CHAT */}
       <section className="p-10 border rounded-xl bg-white shadow space-y-6">
         <h2 className="text-2xl font-bold">Support Chat</h2>
-
         <div className="space-y-4 max-h-96 overflow-y-auto border p-4 rounded-xl bg-gray-50">
           {messages.map((m, idx) => (
             <div key={idx} className="space-y-1 p-3 border-b">
@@ -132,7 +136,6 @@ export default function DealRoomTransitionSupport({ params }) {
             </div>
           ))}
         </div>
-
         <div className="flex gap-4">
           <input
             className="flex-1 border rounded-xl p-3 text-lg"

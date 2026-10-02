@@ -1,8 +1,8 @@
 
 
 
-export default function DealRoomDocumentViewer({ params }) {
-  const { id, docId } = params;
+export default function DealRoomDocumentViewer({ params }: any) {
+  const {id, docId } = params;
 
   // Demo documents
   const documents = {
@@ -32,7 +32,7 @@ export default function DealRoomDocumentViewer({ params }) {
     },
   };
 
-  const doc = documents[docId];
+const doc = documents[docId as keyof typeof documents];
 
   if (!doc) {
     return (

@@ -1,14 +1,32 @@
 "use client";
 
-import { createContext, useState } from "react";
+import { createContext, useState, ReactNode } from "react";
 
-export const authcontext = createContext(null);
+// ✅ Create context with proper typing
+type AuthContextType = {
+  user: any;
+  setUser: React.Dispatch<React.SetStateAction<any>>;
+  logout: () => void;
+};
 
-export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
+export const authcontext = createContext<AuthContextType | null>(null);
+
+// ✅ Explicitly type children
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<any>(null);
+
+  const logout = () => {
+    setUser(null);
+  };
+
+  const value: AuthContextType = {
+    user,
+    setUser,
+    logout,
+  };
 
   return (
-    <authcontext.Provider value={{ user, setUser }}>
+    <authcontext.Provider value={value}>
       {children}
     </authcontext.Provider>
   );

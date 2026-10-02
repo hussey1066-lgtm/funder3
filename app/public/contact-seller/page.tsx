@@ -1,99 +1,77 @@
 "use client";
-"use client";
-
-
 
 import { useState } from "react";
 
-export default function ContactSeller() {
-  const [form, setForm] = useState({
+// ✅ Define form type
+type FormData = {
+  name: string;
+  email: string;
+  message: string;
+};
+
+export default function ContactSellerPage() {
+  const [form, setForm] = useState<FormData>({
     name: "",
     email: "",
-    phone: "",
     message: "",
   });
 
-  function updateField(field, value) {
+  // ✅ Explicitly typed update function
+  function updateField(field: keyof FormData, value: string) {
     setForm((prev) => ({ ...prev, [field]: value }));
   }
 
-  function send() {
-    alert("Demo mode: Message sent to seller!");
+  function handleSubmit() {
+    alert(`Message sent to seller: ${form.name} (${form.email})`);
   }
 
   return (
-    <main className="max-w-4xl mx-auto py-20 px-6 space-y-12">
-      <h1 className="text-4xl font-bold">Contact Seller</h1>
-      <p className="text-gray-600 text-lg">
-        Send a message to the seller about this business.
-      </p>
+    <main className="max-w-4xl mx-auto py-20 px-6 space-y-10">
+      {/* HEADER */}
+      <header className="space-y-2">
+        <h1 className="text-4xl font-bold">Contact Seller</h1>
+        <p className="text-gray-600 text-lg">
+          Send a message to the seller about this listing.
+        </p>
+      </header>
 
-      <form className="space-y-8">
-
-        {/* Name */}
-        <div className="space-y-2">
-          <label className="font-semibold">Your Name *</label>
+      {/* FORM */}
+      <section className="p-10 border rounded-xl bg-white shadow space-y-6">
+        <div className="space-y-4">
           <input
-            type="text"
+            className="w-full border rounded-xl p-3"
+            placeholder="Your Name"
             value={form.name}
             onChange={(e) => updateField("name", e.target.value)}
-            className="w-full border rounded-lg p-3"
-            placeholder="e.g. John Doe"
           />
-        </div>
-
-        {/* Email */}
-        <div className="space-y-2">
-          <label className="font-semibold">Email *</label>
           <input
-            type="email"
+            className="w-full border rounded-xl p-3"
+            placeholder="Your Email"
             value={form.email}
             onChange={(e) => updateField("email", e.target.value)}
-            className="w-full border rounded-lg p-3"
-            placeholder="e.g. john@example.com"
           />
-        </div>
-
-        {/* Phone */}
-        <div className="space-y-2">
-          <label className="font-semibold">Phone Number</label>
-          <input
-            type="text"
-            value={form.phone}
-            onChange={(e) => updateField("phone", e.target.value)}
-            className="w-full border rounded-lg p-3"
-            placeholder="Optional"
-          />
-        </div>
-
-        {/* Message */}
-        <div className="space-y-2">
-          <label className="font-semibold">Message *</label>
           <textarea
+            className="w-full border rounded-xl p-3"
+            placeholder="Your Message"
             value={form.message}
             onChange={(e) => updateField("message", e.target.value)}
-            className="w-full border rounded-lg p-3 h-32"
-            placeholder="Write your message to the seller..."
           />
+          <button
+            onClick={handleSubmit}
+            className="px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold shadow hover:bg-blue-700 transition"
+          >
+            Send Message
+          </button>
         </div>
+      </section>
 
-        {/* Send Button */}
-        <button
-          type="button"
-          onClick={send}
-          className="w-full px-10 py-4 bg-blue-600 text-white text-lg font-semibold rounded-lg shadow hover:bg-blue-700 transition"
-        >
-          Send Message
-        </button>
-
-        {/* Back */}
-        <a
-          href="/businesses-for-sale"
-          className="block text-gray-600 underline text-sm text-center"
-        >
-          Back to Listings
-        </a>
-      </form>
+      {/* BACK */}
+      <a
+        href="/marketplace"
+        className="block text-center mt-10 px-5 py-3 bg-gray-100 border rounded-xl"
+      >
+        Back to Marketplace
+      </a>
     </main>
   );
 }
