@@ -1,0 +1,151 @@
+{
+  "engine": "andyMarketing",
+  "version": "1.0",
+
+  "outputs": {
+    "listingDescription": true,
+    "seoTitle": true,
+    "metaDescription": true,
+    "keywords": true,
+    "facebookPost": true,
+    "instagramPost": true,
+    "linkedinPost": true,
+    "xPost": true,
+    "youtubeDescription": true,
+    "brochure": true,
+    "buyerProfile": true,
+    "imagePrompts": true
+  },
+
+  "listingTemplates": {
+    "headline": "{bedrooms}-Bedroom {propertyType} in {location}",
+
+    "opening": "This attractive {propertyType} is located in {location} and offers an excellent combination of comfort, lifestyle and convenience.",
+
+    "features": "The property benefits from {features} and provides accommodation ideally suited to modern living.",
+
+    "bestFeature": "One of the standout features of the property is {bestFeature}.",
+
+    "location": "The property enjoys an excellent location with access to {locationBenefits}.",
+
+    "closing": "Early viewing is highly recommended to appreciate everything this property has to offer."
+  },
+
+  "seo": {
+    "title": "{bedrooms} Bedroom {propertyType} For Sale in {location}",
+
+    "metaDescription": "Discover this {bedrooms} bedroom {propertyType} in {location} featuring {features}. Contact us today for further information.",
+
+    "keywords": [
+      "{propertyType} for sale",
+      "{location} property",
+      "{bedrooms} bedroom property",
+      "{bestFeature}",
+      "property investment",
+      "holiday home",
+      "family home"
+    ]
+  },
+
+  "socialMedia": {
+    "facebook": {
+      "headline": "New Property Opportunity",
+      "body": "Discover this fantastic {propertyType} in {location}. Featuring {features} and ideal for buyers seeking {lifestyle}."
+    },
+
+    "instagram": {
+      "headline": "Property Spotlight",
+      "body": "🏡 {propertyType} | 📍 {location} | ✨ {bestFeature}",
+
+      "hashtags": [
+        "#PropertyForSale",
+        "#DreamHome",
+        "#RealEstate",
+        "#LuxuryLiving",
+        "#PropertyInvestment"
+      ]
+    },
+
+    "linkedin": {
+      "headline": "Property Opportunity",
+      "body": "A well-presented {propertyType} located in {location}. Featuring {features} and appealing to both owner occupiers and investors."
+    },
+
+    "x": {
+      "headline": "New Listing",
+      "body": "{propertyType} in {location}. Highlights include {bestFeature}."
+    },
+
+    "youtube": {
+      "headline": "Property Tour",
+      "body": "Join us on a tour of this {propertyType} in {location}, featuring {features} and {bestFeature}."
+    }
+  },
+
+  "brochure": {
+    "cover": {
+      "title": "{propertyType} in {location}",
+      "subtitle": "{bedrooms} Bedrooms | {bathrooms} Bathrooms",
+      "tagline": "Presented by Funder"
+    },
+
+    "overview": {
+      "heading": "Property Overview",
+      "body": "Located in {location}, this property offers {features} and provides exceptional lifestyle opportunities."
+    },
+
+    "location": {
+      "heading": "Location Benefits",
+      "body": "Close to {locationBenefits}"
+    },
+
+    "closing": {
+      "heading": "Arrange a Viewing",
+      "body": "Contact us today to learn more."
+    }
+  },
+
+  "buyerProfiles": {
+    "familyBuyer": [
+      "closeToSchools",
+      "garden",
+      "familyArea"
+    ],
+
+    "holidayBuyer": [
+      "beach",
+      "restaurants",
+      "tourismArea"
+    ],
+
+    "retirementBuyer": [
+      "quietArea",
+      "healthcareNearby",
+      "lowMaintenance"
+    ],
+
+    "investor": [
+      "rentalPotential",
+      "transportLinks",
+      "growthArea"
+    ],
+
+    "luxuryBuyer": [
+      "pool",
+      "seaView",
+      "premiumLocation"
+    ]
+  },
+
+  "imagePrompts": {
+    "hero": "Luxury property exterior, premium real estate photography, photorealistic, no text",
+
+    "family": "Family home with garden, welcoming atmosphere, professional property photography, photorealistic, no text",
+
+    "lifestyle": "Mediterranean lifestyle property, outdoor living, premium real estate photography, photorealistic, no text",
+
+    "investment": "Investment opportunity property, modern architecture, professional real estate marketing image, photorealistic, no text",
+
+    "drone": "Drone aerial property photography showing home, plot and surrounding area, photorealistic, no text"
+  }
+}

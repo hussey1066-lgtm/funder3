@@ -1,0 +1,216 @@
+{
+  "engine": "andyJourneyEngine",
+  "version": "1.0",
+
+  "journeys": {
+    "propertySeller": {
+      "name": "Property Seller Journey",
+      "entryTemplate": "sellerTemplates.welcome.firstVisit",
+
+      "steps": [
+        {
+          "id": "aboutYou",
+          "title": "About You",
+          "template": "sellerTemplates.welcome.firstVisit",
+          "next": "propertyIntent"
+        },
+
+        {
+          "id": "propertyIntent",
+          "title": "Property Intent",
+          "template": "sellerTemplates.propertyProfile.created",
+          "next": "propertyType"
+        },
+
+        {
+          "id": "propertyType",
+          "title": "Property Type",
+          "template": "sellerTemplates.propertyProfile.created",
+          "next": "location"
+        },
+
+        {
+          "id": "location",
+          "title": "Location",
+          "template": "sellerTemplates.propertyProfile.created",
+          "next": "propertyDetails"
+        },
+
+        {
+          "id": "propertyDetails",
+          "title": "Property Details",
+          "template": "sellerTemplates.propertyProfile.created",
+          "next": "features"
+        },
+
+        {
+          "id": "features",
+          "title": "Features & Amenities",
+          "template": "sellerTemplates.propertyProfile.created",
+          "next": "locationBenefits"
+        },
+
+        {
+          "id": "locationBenefits",
+          "title": "Location Benefits",
+          "template": "sellerTemplates.propertyProfile.created",
+          "next": "marketing"
+        },
+
+        {
+          "id": "marketing",
+          "title": "Marketing Information",
+          "template": "sellerTemplates.marketing.ready",
+          "next": "price"
+        },
+
+        {
+          "id": "price",
+          "title": "Price & Timescale",
+          "template": "sellerTemplates.marketing.ready",
+          "next": "viewings"
+        },
+
+        {
+          "id": "viewings",
+          "title": "Viewing Responsibility",
+          "template": "sellerTemplates.viewings.request",
+          "next": "publish"
+        },
+
+        {
+          "id": "publish",
+          "title": "Publish Listing",
+          "template": "sellerTemplates.marketing.ready",
+          "next": null
+        }
+      ]
+    },
+
+    "propertyBuyer": {
+      "name": "Property Buyer Journey",
+      "entryTemplate": "buyerTemplates.welcome.firstVisit",
+
+      "steps": [
+        {
+          "id": "intent",
+          "title": "Buyer Intent",
+          "template": "buyerTemplates.intent.propertyPurpose",
+          "next": "location"
+        },
+
+        {
+          "id": "location",
+          "title": "Location",
+          "template": "buyerTemplates.location.request",
+          "next": "propertyProfile"
+        },
+
+        {
+          "id": "propertyProfile",
+          "title": "Property Requirements",
+          "template": "buyerTemplates.propertyProfile.propertyType",
+          "next": "lifestyle"
+        },
+
+        {
+          "id": "lifestyle",
+          "title": "Lifestyle Preferences",
+          "template": "buyerTemplates.lifestyle.intro",
+          "next": "features"
+        },
+
+        {
+          "id": "features",
+          "title": "Property Features",
+          "template": "buyerTemplates.features.request",
+          "next": "budget"
+        },
+
+        {
+          "id": "budget",
+          "title": "Budget",
+          "template": "buyerTemplates.budget.request",
+          "next": "finance"
+        },
+
+        {
+          "id": "finance",
+          "title": "Financial Position",
+          "template": "buyerTemplates.finance.request",
+          "next": "matching"
+        },
+
+        {
+          "id": "matching",
+          "title": "Property Matching",
+          "template": "buyerTemplates.matching.matchFound",
+          "next": "viewings"
+        },
+
+        {
+          "id": "viewings",
+          "title": "Viewings",
+          "template": "buyerTemplates.viewings.request",
+          "next": "offers"
+        },
+
+        {
+          "id": "offers",
+          "title": "Offer Stage",
+          "template": "offerTemplates.buyer.readyToOffer",
+          "next": "progression"
+        },
+
+        {
+          "id": "progression",
+          "title": "Progression",
+          "template": "progressionTemplates.started",
+          "next": "completion"
+        },
+
+        {
+          "id": "completion",
+          "title": "Completion",
+          "template": "buyerTemplates.completion.completed",
+          "next": null
+        }
+      ]
+    }
+  },
+
+  "eventRouting": {
+    "buyerMatch": "buyerTemplates.matching.matchFound",
+    "viewingRequested": "sellerTemplates.viewings.request",
+    "viewingConfirmed": "buyerTemplates.viewings.confirmed",
+
+    "offerReceived": "offerTemplates.seller.offerReceived",
+    "offerAccepted": "offerTemplates.seller.acceptOffer",
+    "offerRejected": "offerTemplates.buyer.offerRejected",
+
+    "counterOffer": "offerTemplates.buyer.counterOfferReceived",
+
+    "documentsMissing": "progressionTemplates.documents.missing",
+    "delay": "progressionTemplates.delay.general",
+
+    "exchangeReady": "offerTemplates.completion.exchangeReady",
+    "contractsExchanged": "offerTemplates.completion.contractsExchanged",
+
+    "completion": "buyerTemplates.completion.completed"
+  },
+
+  "marketingOutputs": [
+    "listingDescription",
+    "seoTitle",
+    "metaDescription",
+    "keywords",
+    "facebookPost",
+    "instagramPost",
+    "linkedinPost",
+    "xPost",
+    "youtubeDescription",
+    "brochure",
+    "buyerProfile",
+    "imagePrompts"
+  ]
+}
