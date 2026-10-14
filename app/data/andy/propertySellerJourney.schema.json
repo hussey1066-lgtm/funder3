@@ -1,0 +1,220 @@
+{
+  "$schema": "andy.property.seller.v1",
+
+  "stageSchema": {
+    "id": "string",
+
+    "title": "string",
+
+    "description": "string",
+
+    "category": "string",
+
+    "tone": "string",
+
+    "required": true,
+
+    "progressWeight": 0,
+
+    "estimatedMinutes": 0,
+
+    "message": "string",
+
+    "ui": {
+      "layout": "questionnaire",
+
+      "icon": "home",
+
+      "theme": "seller",
+
+      "showProgress": true,
+
+      "showSidebar": true,
+
+      "showSummary": true,
+
+      "showAndyAvatar": true,
+
+      "showWatch": true,
+
+      "allowSave": true,
+
+      "allowSkip": false,
+
+      "animation": "slide",
+
+      "primaryActionLabel": "Continue",
+
+      "secondaryActionLabel": "Save Draft",
+
+      "cardStyle": "standard",
+
+      "responsive": {
+        "mobile": {
+          "columns": 1,
+          "sidebar": false,
+          "summary": false,
+          "cardWidth": "full",
+          "inputSize": "large",
+          "buttonLayout": "stack"
+        },
+
+        "tablet": {
+          "columns": 2,
+          "sidebar": false,
+          "summary": true,
+          "cardWidth": "medium",
+          "inputSize": "medium",
+          "buttonLayout": "inline"
+        },
+
+        "desktop": {
+          "columns": 2,
+          "sidebar": true,
+          "summary": true,
+          "cardWidth": "wide",
+          "inputSize": "medium",
+          "buttonLayout": "inline"
+        }
+      },
+
+      "presentation": {
+        "heroImage": true,
+
+        "andyAvatar": true,
+
+        "showWatch": true,
+
+        "backgroundStyle": "gradient",
+
+        "illustration": "property"
+      }
+    },
+
+    "inputs": [
+      {
+        "field": "string",
+
+        "label": "string",
+
+        "type": "text",
+
+        "required": true,
+
+        "placeholder": "string",
+
+        "helpText": "string",
+
+        "options": [],
+
+        "min": null,
+
+        "max": null,
+
+        "unit": null
+      }
+    ],
+
+    "validations": [
+      {
+        "type": "required",
+        "message": "This field is required."
+      }
+    ],
+
+    "outputs": [],
+
+    "dependencies": [],
+
+    "completionCriteria": [],
+
+    "analytics": {
+      "trackStageEntry": true,
+      "trackStageCompletion": true,
+      "trackAbandonment": true
+    },
+
+    "next": null
+  },
+
+  "enums": {
+    "categories": [
+      "onboarding",
+      "seller",
+      "listing",
+      "property",
+      "location",
+      "marketing",
+      "commercial",
+      "operations",
+      "matching",
+      "transaction",
+      "legal",
+      "completion",
+      "aftercare"
+    ],
+
+    "tones": [
+      "warm",
+      "curious",
+      "professional",
+      "advisory",
+      "positive",
+      "balanced",
+      "celebratory",
+      "supportive"
+    ],
+
+    "layouts": [
+      "singleColumn",
+      "twoColumn",
+      "wizard",
+      "questionnaire",
+      "summary",
+      "review",
+      "completion"
+    ],
+
+    "themes": [
+      "neutral",
+      "seller",
+      "buyer",
+      "marketing",
+      "transaction",
+      "completion"
+    ],
+
+    "animations": [
+      "fade",
+      "slide",
+      "scale",
+      "none"
+    ],
+
+    "cardStyles": [
+      "standard",
+      "highlight",
+      "premium",
+      "success"
+    ],
+
+    "backgroundStyles": [
+      "solid",
+      "gradient",
+      "glass",
+      "image"
+    ],
+
+    "illustrations": [
+      "seller",
+      "buyer",
+      "property",
+      "location",
+      "marketing",
+      "offer",
+      "negotiation",
+      "completion",
+      "aftercare"
+    ]
+  }
+}
