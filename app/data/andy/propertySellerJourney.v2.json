@@ -1,0 +1,366 @@
+{
+  "journey": "propertySeller",
+  "version": "2.0",
+
+  "metadata": {
+    "name": "Property Seller Journey",
+    "owner": "Andy",
+    "personality": "Calm, professional, supportive",
+    "estimatedDurationMinutes": 20,
+    "totalStages": 20
+  },
+
+  "stages": [
+    {
+      "id": "welcome",
+      "title": "Welcome",
+      "category": "onboarding",
+      "progressWeight": 1,
+      "next": "aboutSeller"
+    },
+
+    {
+      "id": "aboutSeller",
+      "title": "About Seller",
+      "category": "seller",
+      "progressWeight": 3,
+
+      "inputs": [
+        {
+          "field": "sellerName",
+          "type": "text",
+          "required": true
+        },
+        {
+          "field": "email",
+          "type": "email",
+          "required": true
+        },
+        {
+          "field": "phone",
+          "type": "phone",
+          "required": true
+        }
+      ],
+
+      "next": "propertyIntent"
+    },
+
+    {
+      "id": "propertyIntent",
+      "title": "Property Intent",
+      "category": "listing",
+
+      "inputs": [
+        {
+          "field": "saleIntent",
+          "type": "select",
+          "required": true,
+
+          "options": [
+            "Sell",
+            "Rent",
+            "Sell and Rent"
+          ]
+        }
+      ],
+
+      "next": "propertyType"
+    },
+
+    {
+      "id": "propertyType",
+      "title": "Property Type",
+      "category": "listing",
+
+      "inputs": [
+        {
+          "field": "propertyType",
+          "type": "select",
+          "required": true,
+
+          "options": [
+            "Villa",
+            "Apartment",
+            "Townhouse",
+            "Bungalow",
+            "Country House",
+            "Penthouse",
+            "Commercial",
+            "Plot"
+          ]
+        }
+      ],
+
+      "next": "location"
+    },
+
+    {
+      "id": "location",
+      "title": "Location",
+      "category": "location",
+
+      "inputs": [
+        {
+          "field": "country",
+          "type": "text",
+          "required": true
+        },
+        {
+          "field": "region",
+          "type": "text",
+          "required": true
+        },
+        {
+          "field": "city",
+          "type": "text",
+          "required": true
+        },
+        {
+          "field": "postcode",
+          "type": "text",
+          "required": false
+        }
+      ],
+
+      "next": "propertyDetails"
+    },
+
+    {
+      "id": "propertyDetails",
+      "title": "Property Details",
+      "category": "property",
+
+      "inputs": [
+        {
+          "field": "bedrooms",
+          "type": "number",
+          "required": true
+        },
+        {
+          "field": "bathrooms",
+          "type": "number",
+          "required": true
+        },
+        {
+          "field": "builtArea",
+          "type": "number",
+          "required": true
+        },
+        {
+          "field": "plotSize",
+          "type": "number",
+          "required": false
+        }
+      ],
+
+      "next": "features"
+    },
+
+    {
+      "id": "features",
+      "title": "Features",
+      "category": "property",
+
+      "inputs": [
+        {
+          "field": "features",
+          "type": "multiselect",
+
+          "options": [
+            "Pool",
+            "Garage",
+            "Garden",
+            "Terrace",
+            "Sea View",
+            "Lift",
+            "Air Conditioning",
+            "Home Office",
+            "Solar Panels"
+          ]
+        }
+      ],
+
+      "next": "locationBenefits"
+    },
+
+    {
+      "id": "locationBenefits",
+      "title": "Location Benefits",
+      "category": "location",
+
+      "inputs": [
+        {
+          "field": "locationBenefits",
+          "type": "multiselect",
+
+          "options": [
+            "Beach",
+            "Golf",
+            "Marina",
+            "Airport",
+            "Schools",
+            "Restaurants",
+            "Healthcare",
+            "Shopping"
+          ]
+        }
+      ],
+
+      "next": "marketingProfile"
+    },
+
+    {
+      "id": "marketingProfile",
+      "title": "Marketing Profile",
+      "category": "marketing",
+
+      "inputs": [
+        {
+          "field": "bestFeature",
+          "type": "text",
+          "required": true
+        },
+        {
+          "field": "propertyStory",
+          "type": "textarea"
+        },
+        {
+          "field": "targetBuyer",
+          "type": "select",
+
+          "options": [
+            "Family",
+            "Retirement",
+            "Holiday",
+            "Investor",
+            "Luxury"
+          ]
+        }
+      ],
+
+      "next": "pricing"
+    },
+
+    {
+      "id": "pricing",
+      "title": "Pricing",
+      "category": "commercial",
+
+      "inputs": [
+        {
+          "field": "askingPrice",
+          "type": "currency",
+          "required": true
+        },
+        {
+          "field": "timescale",
+          "type": "select",
+
+          "options": [
+            "Immediate",
+            "3 Months",
+            "6 Months",
+            "Flexible"
+          ]
+        }
+      ],
+
+      "next": "viewingResponsibility"
+    },
+
+    {
+      "id": "viewingResponsibility",
+      "title": "Viewing Responsibility",
+      "category": "operations",
+
+      "inputs": [
+        {
+          "field": "keyHolder",
+          "type": "select",
+
+          "options": [
+            "Owner",
+            "Estate Agent",
+            "Family Member",
+            "Tenant",
+            "Friend"
+          ]
+        },
+        {
+          "field": "contactName",
+          "type": "text"
+        },
+        {
+          "field": "contactPhone",
+          "type": "phone"
+        }
+      ],
+
+      "next": "publish"
+    },
+
+    {
+      "id": "publish",
+      "title": "Publish",
+      "category": "launch",
+      "next": "buyerMatch"
+    },
+
+    {
+      "id": "buyerMatch",
+      "title": "Buyer Match",
+      "category": "matching",
+      "next": "offer"
+    },
+
+    {
+      "id": "offer",
+      "title": "Offer",
+      "category": "transaction",
+      "next": "negotiation"
+    },
+
+    {
+      "id": "negotiation",
+      "title": "Negotiation",
+      "category": "transaction",
+      "next": "saleAgreed"
+    },
+
+    {
+      "id": "saleAgreed",
+      "title": "Sale Agreed",
+      "category": "transaction",
+      "next": "progression"
+    },
+
+    {
+      "id": "progression",
+      "title": "Progression",
+      "category": "legal",
+      "next": "exchange"
+    },
+
+    {
+      "id": "exchange",
+      "title": "Exchange",
+      "category": "legal",
+      "next": "completion"
+    },
+
+    {
+      "id": "completion",
+      "title": "Completion",
+      "category": "completion",
+      "next": "aftercare"
+    },
+
+    {
+      "id": "aftercare",
+      "title": "Aftercare",
+      "category": "aftercare",
+      "next": null
+    }
+  ]
+}
