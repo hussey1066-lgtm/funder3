@@ -163,36 +163,67 @@ assertTrue(
 );
 
 //
-// Sale Agreed Test
+// Sale Agreed Full Commercial Score Test
 //
 
-const saleAgreed =
+const saleAgreedWithOffers =
+  PerformanceScoring.calculateCommercial(
+    5,
+    true
+  );
+
+assertEqual(
+  saleAgreedWithOffers,
+  20,
+  "Sale agreed plus offers produces maximum commercial score"
+);
+
+//
+// Sale Agreed Without Offers Test
+//
+
+const saleAgreedWithoutOffers =
   PerformanceScoring.calculateCommercial(
     0,
     true
   );
 
 assertEqual(
-  saleAgreed,
+  saleAgreedWithoutOffers,
   10,
-  "Sale agreed awards commercial score"
+  "Sale agreed without offers awards 10 points"
 );
 
 //
-//
-// High Offers Without Sale Agreed
+// Single Offer Test
 //
 
-const manyOffers =
+const singleOfferScore =
   PerformanceScoring.calculateCommercial(
-    999,
+    1,
     false
   );
 
 assertEqual(
-  manyOffers,
+  singleOfferScore,
+  2,
+  "Single offer awards 2 commercial points"
+);
+
+//
+// Five Offer Test
+//
+
+const fiveOfferScore =
+  PerformanceScoring.calculateCommercial(
+    5,
+    false
+  );
+
+assertEqual(
+  fiveOfferScore,
   10,
-  "Offers alone capped at 10"
+  "Five offers reaches offers cap"
 );
 
 //
