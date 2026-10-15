@@ -1,0 +1,192 @@
+{
+  "schema": "andy.ui.v1",
+
+  "layout": {
+    "types": [
+      "singleColumn",
+      "twoColumn",
+      "wizard",
+      "questionnaire",
+      "summary",
+      "review",
+      "completion"
+    ]
+  },
+
+  "theme": {
+    "types": [
+      "neutral",
+      "seller",
+      "buyer",
+      "marketing",
+      "transaction",
+      "completion"
+    ]
+  },
+
+  "animation": {
+    "types": [
+      "fade",
+      "slide",
+      "scale",
+      "none"
+    ]
+  },
+
+  "cardStyle": {
+    "types": [
+      "standard",
+      "highlight",
+      "premium",
+      "success"
+    ]
+  },
+
+  "responsive": {
+    "mobile": {
+      "columns": 1,
+      "sidebar": false,
+      "summary": false,
+      "cardWidth": "full",
+      "inputSize": "large",
+      "buttonLayout": "stack"
+    },
+
+    "tablet": {
+      "columns": 2,
+      "sidebar": false,
+      "summary": true,
+      "cardWidth": "medium",
+      "inputSize": "medium",
+      "buttonLayout": "inline"
+    },
+
+    "desktop": {
+      "columns": 2,
+      "sidebar": true,
+      "summary": true,
+      "cardWidth": "wide",
+      "inputSize": "medium",
+      "buttonLayout": "inline"
+    }
+  },
+
+  "presentation": {
+    "backgroundStyles": [
+      "solid",
+      "gradient",
+      "glass",
+      "image"
+    ],
+
+    "illustrations": [
+      "seller",
+      "buyer",
+      "property",
+      "location",
+      "marketing",
+      "offer",
+      "negotiation",
+      "completion",
+      "aftercare"
+    ]
+  },
+
+  "defaults": {
+    "layout": "questionnaire",
+    "theme": "seller",
+
+    "showProgress": true,
+    "showSidebar": true,
+    "showSummary": true,
+
+    "showAndyAvatar": true,
+    "showWatch": true,
+
+    "allowSave": true,
+    "allowSkip": false,
+
+    "animation": "slide",
+
+    "primaryActionLabel": "Continue",
+
+    "secondaryActionLabel": "Save Draft",
+
+    "cardStyle": "standard",
+
+    "presentation": {
+      "heroImage": false,
+      "andyAvatar": true,
+      "showWatch": true,
+      "backgroundStyle": "gradient",
+      "illustration": "property"
+    }
+  },
+
+  "stageUiTemplate": {
+    "layout": "questionnaire",
+
+    "icon": "home",
+
+    "theme": "seller",
+
+    "showProgress": true,
+
+    "showSidebar": true,
+
+    "showSummary": true,
+
+    "showAndyAvatar": true,
+
+    "showWatch": true,
+
+    "allowSave": true,
+
+    "allowSkip": false,
+
+    "animation": "slide",
+
+    "primaryActionLabel": "Continue",
+
+    "secondaryActionLabel": "Save Draft",
+
+    "cardStyle": "standard",
+
+    "responsive": {
+      "mobile": {
+        "columns": 1,
+        "sidebar": false,
+        "summary": false,
+        "cardWidth": "full",
+        "inputSize": "large",
+        "buttonLayout": "stack"
+      },
+
+      "tablet": {
+        "columns": 2,
+        "sidebar": false,
+        "summary": true,
+        "cardWidth": "medium",
+        "inputSize": "medium",
+        "buttonLayout": "inline"
+      },
+
+      "desktop": {
+        "columns": 2,
+        "sidebar": true,
+        "summary": true,
+        "cardWidth": "wide",
+        "inputSize": "medium",
+        "buttonLayout": "inline"
+      }
+    },
+
+    "presentation": {
+      "heroImage": false,
+      "andyAvatar": true,
+      "showWatch": true,
+      "backgroundStyle": "gradient",
+      "illustration": "property"
+    }
+  }
+}
