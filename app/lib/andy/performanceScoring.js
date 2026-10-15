@@ -1,13 +1,40 @@
 export class PerformanceScoring {
+  static safeNumber(value) {
+    if (
+      value === null ||
+      value === undefined ||
+      Number.isNaN(value)
+    ) {
+      return 0;
+    }
+
+    return Math.max(0, value);
+  }
+
   static calculateVisibilityScore(metrics = {}) {
-    const views = metrics.views || 0;
-    const impressions = metrics.impressions || 0;
-    const saves = metrics.saves || 0;
-    const enquiries = metrics.enquiries || 0;
-    const viewingRequests = metrics.viewingRequests || 0;
-    const completedViewings = metrics.completedViewings || 0;
-    const offers = metrics.offers || 0;
-    const saleAgreed = metrics.saleAgreed || false;
+    const views =
+      this.safeNumber(metrics.views);
+
+    const impressions =
+      this.safeNumber(metrics.impressions);
+
+    const saves =
+      this.safeNumber(metrics.saves);
+
+    const enquiries =
+      this.safeNumber(metrics.enquiries);
+
+    const viewingRequests =
+      this.safeNumber(metrics.viewingRequests);
+
+    const completedViewings =
+      this.safeNumber(metrics.completedViewings);
+
+    const offers =
+      this.safeNumber(metrics.offers);
+
+    const saleAgreed =
+      metrics.saleAgreed || false;
 
     const listingQuality =
       this.calculateListingQuality(metrics);
@@ -53,24 +80,30 @@ export class PerformanceScoring {
       conversion,
       commercial,
 
-      score: Math.min(
-        100,
-        Math.round(total)
+      score: Math.max(
+        0,
+        Math.min(
+          100,
+          Math.round(total)
+        )
       )
     };
   }
 
   static calculateListingQuality(
-    metrics
+    metrics = {}
   ) {
     let score = 0;
+
+    const imageCount =
+      this.safeNumber(metrics.imageCount);
 
     if (metrics.descriptionComplete)
       score += 4;
 
-    if (metrics.imageCount >= 10)
+    if (imageCount >= 10)
       score += 4;
-    else if (metrics.imageCount >= 5)
+    else if (imageCount >= 5)
       score += 2;
 
     if (metrics.featuresComplete)
@@ -82,7 +115,10 @@ export class PerformanceScoring {
     if (metrics.marketingProfileComplete)
       score += 4;
 
-    return Math.min(20, score);
+    return Math.max(
+      0,
+      Math.min(20, score)
+    );
   }
 
   static calculateVisibility(
@@ -103,7 +139,10 @@ export class PerformanceScoring {
     else if (impressions >= 1000)
       score += 4;
 
-    return Math.min(20, score);
+    return Math.max(
+      0,
+      Math.min(20, score)
+    );
   }
 
   static calculateBuyerInterest(
@@ -131,7 +170,10 @@ export class PerformanceScoring {
       enquiryRate * 250
     );
 
-    return Math.min(20, score);
+    return Math.max(
+      0,
+      Math.min(20, score)
+    );
   }
 
   static calculateConversion(
@@ -162,7 +204,10 @@ export class PerformanceScoring {
       requestRate * 20
     );
 
-    return Math.min(20, score);
+    return Math.max(
+      0,
+      Math.min(20, score)
+    );
   }
 
   static calculateCommercial(
@@ -180,20 +225,25 @@ export class PerformanceScoring {
       score += 10;
     }
 
-    return Math.min(20, score);
+    return Math.max(
+      0,
+      Math.min(20, score)
+    );
   }
 
   static generateRecommendation(
     metrics = {}
   ) {
     const views =
-      metrics.views || 0;
+      this.safeNumber(metrics.views);
 
     const viewings =
-      metrics.completedViewings || 0;
+      this.safeNumber(
+        metrics.completedViewings
+      );
 
     const offers =
-      metrics.offers || 0;
+      this.safeNumber(metrics.offers);
 
     if (
       views > 200 &&
