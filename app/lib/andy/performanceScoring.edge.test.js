@@ -179,7 +179,8 @@ assertEqual(
 );
 
 //
-// High Offers Test
+//
+// High Offers Without Sale Agreed
 //
 
 const manyOffers =
@@ -190,8 +191,8 @@ const manyOffers =
 
 assertEqual(
   manyOffers,
-  20,
-  "Commercial score capped with huge offers"
+  10,
+  "Offers alone capped at 10"
 );
 
 //
