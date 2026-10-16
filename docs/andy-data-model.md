@@ -3,13 +3,14 @@
 Version: 1.0
 
 Checkpoint:
+
 - Branch: andy-foundation
 - Tag: andy-foundation-v1
 - Commit: df21ade
 
 ---
 
-# Purpose
+## Purpose
 
 Andy is not a chatbot.
 
@@ -25,7 +26,7 @@ Every journey must answer:
 
 ---
 
-# Andy Architecture
+## Andy Architecture
 
 Andy Brain
 │
@@ -43,7 +44,7 @@ Andy Brain
 
 ---
 
-# Core Components
+## Core Components
 
 ## Common Templates
 
@@ -82,7 +83,7 @@ Journeys.
 
 ---
 
-# Property Seller Journey
+## Property Seller Journey
 
 Stages:
 
@@ -113,7 +114,7 @@ app/data/andy/propertySellerJourney.json
 
 ---
 
-# Property Buyer Journey
+## Property Buyer Journey
 
 Stages:
 
@@ -141,7 +142,7 @@ app/data/andy/propertyBuyerJourney.json
 
 ---
 
-# Business Seller Journey
+## Business Seller Journey
 
 Stages:
 
@@ -162,7 +163,7 @@ app/data/andy/businessSellerJourney.json
 
 ---
 
-# Business Buyer Journey
+## Business Buyer Journey
 
 Stages:
 
@@ -181,7 +182,7 @@ app/data/andy/businessBuyerJourney.json
 
 ---
 
-# Funding Journey
+## Funding Journey
 
 Stages:
 
@@ -201,7 +202,7 @@ app/data/andy/fundingJourney.json
 
 ---
 
-# Investor Journey
+## Investor Journey
 
 Stages:
 
@@ -219,7 +220,7 @@ app/data/andy/investorJourney.json
 
 ---
 
-# Aftercare Journey
+## Aftercare Journey
 
 Stages:
 
@@ -236,7 +237,7 @@ app/data/andy/aftercareJourney.json
 
 ---
 
-# Marketing Engine
+## Marketing Engine
 
 Responsibilities:
 
@@ -258,7 +259,7 @@ Implemented
 
 ---
 
-# Journey Engine
+## Journey Engine
 
 Responsibilities:
 
@@ -276,7 +277,7 @@ Implemented
 
 ---
 
-# Message Router
+## Message Router
 
 Responsibilities:
 
@@ -299,7 +300,7 @@ Not Built
 
 ---
 
-# Runtime Engine
+## Runtime Engine
 
 Responsibilities:
 
@@ -318,7 +319,7 @@ Implemented (Foundation)
 
 ---
 
-# Current State
+## Current State
 
 Implemented:
 
@@ -335,7 +336,7 @@ Needs Rebuild:
 
 ---
 
-# Architectural Decision
+## Architectural Decision
 
 Current Model:
 

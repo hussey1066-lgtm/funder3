@@ -5,6 +5,7 @@ import BubbleCard from "./BubbleCard";
 
 type Bubble = {
   title: string;
+  description: string;
   link: string;
 };
 
@@ -12,49 +13,56 @@ type RotatingBubblesProps = {
   onSelect?: (bubble: Bubble) => void;
 };
 
-export default function RotatingBubbles({ onSelect }: RotatingBubblesProps) {
+export default function RotatingBubbles({
+  onSelect,
+}: RotatingBubblesProps) {
   const bubbles: Bubble[] = [
-    { title: "Need a Loan?", link: "/need-a-loan" },
-    { title: "Buy or Sell a Business", link: "/public/onboarding/business-step1" },
-    { title: "Buy or Sell a Property", link: "/public/onboarding/property-step1" },
-    { title: "Rent a Property / List a Property", link: "/public/onboarding/property-step1" },
-    { title: "Investors Needing Businesses", link: "/public/onboarding/buyer-step1" },
-    { title: "Businesses Needing Projects", link: "/public/onboarding/business-step1" },
-    { title: "Need a Business Professional", link: "/public/onboarding/local-step1" }
+    {
+      title: "Loans",
+      description: "Borrow • Lend • Finance",
+      link: "/need-a-loan",
+    },
+    {
+      title: "Investors",
+      description: "Capital • Opportunities",
+      link: "/investors",
+    },
+    {
+      title: "Businesses",
+      description: "Buy • Sell • Grow",
+      link: "/marketplace/businesses",
+    },
+    {
+      title: "Property",
+      description: "Buy • Sell • Rent",
+      link: "/marketplace/property",
+    },
+    {
+      title: "Agents",
+      description: "Professional Services",
+      link: "/services/agents",
+    },
+    {
+      title: "Aftercare",
+      description: "Support • Maintenance",
+      link: "/services/aftercare",
+    },
   ];
 
-  const radius = 230;
-  const stepAngle = (2 * Math.PI) / bubbles.length;
-
-  const [positions, setPositions] = useState<(Bubble | null)[]>(
-    Array(bubbles.length).fill(null)
-  );
-  const [loadedCount, setLoadedCount] = useState(0);
+  const [activeBubble, setActiveBubble] = useState(0);
 
   useEffect(() => {
-    if (loadedCount >= bubbles.length) return;
+    const timer = setInterval(() => {
+      setActiveBubble((prev) => (prev + 1) % bubbles.length);
+    }, 3500);
 
-    const timer = setTimeout(() => {
-      setPositions(prev => {
-        const updated = [...prev];
+    return () => clearInterval(timer);
+  }, [bubbles.length]);
 
-        // load next bubble into slot 0
-        updated[0] = bubbles[loadedCount];
-
-        // rotate array one step (last to front)
-        const rotated = [updated[updated.length - 1], ...updated.slice(0, updated.length - 1)];
-
-        return rotated;
-      });
-
-      setLoadedCount(prev => prev + 1);
-    }, 1450);
-
-    return () => clearTimeout(timer);
-  }, [loadedCount, bubbles.length]);
-
-  const centerX = 300;
-  const centerY = 300;
+  const radius = 240;
+  const centerX = 400;
+  const centerY = 200
+;
 
   return (
     <div
@@ -62,31 +70,45 @@ export default function RotatingBubbles({ onSelect }: RotatingBubblesProps) {
         position: "relative",
         width: 600,
         height: 600,
-        zIndex: 2
       }}
     >
-      {positions.map((bubble, posIndex) => {
-        if (!bubble) return null;
+      {bubbles.map((bubble, index) => {
+        const angle =
+          ((2 * Math.PI) / bubbles.length) * index -
+          Math.PI / 2;
 
-        const angle = posIndex * stepAngle;
-        const x = centerX + radius * Math.cos(angle);
-        const y = centerY + radius * Math.sin(angle);
+        const x =
+          centerX + radius * Math.cos(angle);
+
+        const y =
+          centerY + radius * Math.sin(angle);
+
+        const isActive =
+          activeBubble === index;
 
         return (
-<div
-  key={`${bubble.title}-${posIndex}`}
-  style={{
-    position: "absolute",
-    left: x,
-    top: y
-  }}
->
-<BubbleCard
-  title={bubble.title}
-  link={bubble.link}
-  onSelect={onSelect ?? (() => {})}
-/>
-</div>
+          <div
+            key={bubble.title}
+            style={{
+              position: "absolute",
+              left: x - 70,
+              top: y - 70,
+              transform: isActive
+                ? "scale(1.15)"
+                : "scale(1)",
+              transition:
+                "all .4s ease-in-out",
+              zIndex: isActive ? 50 : 10,
+            }}
+          >
+            <BubbleCard
+              title={bubble.title}
+              link={bubble.link}
+              onSelect={
+                onSelect ?? (() => {})
+              }
+            />
+          </div>
         );
       })}
     </div>

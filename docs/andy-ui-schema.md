@@ -4,7 +4,7 @@ Version: 1.0
 
 ---
 
-# Purpose
+## Purpose
 
 Andy Journeys must drive the user interface.
 
@@ -16,7 +16,7 @@ The journey files become the source of truth.
 
 ---
 
-# Stage Schema
+## Stage Schema
 
 Every stage must follow:
 
@@ -56,7 +56,7 @@ Every stage must follow:
 
 ---
 
-# UI Schema
+## UI Schema
 
 ```json
 {
@@ -98,7 +98,7 @@ Every stage must follow:
 
 ---
 
-# Layout Types
+## Layout Types
 
 ```json
 [
@@ -114,7 +114,7 @@ Every stage must follow:
 
 ---
 
-# Theme Types
+## Theme Types
 
 ```json
 [
@@ -129,7 +129,7 @@ Every stage must follow:
 
 ---
 
-# Animation Types
+## Animation Types
 
 ```json
 [
@@ -142,7 +142,7 @@ Every stage must follow:
 
 ---
 
-# Card Styles
+## Card Styles
 
 ```json
 [
@@ -155,7 +155,7 @@ Every stage must follow:
 
 ---
 
-# Responsive Schema
+## Responsive Schema
 
 ```json
 {
@@ -192,7 +192,7 @@ Every stage must follow:
 
 ---
 
-# Card Width Types
+## Card Width Types
 
 ```json
 [
@@ -204,7 +204,7 @@ Every stage must follow:
 
 ---
 
-# Input Size Types
+## Input Size Types
 
 ```json
 [
@@ -216,7 +216,7 @@ Every stage must follow:
 
 ---
 
-# Button Layout Types
+## Button Layout Types
 
 ```json
 [
@@ -227,7 +227,7 @@ Every stage must follow:
 
 ---
 
-# Presentation Schema
+## Presentation Schema
 
 ```json
 {
@@ -247,7 +247,7 @@ Every stage must follow:
 
 ---
 
-# Background Styles
+## Background Styles
 
 ```json
 [
@@ -260,7 +260,7 @@ Every stage must follow:
 
 ---
 
-# Illustration Types
+## Illustration Types
 
 ```json
 [
@@ -278,7 +278,7 @@ Every stage must follow:
 
 ---
 
-# Example Stage
+## Example Stage
 
 ```json
 {
@@ -383,7 +383,7 @@ Every stage must follow:
 
 ---
 
-# Design Principle
+## Design Principle
 
 The journey file controls:
 

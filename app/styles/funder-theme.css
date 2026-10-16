@@ -1,0 +1,31 @@
+:root {
+  --funder-gold: #d4af37;
+  --bg-primary: #0f172a;
+  --bg-secondary: #111827;
+
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  --text-primary: #ffffff;
+  --text-secondary: #cbd5e1;
+}
+
+.funder-glass {
+  background: rgba(255,255,255,.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 24px;
+}
+
+.funder-gold {
+  color: var(--funder-gold);
+}
+
+.funder-button {
+  background: var(--funder-gold);
+  color: #000;
+  font-weight: 700;
+  border-radius: 18px;
+  padding: 12px 24px;
+}

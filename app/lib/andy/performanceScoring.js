@@ -75,6 +75,7 @@ export class PerformanceScoring {
 
     return {
       listingQuality,
+       Math.round(listingQuality),
       visibility,
       buyerInterest,
       conversion,

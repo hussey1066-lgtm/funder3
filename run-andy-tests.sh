@@ -44,7 +44,20 @@ fi
 
 echo ""
 echo "✅ Edge case tests passed"
+echo "4. Analytics Wiring Tests"
+echo "----------------------------------"
+
+node --no-warnings app/lib/andy/analyticsEngine.test.js
+
+if [ $? -ne 0 ]; then
+  echo ""
+  echo "❌ Analytics wiring tests failed"
+  exit 1
+fi
+
 echo ""
+echo "✅ Analytics wiring tests passed"
+echo ""echo ""
 
 echo "=================================="
 echo "✅ ALL ANDY TESTS PASSED"

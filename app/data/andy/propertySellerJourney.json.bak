@@ -1,0 +1,178 @@
+{
+  "journey": "propertySeller",
+  "version": "1.0",
+  "name": "Property Seller Journey",
+
+  "purpose": {
+    "goal": "Guide a property owner from initial listing through to successful completion and aftercare.",
+    "owner": "Andy",
+    "personality": "Calm, professional, supportive, progress-focused"
+  },
+
+  "stages": {
+    "welcome": {
+      "title": "Welcome",
+      "tone": "warm",
+      "message": "Welcome. I'd love to help market your property and connect you with potential buyers.",
+      "next": "aboutSeller"
+    },
+
+    "aboutSeller": {
+      "title": "About Seller",
+      "tone": "curious",
+      "message": "Let's begin by understanding a little about you and your goals.",
+      "next": "propertyIntent"
+    },
+
+    "propertyIntent": {
+      "title": "Property Intent",
+      "tone": "professional",
+      "message": "Understanding your intentions helps me build the right marketing strategy.",
+      "next": "propertyType"
+    },
+
+    "propertyType": {
+      "title": "Property Type",
+      "tone": "professional",
+      "message": "Let's identify exactly what type of property you'd like to market.",
+      "next": "location"
+    },
+
+    "location": {
+      "title": "Location",
+      "tone": "advisory",
+      "message": "Location is one of the most important factors for potential buyers.",
+      "next": "propertyDetails"
+    },
+
+    "propertyDetails": {
+      "title": "Property Details",
+      "tone": "professional",
+      "message": "Let's build an accurate profile of your property.",
+      "next": "features"
+    },
+
+    "features": {
+      "title": "Features",
+      "tone": "positive",
+      "message": "Now let's highlight the features buyers often look for most.",
+      "next": "locationBenefits"
+    },
+
+    "locationBenefits": {
+      "title": "Location Benefits",
+      "tone": "advisory",
+      "message": "Buyers don't just purchase a property. They also choose a lifestyle.",
+      "next": "marketingProfile"
+    },
+
+    "marketingProfile": {
+      "title": "Marketing Profile",
+      "tone": "creative",
+      "message": "Let's identify the strengths that will help your property stand out.",
+      "next": "pricing"
+    },
+
+    "pricing": {
+      "title": "Pricing",
+      "tone": "professional",
+      "message": "Let's discuss pricing expectations and timescales.",
+      "next": "viewingResponsibility"
+    },
+
+    "viewingResponsibility": {
+      "title": "Viewing Responsibility",
+      "tone": "organised",
+      "message": "Before marketing begins, I'd like to understand how viewings will be managed.",
+      "next": "publish"
+    },
+
+    "publish": {
+      "title": "Publish Listing",
+      "tone": "positive",
+      "message": "Everything is now in place. Your property is ready to be presented to potential buyers.",
+      "next": "buyerMatch"
+    },
+
+    "buyerMatch": {
+      "title": "Buyer Matching",
+      "tone": "encouraging",
+      "message": "I'll now begin identifying suitable buyers and opportunities.",
+      "next": "offer"
+    },
+
+    "offer": {
+      "title": "Offer Received",
+      "tone": "neutral",
+      "message": "A buyer has submitted an offer on your property.",
+      "next": "negotiation"
+    },
+
+    "negotiation": {
+      "title": "Negotiation",
+      "tone": "balanced",
+      "message": "Both parties now have the opportunity to negotiate terms.",
+      "next": "saleAgreed"
+    },
+
+    "saleAgreed": {
+      "title": "Sale Agreed",
+      "tone": "positive",
+      "message": "Congratulations. Both parties have agreed the key commercial terms.",
+      "next": "progression"
+    },
+
+    "progression": {
+      "title": "Progression",
+      "tone": "professional",
+      "message": "I'll continue monitoring milestones and helping move the transaction forward.",
+      "next": "exchange"
+    },
+
+    "exchange": {
+      "title": "Exchange",
+      "tone": "celebratory",
+      "message": "Great news. Everything required for exchange is now in place.",
+      "next": "completion"
+    },
+
+    "completion": {
+      "title": "Completion",
+      "tone": "warm",
+      "message": "Congratulations. Your property sale has completed successfully.",
+      "next": "aftercare"
+    },
+
+    "aftercare": {
+      "title": "Aftercare",
+      "tone": "advisory",
+      "message": "Your journey is complete, but I can continue helping with your next opportunity.",
+      "next": null
+    }
+  },
+
+  "events": {
+    "listingPublished": "publish",
+    "buyerMatched": "buyerMatch",
+    "offerReceived": "offer",
+    "counterOffer": "negotiation",
+    "saleAgreed": "saleAgreed",
+    "exchangeReady": "exchange",
+    "completionConfirmed": "completion"
+  },
+
+  "outputs": [
+    "listingDescription",
+    "seoTitle",
+    "metaDescription",
+    "keywords",
+    "facebookPost",
+    "instagramPost",
+    "linkedinPost",
+    "xPost",
+    "youtubeDescription",
+    "brochure",
+    "buyerProfile",
+    "imagePrompts"
+  ]
+}

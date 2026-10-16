@@ -1,0 +1,109 @@
+"use client";
+
+import Image from "next/image";
+import RotatingBubbles from "./components/RotatingBubbles";
+
+export default function HomePage() {
+  return (
+    <div className="homepage">
+      <div className="marketplace-layout">
+
+        <aside className="andy-panel">
+          <h2>Andy AI</h2>
+
+          <p>Every journey starts somewhere.</p>
+
+          <p>Explore one of the six marketplaces.</p>
+
+          <p>
+            Looking for funding?
+            <br />
+            Looking to invest?
+            <br />
+            Buying or selling a business?
+            <br />
+            Buying, selling or renting property?
+            <br />
+            Looking for professional services?
+            <br />
+            Need aftercare support?
+          </p>
+
+          <div className="question-card">
+            <strong>Ask Andy</strong>
+
+            <div style={{ marginTop: "12px" }}>
+              I'll guide you through the journey and help
+              connect you with the right opportunities.
+            </div>
+          </div>
+        </aside>
+
+
+       <section className="watch-stage">
+  <div
+    className="watch-shell"
+    style={{
+      position: "relative",
+    }}
+  >
+    <div
+      style={{
+        position: "absolute",
+        left: "300px",
+        top: "300px",
+        width: "320px",
+        height: "320px",
+        transform: "translate(-50%, -50%)",
+        borderRadius: "50%",
+        overflow: "hidden",
+        border: "8px solid #d4af37",
+        boxShadow: "0 0 30px rgba(212,175,55,.4)",
+        zIndex: 1,
+      }}
+    >
+              <div
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  background: "#111827",
+                  color: "#fbbf24",
+                  fontSize: "32px",
+                  fontWeight: 800,
+                }}
+              >
+                THIS IS FUNDER
+              </div>
+ <RotatingBubbles />
+  </div>
+</section>
+
+ <aside className="marketplace-panel">
+          <h2>Marketplace</h2>
+
+          <p>
+            Select a marketplace bubble to begin.
+          </p>
+
+          <div className="question-card">
+            <h3>Loans</h3>
+
+            <div className="question-options">
+              <button>
+                Looking For Funding
+              </button>
+
+              <button>
+                Offering Funding
+              </button>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  );
+}
