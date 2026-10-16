@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start -p 3001",
-    "lint": "next lint"
+    "lint": "next lint",
+
+    "andy:test": "./run-andy-tests.sh",
+    "andy:test:core": "node --no-warnings app/lib/andy/performanceScoring.test.js",
+    "andy:test:edge": "node --no-warnings app/lib/andy/performanceScoring.edge.test.js"
   },
   "dependencies": {
     "lucide-react": "^1.49.0",
