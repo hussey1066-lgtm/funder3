@@ -210,40 +210,114 @@
       "next": "marketingProfile"
     },
 
+{
+  "id": "marketingProfile",
+  "title": "Marketing Profile",
+  "category": "marketing",
+
+  "inputs": [
     {
-      "id": "marketingProfile",
-      "title": "Marketing Profile",
-      "category": "marketing",
-
-      "inputs": [
-        {
-          "field": "bestFeature",
-          "type": "text",
-          "required": true
-        },
-        {
-          "field": "propertyStory",
-          "type": "textarea"
-        },
-        {
-          "field": "targetBuyer",
-          "type": "select",
-
-          "options": [
-            "Family",
-            "Retirement",
-            "Holiday",
-            "Investor",
-            "Luxury"
-          ]
-        }
-      ],
-
-      "next": "pricing"
+      "field": "bestFeature",
+      "type": "text",
+      "required": true
     },
-
     {
-      "id": "pricing",
+      "field": "propertyStory",
+      "type": "textarea"
+    },
+    {
+      "field": "targetBuyer",
+      "type": "select",
+
+      "options": [
+        "Family",
+        "Retirement",
+        "Holiday",
+        "Investor",
+        "Luxury"
+      ]
+    }
+  ],
+
+  "next": "marketingCreation"
+},
+
+{
+  "id": "marketingCreation",
+  "title": "Marketing Creation",
+  "category": "marketing",
+
+  "outputs": [
+    "listingDescription",
+    "seoTitle",
+    "metaDescription",
+    "keywords",
+    "facebookPost",
+    "instagramPost",
+    "linkedinPost",
+    "xPost",
+    "brochure",
+    "buyerPersona"
+  ],
+
+  "next": "marketingReview"
+},
+
+{
+  "id": "marketingReview",
+  "title": "Marketing Review",
+  "category": "marketing",
+
+  "inputs": [
+    {
+      "field": "marketingApproved",
+      "type": "boolean",
+      "required": true
+    }
+  ],
+
+  "next": "marketingPackage"
+},
+
+{
+  "id": "marketingPackage",
+  "title": "Marketing Package",
+  "category": "commercial",
+
+  "inputs": [
+    {
+      "field": "package",
+      "type": "select",
+      "required": true,
+
+      "options": [
+        "Professional",
+        "Premium"
+      ]
+    }
+  ],
+
+  "next": "payment"
+},
+
+{
+  "id": "payment",
+  "title": "Payment",
+  "category": "commercial",
+
+  "inputs": [
+    {
+      "field": "paymentStatus",
+      "type": "status",
+      "required": true
+    }
+  ],
+
+  "next": "pricing"
+},
+
+{
+  "id": "pricing",
       "title": "Pricing",
       "category": "commercial",
 
@@ -304,6 +378,41 @@
       "id": "publish",
       "title": "Publish",
       "category": "launch",
+
+      "next": "marketingAnalytics"
+    },
+
+    {
+      "id": "marketingAnalytics",
+      "title": "Marketing Analytics",
+      "category": "analytics",
+
+      "outputs": [
+        "views",
+        "saves",
+        "enquiries",
+        "viewingRequests",
+        "viewings",
+        "offers"
+      ],
+
+      "next": "visibilityScore"
+    },
+
+    {
+      "id": "visibilityScore",
+      "title": "Visibility Score",
+      "category": "analytics",
+
+      "outputs": [
+        "listingQualityScore",
+        "visibilityScore",
+        "interestScore",
+        "conversionScore",
+        "commercialScore",
+        "sellerPerformanceScore"
+      ],
+
       "next": "buyerMatch"
     },
 
@@ -311,6 +420,7 @@
       "id": "buyerMatch",
       "title": "Buyer Match",
       "category": "matching",
+
       "next": "offer"
     },
 
@@ -318,6 +428,7 @@
       "id": "offer",
       "title": "Offer",
       "category": "transaction",
+
       "next": "negotiation"
     },
 
@@ -325,6 +436,7 @@
       "id": "negotiation",
       "title": "Negotiation",
       "category": "transaction",
+
       "next": "saleAgreed"
     },
 
@@ -332,6 +444,7 @@
       "id": "saleAgreed",
       "title": "Sale Agreed",
       "category": "transaction",
+
       "next": "progression"
     },
 
@@ -339,6 +452,7 @@
       "id": "progression",
       "title": "Progression",
       "category": "legal",
+
       "next": "exchange"
     },
 
@@ -346,6 +460,7 @@
       "id": "exchange",
       "title": "Exchange",
       "category": "legal",
+
       "next": "completion"
     },
 
@@ -353,6 +468,7 @@
       "id": "completion",
       "title": "Completion",
       "category": "completion",
+
       "next": "aftercare"
     },
 
@@ -360,7 +476,8 @@
       "id": "aftercare",
       "title": "Aftercare",
       "category": "aftercare",
+
       "next": null
-    }
-  ]
-}
+       }
+     ]
+   }
