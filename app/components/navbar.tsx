@@ -9,7 +9,7 @@ export default function Navbar() {
       style={{
         width: "100%",
         background: "#111",
-        padding: "20px",
+        padding: "8px 20px",
         borderBottom: "1px solid #333",
         display: "flex",
         justifyContent: "space-between",

@@ -1,0 +1,306 @@
+"use client";
+
+import { useState } from "react";
+
+export default function AndyPropertyV2() {
+  const [step, setStep] = useState(1);
+
+  const [country, setCountry] = useState("");
+  const [propertyType, setPropertyType] = useState("");
+  const [location, setLocation] = useState("");
+  const [budget, setBudget] = useState("");
+  const [finance, setFinance] = useState("");
+
+  const cardStyle: React.CSSProperties = {
+    width: "100%",
+    padding: "24px",
+    marginBottom: "16px",
+    borderRadius: "20px",
+    border: "none",
+    cursor: "pointer",
+    color: "#fff",
+    textAlign: "left",
+    fontSize: "18px",
+    fontWeight: 600,
+  };
+
+  return (
+    <div
+      style={{
+        maxWidth: "700px",
+        margin: "0 auto",
+        padding: "20px",
+      }}
+    >
+      {step > 1 && (
+        <button
+          onClick={() => setStep(step - 1)}
+          style={{
+            marginBottom: "20px",
+            background: "transparent",
+            border: "none",
+            cursor: "pointer",
+            fontSize: "16px",
+          }}
+        >
+          ← Back
+        </button>
+      )}
+
+      {step === 1 && (
+        <>
+          <div
+            style={{
+              background: "#111827",
+              color: "#fff",
+              padding: "24px",
+              borderRadius: "20px",
+              marginBottom: "20px",
+            }}
+          >
+            <h2>🤖 Andy</h2>
+
+            <p>I see you've chosen Property.</p>
+
+            <p>What would you like to do?</p>
+          </div>
+
+          <button
+            style={{
+              ...cardStyle,
+              background: "#2563eb",
+            }}
+            onClick={() => setStep(2)}
+          >
+            🏡 Buy a Property
+          </button>
+        </>
+      )}
+
+      {step === 2 && (
+        <>
+          <h2>Which country are you interested in?</h2>
+
+          <button
+            style={{
+              ...cardStyle,
+              background: "#2563eb",
+            }}
+            onClick={() => {
+              setCountry("United Kingdom");
+              setStep(3);
+            }}
+          >
+            🇬🇧 United Kingdom
+          </button>
+
+          <button
+            style={{
+              ...cardStyle,
+              background: "#16a34a",
+            }}
+            onClick={() => {
+              setCountry("Australia");
+              setStep(3);
+            }}
+          >
+            🇦🇺 Australia
+          </button>
+        </>
+      )}
+
+      {step === 3 && (
+        <>
+          <h2>What type of property are you looking for?</h2>
+
+          <button
+            style={{
+              ...cardStyle,
+              background: "#2563eb",
+            }}
+            onClick={() => {
+              setPropertyType("Residential");
+              setStep(4);
+            }}
+          >
+            🏡 Residential
+          </button>
+
+          <button
+            style={{
+              ...cardStyle,
+              background: "#16a34a",
+            }}
+            onClick={() => {
+              setPropertyType("Commercial");
+              setStep(4);
+            }}
+          >
+            🏢 Commercial
+          </button>
+
+          <button
+            style={{
+              ...cardStyle,
+              background: "#d97706",
+            }}
+            onClick={() => {
+              setPropertyType("Land");
+              setStep(4);
+            }}
+          >
+            🌍 Land
+          </button>
+
+          <button
+            style={{
+              ...cardStyle,
+              background: "#9333ea",
+            }}
+            onClick={() => {
+              setPropertyType("Investment");
+              setStep(4);
+            }}
+          >
+            📈 Investment
+          </button>
+        </>
+      )}
+
+      {step === 4 && (
+        <>
+          <h2>Which location interests you?</h2>
+
+          {(country === "Australia"
+            ? [
+                "Sydney",
+                "Melbourne",
+                "Brisbane",
+                "Perth",
+              ]
+            : [
+                "London",
+                "Manchester",
+                "Birmingham",
+                "Liverpool",
+              ]).map((city) => (
+            <button
+              key={city}
+              style={{
+                ...cardStyle,
+                background: "#374151",
+              }}
+              onClick={() => {
+                setLocation(city);
+                setStep(5);
+              }}
+            >
+              📍 {city}
+            </button>
+          ))}
+        </>
+      )}
+
+      {step === 5 && (
+        <>
+          <h2>What is your budget?</h2>
+
+          {[
+            "Under £250k",
+            "£250k - £500k",
+            "£500k - £1m",
+            "£1m+",
+          ].map((item) => (
+            <button
+              key={item}
+              style={{
+                ...cardStyle,
+                background: "#1f2937",
+              }}
+              onClick={() => {
+                setBudget(item);
+                setStep(6);
+              }}
+            >
+              💷 {item}
+            </button>
+          ))}
+        </>
+      )}
+
+      {step === 6 && (
+        <>
+          <h2>How will you finance the purchase?</h2>
+
+          {[
+            "Mortgage",
+            "Cash",
+            "Investor Funding",
+            "Not Yet Arranged",
+          ].map((item) => (
+            <button
+              key={item}
+              style={{
+                ...cardStyle,
+                background: "#111827",
+              }}
+              onClick={() => {
+                setFinance(item);
+                setStep(7);
+              }}
+            >
+              🏦 {item}
+            </button>
+          ))}
+        </>
+      )}
+
+      {step === 7 && (
+        <>
+          <div
+            style={{
+              background: "#111827",
+              color: "#fff",
+              padding: "24px",
+              borderRadius: "20px",
+            }}
+          >
+            <h2>✅ Buyer Profile Created</h2>
+
+            <p>
+              <strong>Country:</strong> {country}
+            </p>
+
+            <p>
+              <strong>Property Type:</strong>{" "}
+              {propertyType}
+            </p>
+
+            <p>
+              <strong>Location:</strong> {location}
+            </p>
+
+            <p>
+              <strong>Budget:</strong> {budget}
+            </p>
+
+            <p>
+              <strong>Finance:</strong> {finance}
+            </p>
+
+            <hr />
+
+            <p>
+              Next Build:
+            </p>
+
+            <p>
+              Timeline → Property Matches →
+              Property Details
+            </p>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}

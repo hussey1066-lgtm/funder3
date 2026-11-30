@@ -16,39 +16,39 @@ type RotatingBubblesProps = {
 export default function RotatingBubbles({
   onSelect,
 }: RotatingBubblesProps) {
-  const bubbles: Bubble[] = [
-    {
-      title: "Loans",
-      description: "Borrow • Lend • Finance",
-      link: "/need-a-loan",
-    },
-    {
-      title: "Investors",
-      description: "Capital • Opportunities",
-      link: "/investors",
-    },
-    {
-      title: "Businesses",
-      description: "Buy • Sell • Grow",
-      link: "/marketplace/businesses",
-    },
-    {
-      title: "Property",
-      description: "Buy • Sell • Rent",
-      link: "/marketplace/property",
-    },
-    {
-      title: "Agents",
-      description: "Professional Services",
-      link: "/services/agents",
-    },
-    {
-      title: "Aftercare",
-      description: "Support • Maintenance",
-      link: "/services/aftercare",
-    },
-  ];
 
+const bubbles: Bubble[] = [
+  {
+    title: "Funding",
+    description: "Borrow • Lend • Finance",
+    link: "/andy-funding-v2",
+  },
+  {
+    title: "Investors",
+    description: "Capital • Opportunities",
+    link: "/andy-investors-v2",
+  },
+  {
+    title: "Businesses",
+    description: "Buy • Sell • Grow",
+    link: "/andy-business-v2",
+  },
+  {
+    title: "Property",
+    description: "Buy • Sell • Rent",
+    link: "/andy-property-v2",
+  },
+  {
+    title: "Services",
+    description: "Professional Services",
+    link: "/andy-services-v2",
+  },
+  {
+    title: "Aftercare",
+    description: "Support • Maintenance",
+    link: "/andy-aftercare-v2",
+  },
+];
   const [activeBubble, setActiveBubble] = useState(0);
 
   useEffect(() => {

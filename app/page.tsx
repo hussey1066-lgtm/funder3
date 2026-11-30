@@ -1,78 +1,82 @@
 "use client";
 
-import image from "next/image";
+import { useState } from "react";
 
-import RotatingBubbles from "./components/RotatingBubbles";
-import FunderWatch from "./components/FunderWatch";
+import Navbar from "./components/navbar";
+import AndyPanel from "./components/home/AndyPanel";
+import MarketplacePanel from "./components/home/MarketplacePanel";
+import EcosystemWheel from "./components/home/EcosystemWheel";
 
 export default function HomePage() {
+  const [selectedMarketplace, setSelectedMarketplace] =
+    useState("Funding");
+
   return (
-    <div className="homepage">
-      <div className="marketplace-layout">
+    <div
+      style={{
+        minHeight: "100vh",
+        background:
+          "linear-gradient(180deg,#020617,#07153d,#020617)",
+        color: "white",
+      }}
+    >
+      <Navbar />
 
-        <aside className="andy-panel">
-          <h2>Andy AI</h2>
-
-          <p>Every journey starts somewhere.</p>
-
-          <p>Explore one of the six marketplaces.</p>
-
-          <div className="question-card">
-            <strong>Ask Andy</strong>
-            <p>
-              I'll guide you through the journey and help
-              connect you with the right opportunities.
-            </p>
+<div
+  style={{
+    maxWidth: "1700px",
+    margin: "0 auto",
+    padding: "0px 40px 5px 40px",
+    textAlign: "center",
+  }}
+>
+  <div>
+          <div
+            style={{
+              fontSize: "30px",
+              fontWeight: 700,
+              lineHeight: 1,
+              color: "#ffffff",
+              textAlign: "center",
+            }}
+          >
+            Many Dreams.
           </div>
-        </aside>
 
-        <section className="watch-stage">
-          <div className="watch-shell">
-
-            <div
-              style={{
-                position: "absolute",
-                left:"410px",
-                top: "470px",
-                width: "320px",
-                height: "320px",
-                transform: "translate(-50%, -50%)",
-                borderRadius: "50%",
-                overflow: "hidden",
-                border: "8px solid #d4af37",
-                background: "transparent",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "#fbbf24",
-                fontSize: "32px",
-                fontWeight: 800,
-                zIndex: 1,
-              }}
-            >
-            <FunderWatch />
-            </div>
-
-            <RotatingBubbles />
-
+          <div
+            style={{
+              fontSize: "18px",
+              fontWeight: 600,
+              color: "#d4af37",
+              textAlign: "center",
+            }}
+          >
+            Only One Funder.
           </div>
-        </section>
+        </div>
+      </div>
 
-        <aside className="marketplace-panel">
-          <h2>Marketplace</h2>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "280px 1fr 360px",
+          alignItems: "start",
+          maxWidth: "1700px",
+          margin: "0 auto",
+          gap: "40px",
+          padding: "20px 40px",
+        }}
+      >
+        <AndyPanel />
 
-          <p>Select a marketplace bubble to begin.</p>
+        <EcosystemWheel
+          selected={selectedMarketplace}
+          onSelect={setSelectedMarketplace}
+        />
 
-          <div className="question-card">
-            <h3>Loans</h3>
-
-            <div className="question-options">
-              <button>Looking For Funding</button>
-              <button>Offering Funding</button>
-            </div>
-          </div>
-        </aside>
-
+        <MarketplacePanel
+          selectedMarketplace={selectedMarketplace}
+        />
       </div>
     </div>
   );

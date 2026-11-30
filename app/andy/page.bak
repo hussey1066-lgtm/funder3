@@ -1,0 +1,582 @@
+"use client";
+
+import { useState } from "react";
+
+export default function AndyPage() {
+  const [step, setStep] = useState(1);
+
+  const [purpose, setPurpose] = useState("");
+  const [product, setProduct] = useState("");
+
+  const [propertyAddress, setPropertyAddress] =
+    useState("");
+
+  const [propertyValue, setPropertyValue] =
+    useState("");
+
+  const [purchasePrice, setPurchasePrice] =
+    useState("");
+
+  const [loanAmount, setLoanAmount] =
+    useState("");
+
+  return (
+    <main
+      style={{
+        minHeight: "100vh",
+        background:
+          "linear-gradient(180deg,#020617,#07153d,#020617)",
+        color: "white",
+        padding: "60px 20px",
+      }}
+    >
+      <div
+        style={{
+          maxWidth: "900px",
+          margin: "0 auto",
+          background: "rgba(7,21,61,0.45)",
+          backdropFilter: "blur(12px)",
+          border: "1px solid rgba(255,255,255,0.08)",
+          borderRadius: "32px",
+          padding: "50px",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            marginBottom: "25px",
+          }}
+        >
+          <img
+            src="/images/rs=w_600,h_600,cg_true.webp"
+            alt="Andy"
+            style={{
+              width: "120px",
+              height: "120px",
+              borderRadius: "50%",
+              border: "4px solid #d4af37",
+              boxShadow:
+                "0 0 25px rgba(212,175,55,0.4)",
+            }}
+          />
+        </div>
+
+        <h1
+          style={{
+            textAlign: "center",
+            color: "#38bdf8",
+            fontSize: "52px",
+            fontWeight: 800,
+            marginBottom: "16px",
+          }}
+        >
+          Andy AI
+        </h1>
+
+        <h2
+          style={{
+            textAlign: "center",
+            fontSize: "28px",
+            marginBottom: "16px",
+          }}
+        >
+          Let me help you with your funding requirement.
+        </h2>
+
+        <p
+          style={{
+            textAlign: "center",
+            color: "#cbd5e1",
+            marginBottom: "40px",
+            fontSize: "18px",
+          }}
+        >
+          I'll ask a few questions and help
+          prepare your funding submission.
+        </p>
+
+        {step === 1 && (
+          <>
+            <h3
+              style={{
+                color: "#d4af37",
+                marginBottom: "20px",
+              }}
+            >
+              Is this funding for?
+            </h3>
+
+            <div
+              onClick={() => {
+                setPurpose("personal");
+                setProduct("");
+              }}
+              style={{
+                marginBottom: "15px",
+                padding: "22px",
+                background:
+                  purpose === "personal"
+                    ? "rgba(37,99,235,0.25)"
+                    : "#07153d",
+                border:
+                  purpose === "personal"
+                    ? "2px solid #38bdf8"
+                    : "1px solid rgba(255,255,255,0.1)",
+                borderRadius: "18px",
+                cursor: "pointer",
+                display: "flex",
+                justifyContent: "space-between",
+              }}
+            >
+              <span>👤 Personal Purposes</span>
+              <span>
+                {purpose === "personal"
+                  ? "✓"
+                  : "○"}
+              </span>
+            </div>
+
+            <div
+              onClick={() => {
+                setPurpose("commercial");
+                setProduct("");
+              }}
+              style={{
+                marginBottom: "25px",
+                padding: "22px",
+                background:
+                  purpose === "commercial"
+                    ? "rgba(37,99,235,0.25)"
+                    : "#07153d",
+                border:
+                  purpose === "commercial"
+                    ? "2px solid #38bdf8"
+                    : "1px solid rgba(255,255,255,0.1)",
+                borderRadius: "18px",
+                cursor: "pointer",
+                display: "flex",
+                justifyContent: "space-between",
+              }}
+            >
+              <span>
+                🏢 Business / Commercial
+                Purposes
+              </span>
+              <span>
+                {purpose === "commercial"
+                  ? "✓"
+                  : "○"}
+              </span>
+            </div>
+
+            {purpose === "commercial" && (
+              <>
+                <h3
+                  style={{
+                    color: "#d4af37",
+                    marginBottom: "20px",
+                  }}
+                >
+                  What type of funding are
+                  you looking for?
+                </h3>
+
+                {[
+                  "Business Loan",
+                  "Commercial Mortgage",
+                  "Bridging Finance",
+                  "Development Finance",
+                  "Asset Finance",
+                  "Invoice Finance",
+                  "Investment Raise",
+                ].map((item) => (
+                  <div
+                    key={item}
+                    onClick={() =>
+                      setProduct(item)
+                    }
+                    style={{
+                      marginBottom: "12px",
+                      padding: "20px",
+                      background:
+                        product === item
+                          ? "rgba(37,99,235,0.25)"
+                          : "#07153d",
+                      border:
+                        product === item
+                          ? "2px solid #38bdf8"
+                          : "1px solid rgba(255,255,255,0.1)",
+                      borderRadius: "18px",
+                      cursor: "pointer",
+                      display: "flex",
+                      justifyContent:
+                        "space-between",
+                    }}
+                  >
+                    <span>{item}</span>
+
+                    <span>
+                      {product === item
+                        ? "✓"
+                        : "○"}
+                    </span>
+                  </div>
+                ))}
+              </>
+            )}
+
+            {product && (
+              <div
+                style={{
+                  textAlign: "center",
+                  marginTop: "30px",
+                }}
+              >
+                <button
+                  onClick={() =>
+                    setStep(2)
+                  }
+                  style={{
+                    background: "#d4af37",
+                    color: "#000",
+                    border: "none",
+                    padding:
+                      "16px 36px",
+                    borderRadius:
+                      "12px",
+                    fontWeight: 700,
+                    cursor: "pointer",
+                  }}
+                >
+                  Continue →
+                </button>
+              </div>
+            )}
+          </>
+        )}
+
+        {step === 2 &&
+          product ===
+            "Bridging Finance" && (
+            <div>
+              <h2
+                style={{
+                  color: "#38bdf8",
+                  marginBottom: "10px",
+                }}
+              >
+                Bridging Finance
+              </h2>
+
+              <p
+                style={{
+                  color: "#cbd5e1",
+                  marginBottom: "30px",
+                }}
+              >
+                Great. I now need a few
+                details about the property
+                and funding requirement.
+              </p>
+
+              <div
+                style={{
+                  marginBottom: "20px",
+                }}
+              >
+                <label>
+                  Property Address
+                </label>
+
+                <input
+                  value={propertyAddress}
+                  onChange={(e) =>
+                    setPropertyAddress(
+                      e.target.value
+                    )
+                  }
+                  style={{
+                    width: "100%",
+                    padding: "14px",
+                    marginTop: "8px",
+                    borderRadius:
+                      "12px",
+                    border:
+                      "1px solid rgba(255,255,255,0.15)",
+                    background:
+                      "#07153d",
+                    color: "white",
+                  }}
+                />
+              </div>
+
+              <div
+                style={{
+                  marginBottom: "20px",
+                }}
+              >
+                <label>
+                  Property Value (£)
+                </label>
+
+                <input
+                  value={propertyValue}
+                  onChange={(e) =>
+                    setPropertyValue(
+                      e.target.value
+                    )
+                  }
+                  style={{
+                    width: "100%",
+                    padding: "14px",
+                    marginTop: "8px",
+                    borderRadius:
+                      "12px",
+                    border:
+                      "1px solid rgba(255,255,255,0.15)",
+                    background:
+                      "#07153d",
+                    color: "white",
+                  }}
+                />
+              </div>
+
+              <div
+                style={{
+                  marginBottom: "20px",
+                }}
+              >
+                <label>
+                  Purchase Price (£)
+                </label>
+
+                <input
+                  value={purchasePrice}
+                  onChange={(e) =>
+                    setPurchasePrice(
+                      e.target.value
+                    )
+                  }
+                  style={{
+                    width: "100%",
+                    padding: "14px",
+                    marginTop: "8px",
+                    borderRadius:
+                      "12px",
+                    border:
+                      "1px solid rgba(255,255,255,0.15)",
+                    background:
+                      "#07153d",
+                    color: "white",
+                  }}
+                />
+              </div>
+
+              <div
+                style={{
+                  marginBottom: "20px",
+                }}
+              >
+                <label>
+                  Loan Required (£)
+                </label>
+
+                <input
+                  value={loanAmount}
+                  onChange={(e) =>
+                    setLoanAmount(
+                      e.target.value
+                    )
+                  }
+                  style={{
+                    width: "100%",
+                    padding: "14px",
+                    marginTop: "8px",
+                    borderRadius:
+                      "12px",
+                    border:
+                      "1px solid rgba(255,255,255,0.15)",
+                    background:
+                      "#07153d",
+                    color: "white",
+                  }}
+                />
+              </div>
+
+              <div
+                style={{
+                  textAlign: "center",
+                  marginTop: "30px",
+                }}
+              >
+                <button
+                  onClick={() =>
+                    console.log({
+                      purpose,
+                      product,
+                      propertyAddress,
+                      propertyValue,
+                      purchasePrice,
+                      loanAmount,
+                    })
+                  }
+                  style={{
+                    background:
+                      "#d4af37",
+                    color: "#000",
+                    border: "none",
+                    padding:
+                      "16px 36px",
+                    borderRadius:
+                      "12px",
+                    fontWeight: 700,
+                    cursor: "pointer",
+                  }}
+                >
+                  Continue →
+                </button>
+              </div>
+            </div>
+          )}
+      </div>
+    </main>
+  );
+}
+{step === 3 && (
+  <div>
+    <h2
+      style={{
+        color: "#38bdf8",
+        marginBottom: "15px",
+      }}
+    >
+      Exit Strategy
+    </h2>
+
+    <p
+      style={{
+        color: "#cbd5e1",
+        marginBottom: "25px",
+      }}
+    >
+      How do you intend to repay the loan?
+    </p>
+
+    {[
+      "Sale Of Property",
+      "Refinance",
+      "Sale Of Another Asset",
+      "Business Income",
+      "Other",
+    ].map((item) => (
+      <div
+        key={item}
+        onClick={() =>
+          setExitStrategy(item)
+        }
+        style={{
+          marginBottom: "12px",
+          padding: "20px",
+          background:
+            exitStrategy === item
+              ? "rgba(37,99,235,0.25)"
+              : "#07153d",
+          border:
+            exitStrategy === item
+              ? "2px solid #38bdf8"
+              : "1px solid rgba(255,255,255,0.1)",
+          borderRadius: "18px",
+          cursor: "pointer",
+          display: "flex",
+          justifyContent: "space-between",
+        }}
+      >
+        <span>{item}</span>
+
+        <span>
+          {exitStrategy === item
+            ? "✓"
+            : "○"}
+        </span>
+      </div>
+    ))}
+
+    {exitStrategy && (
+      <>
+        <h2
+          style={{
+            color: "#38bdf8",
+            marginTop: "35px",
+            marginBottom: "15px",
+          }}
+        >
+          Property Type
+        </h2>
+
+        {[
+          "Residential",
+          "Commercial",
+          "Mixed Use",
+          "Land",
+          "Development Site",
+        ].map((item) => (
+          <div
+            key={item}
+            onClick={() =>
+              setPropertyType(item)
+            }
+            style={{
+              marginBottom: "12px",
+              padding: "20px",
+              background:
+                propertyType === item
+                  ? "rgba(37,99,235,0.25)"
+                  : "#07153d",
+              border:
+                propertyType === item
+                  ? "2px solid #38bdf8"
+                  : "1px solid rgba(255,255,255,0.1)",
+              borderRadius: "18px",
+              cursor: "pointer",
+              display: "flex",
+              justifyContent: "space-between",
+            }}
+          >
+            <span>{item}</span>
+
+            <span>
+              {propertyType === item
+                ? "✓"
+                : "○"}
+            </span>
+          </div>
+        ))}
+
+        {propertyType && (
+          <div
+            style={{
+              textAlign: "center",
+              marginTop: "30px",
+            }}
+          >
+            <button
+              style={{
+                background: "#d4af37",
+                color: "#000",
+                border: "none",
+                padding: "16px 36px",
+                borderRadius: "12px",
+                fontWeight: 700,
+                cursor: "pointer",
+              }}
+            >
+              Continue →
+            </button>
+          </div>
+        )}
+       {exitStrategy && (
+         <>   
+    </main>
+  );
+}

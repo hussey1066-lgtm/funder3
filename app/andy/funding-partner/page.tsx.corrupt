@@ -1,0 +1,667 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+
+export default function FundingPartnerPage() {
+  const router = useRouter();
+
+  const [step, setStep] = useState(1);
+
+  const [form, setForm] = useState({
+    partnerType: "",
+    organisationName: "",
+    tradingName: "",
+    headline: "",
+    description: "",
+    products: [] as string[],
+    minFunding: "",
+    maxFunding: "",
+    coverage: "",
+    borrowerTypes: "",
+    website: "",
+    email: "",
+    phone: "",
+    createAdvert: true,
+  });
+
+  const [logoFile, setLogoFile] =
+    useState<File | null>(null);
+
+  const [bannerFile, setBannerFile] =
+    useState<File | null>(null);
+
+  const updateField = (
+    field: string,
+    value: any
+  ) => {
+    setForm((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
+  };
+
+  const toggleProduct = (
+    product: string
+  ) => {
+    const exists =
+      form.products.includes(product);
+
+    updateField(
+      "products",
+      exists
+        ? form.products.filter(
+            (p) => p !== product
+          )
+        : [...form.products, product]
+    );
+  };
+
+  const saveDraft = () => {
+    localStorage.setItem(
+      "funding-partner-draft",
+      JSON.stringify(form)
+    );
+
+    alert("Draft Saved");
+  };
+
+  const publishProfile = () => {
+    localStorage.setItem(
+      "funder3-funding-partner",
+      JSON.stringify({
+        ...form,
+        logo:
+          logoFile?.name || null,
+        banner:
+          bannerFile?.name ||
+          null,
+      })
+    );
+
+    alert(
+      "Funding Partner Profile Published"
+    );
+
+    router.push("/");
+  };
+
+  const nextStep = () => {
+    if (step === 1 && !form.partnerType)
+      return alert(
+        "Select a partner type"
+      );
+
+    if (
+      step === 2 &&
+      !form.organisationName
+    )
+      return alert(
+        "Organisation Name is required"
+      );
+
+    if (
+      step === 3 &&
+      form.products.length === 0
+    )
+      return alert(
+        "Select at least one product"
+      );
+
+    if (
+      step === 6 &&
+      (!form.email || !form.phone)
+    )
+      return alert(
+        "Email and phone are required"
+      );
+
+    if (step < 8) {
+      setStep(step + 1);
+    }
+  };
+
+  const cardStyle = {
+    background: "#07153d",
+    borderRadius: "16px",
+    padding: "24px",
+    marginBottom: "20px",
+  } as const;
+
+  const inputStyle = {
+    width: "100%",
+    padding: "14px",
+    marginBottom: "12px",
+    borderRadius: "10px",
+    border:
+      "1px solid rgba(255,255,255,0.15)",
+    background: "#0f172a",
+    color: "#fff",
+    boxSizing:
+      "border-box" as const,
+  };
+
+  return (
+    <main
+      style={{
+        minHeight: "100vh",
+        background:
+          "linear-gradient(180deg,#020617,#07153d,#020617)",
+        color: "#fff",
+        padding: "24px",
+      }}
+    >
+      <div
+        style={{
+          maxWidth: "900px",
+          margin: "0 auto",
+        }}
+      >
+        <h1
+          style={{
+            textAlign: "center",
+            color: "#38bdf8",
+          }}
+        >
+          Become A Funding Partner
+        </h1>
+
+        <p
+          style={{
+            textAlign: "center",
+            opacity: 0.8,
+            marginBottom: "30px",
+          }}
+        >
+          Step {step} of 8
+        </p>
+
+        {step === 1 && (
+          <div style={cardStyle}>
+            <h2>
+              Which best describes
+              you?
+            </h2>
+
+            {[
+              "Private Investor",
+              "Private Lender",
+              "Family Office",
+              "Institutional Funder",
+              "Broker",
+              "Introducer",
+            ].map((item) => (
+              <button
+                key={item}
+                onClick={() =>
+                  updateField(
+                    "partnerType",
+                    item
+                  )
+                }
+                style={{
+                  width: "100%",
+                  padding: "16px",
+                  marginBottom: "10px",
+                  border: "none",
+                  borderRadius:
+                    "10px",
+                  background:
+                    form.partnerType ===
+                    item
+                      ? "#1d4ed8"
+                      : "#334155",
+                  color: "#fff",
+                  cursor: "pointer",
+                }}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {step === 2 && (
+          <div style={cardStyle}>
+            <h2>
+              Organisation Details
+            </h2>
+
+            <input
+              style={inputStyle}
+              placeholder="Organisation Name"
+              value={
+                form.organisationName
+              }
+              onChange={(e) =>
+                updateField(
+                  "organisationName",
+                  e.target.value
+                )
+              }
+            />
+
+            <input
+              style={inputStyle}
+              placeholder="Trading Name"
+              value={
+                form.tradingName
+              }
+              onChange={(e) =>
+                updateField(
+                  "tradingName",
+                  e.target.value
+                )
+              }
+            />
+
+            <input
+              style={inputStyle}
+              placeholder="Headline"
+              value={form.headline}
+              onChange={(e) =>
+                updateField(
+                  "headline",
+                  e.target.value
+                )
+              }
+            />
+
+            <textarea
+              style={{
+                ...inputStyle,
+                minHeight: "120px",
+              }}
+              placeholder="Describe your organisation"
+              value={
+                form.description
+              }
+              onChange={(e) =>
+                updateField(
+                  "description",
+                  e.target.value
+                )
+              }
+            />
+          </div>
+        )}
+
+        {step === 3 && (
+          <div style={cardStyle}>
+            <h2>
+              Funding Products
+            </h2>
+
+            {[
+              "Personal Loans",
+              "Business Loans",
+              "Residential Mortgages",
+              "Commercial Mortgages",
+              "Bridging Finance",
+              "Development Finance",
+              "Asset Finance",
+              "Invoice Finance",
+              "Equity Investment",
+              "Mezzanine Finance",
+            ].map((product) => (
+              <label
+                key={product}
+                style={{
+                  display:
+                    "block",
+                  marginBottom:
+                    "10px",
+                }}
+              >
+                <input
+                  type="checkbox"
+                  checked={form.products.includes(
+                    product
+                  )}
+                  onChange={() =>
+                    toggleProduct(
+                      product
+                    )
+                  }
+                />{" "}
+                {product}
+              </label>
+            ))}
+          </div>
+        )}
+
+        {step === 4 && (
+          <div style={cardStyle}>
+            <h2>
+              Funding Criteria
+            </h2>
+
+            <input
+              style={inputStyle}
+              placeholder="Minimum Funding (£)"
+              value={
+                form.minFunding
+              }
+              onChange={(e) =>
+                updateField(
+                  "minFunding",
+                  e.target.value
+                )
+              }
+            />
+
+            <input
+              style={inputStyle}
+              placeholder="Maximum Funding (£)"
+              value={
+                form.maxFunding
+              }
+              onChange={(e) =>
+                updateField(
+                  "maxFunding",
+                  e.target.value
+                )
+              }
+            />
+          </div>
+        )}
+
+        {step === 5 && (
+          <div style={cardStyle}>
+            <h2>
+              Coverage & Borrowers
+            </h2>
+
+            <input
+              style={inputStyle}
+              placeholder="Coverage Area"
+              value={form.coverage}
+              onChange={(e) =>
+                updateField(
+                  "coverage",
+                  e.target.value
+                )
+              }
+            />
+
+            <input
+              style={inputStyle}
+              placeholder="Borrower Types"
+              value={
+                form.borrowerTypes
+              }
+              onChange={(e) =>
+                updateField(
+                  "borrowerTypes",
+                  e.target.value
+                )
+              }
+            />
+          </div>
+        )}
+
+        {step === 6 && (
+          <div style={cardStyle}>
+            <h2>
+              Contact Details
+            </h2>
+
+            <input
+              style={inputStyle}
+              placeholder="Website"
+              value={form.website}
+              onChange={(e) =>
+                updateField(
+                  "website",
+                  e.target.value
+                )
+              }
+            />
+
+            <input
+              style={inputStyle}
+              placeholder="Email"
+              value={form.email}
+              onChange={(e) =>
+                updateField(
+                  "email",
+                  e.target.value
+                )
+              }
+            />
+
+            <input
+              style={inputStyle}
+              placeholder="Phone"
+              value={form.phone}
+              onChange={(e) =>
+                updateField(
+                  "phone",
+                  e.target.value
+                )
+              }
+            />
+          </div>
+        )}
+
+        {step === 7 && (
+          <div style={cardStyle}>
+            <h2>
+              Free Marketplace
+              Advertisement
+            </h2>
+
+            <p>
+              Would you like to
+              create a free
+              advertisement card?
+            </p>
+
+            <div
+              style={{
+                display: "flex",
+                gap: "12px",
+              }}
+            >
+              <button
+                onClick={() =>
+                  updateField(
+                    "createAdvert",
+                    true
+                  )
+                }
+                style={{
+                  flex: 1,
+                  padding: "16px",
+                  background:
+                    form.createAdvert
+                      ? "#22c55e"
+                      : "#334155",
+                  color: "#fff",
+                  border: "none",
+                }}
+              >
+                Yes
+              </button>
+
+              <button
+                onClick={() =>
+                  updateField(
+                    "createAdvert",
+                    false
+                  )
+                }
+                style={{
+                  flex: 1,
+                  padding: "16px",
+                  background:
+                    !form.createAdvert
+                      ? "#ef4444"
+                      : "#334155",
+           lor: "#fff",
+                  border: "none",
+                }}
+              >
+                No
+              </button>
+            </div>
+          </div>
+        )}
+
+        {step === 8 && (
+          <div style={cardStyle}>
+            <h2>
+              Advertisement Builder
+            </h2>
+
+            <label>
+              Upload Logo
+            </label>
+
+            <input
+              type="file"
+              accept="image/*"
+              onChange={(e) =>
+                setLogoFile(
+                  e.target
+                    .files?.[0] ||
+                    null
+                )
+              }
+            />
+
+            <br />
+            <br />
+
+            <label>
+              Upload Banner
+            </label>
+
+            <input
+              type="file"
+              accept="image/*"
+              onChange={(e) =>
+                setBannerFile(
+                  e.target
+                    .files?.[0] ||
+                    null
+                )
+              }
+            />
+
+            <div
+              style={{
+                marginTop:
+                  "20px",
+                padding: "20px",
+                background:
+                  "#0f172a",
+                borderRadius:
+                  "12px",
+              }}
+            >
+              <h3>
+                Marketplace Preview
+              </h3>
+
+              <p>
+                {
+                  form.organisationName
+                }
+              </p>
+
+              <p>
+                {
+                  form.headline
+                }
+              </p>
+
+              <p>
+                {
+                  form.coverage
+                }
+              </p>
+
+              <p>
+                {logoFile
+                  ? "✅ Logo Selected"
+                  : "No Logo"}
+              </p>
+
+              <p>
+                {bannerFile
+                  ? "✅ Banner Selected"
+                  : "No Banner"}
+              </p>
+            </div>
+          </div>
+        )}
+
+        <div
+          style={{
+            display: "flex",
+            gap: "12px",
+          }}
+        >
+          {step > 1 && (
+            <button
+              onClick={() =>
+                setStep(
+                  step - 1
+                )
+              }
+              style={{
+                flex: 1,
+                padding: "16px",
+              }}
+            >
+              ← Back
+            </button>
+          )}
+
+          <button
+            onClick={saveDraft}
+            style={{
+              flex: 1,
+              padding: "16px",
+            }}
+          >
+            Save Draft
+          </button>
+
+          {step < 8 ? (
+            <button
+              onClick={
+                nextStep
+              }
+              style={{
+                flex: 1,
+                padding: "16px",
+                background:
+                  "#d4af37",
+                color: "#000",
+              }}
+            >
+              Continue →
+            </button>
+          ) : (
+            <button
+              onClick={
+                publishProfile
+              }
+              style={{
+                flex: 1,
+                padding: "16px",
+                background:
+                  "#22c55e",
+                color: "#000",
+              }}
+            >
+              Publish Profile
+            </button>
+          )}
+        </div>
+      </div>
+    </main>
+  );
+}

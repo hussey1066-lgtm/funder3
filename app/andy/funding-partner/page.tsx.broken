@@ -1,0 +1,532 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+
+export default function FundingPartnerWizard() {
+  const router = useRouter();
+
+  const [step, setStep] = useState(1);
+
+  const [data, setData] = useState({
+    partnerType: "",
+    organisationName: "",
+    headline: "",
+    description: "",
+    products: [] as string[],
+    minFunding: "",
+    maxFunding: "",
+    coverage: "",
+    borrowerTypes: "",
+    website: "",
+    email: "",
+    phone: "",
+    createAdvert: true,
+  });
+
+  const update = (
+    field: string,
+    value: any
+  ) => {
+    setData((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
+  };
+
+  const toggleProduct = (
+    product: string
+  ) => {
+    const exists =
+      data.products.includes(product);
+
+    update(
+      "products",
+      exists
+        ? data.products.filter(
+            (p) => p !== product
+          )
+        : [...data.products, product]
+    );
+  };
+
+  const publishProfile = () => {
+    localStorage.setItem(
+      "funder3-funding-partner",
+      JSON.stringify(data)
+    );
+
+    alert(
+      "Funding Partner Profile Published"
+    );
+
+    router.push("/");
+  };
+
+  const cardStyle = {
+    background: "#07153d",
+    padding: "24px",
+    borderRadius: "16px",
+    marginBottom: "20px",
+  };
+
+  const inputStyle = {
+    width: "100%",
+    padding: "14px",
+    borderRadius: "10px",
+    border:
+      "1px solid rgba(255,255,255,0.15)",
+    background: "#0f172a",
+    color: "#fff",
+    marginBottom: "12px",
+  } as const;
+
+  return (
+    <main
+      style={{
+        minHeight: "100vh",
+        background:
+          "linear-gradient(180deg,#020617,#07153d,#020617)",
+        padding: "24px",
+        color: "#fff",
+      }}
+    >
+      <div
+        style={{
+          maxWidth: "900px",
+          margin: "0 auto",
+        }}
+      >
+        <h1
+          style={{
+            textAlign: "center",
+            color: "#38bdf8",
+          }}
+        >
+          Become A Funding Partner
+        </h1>
+
+        <p
+          style={{
+            textAlign: "center",
+            opacity: 0.8,
+            marginBottom: "30px",
+          }}
+        >
+          Step {step} of 7
+        </p>
+
+        {step === 1 && (
+          <div style={cardStyle}>
+            <h2>
+              Which best describes you?
+            </h2>
+
+            {[
+              "Private Investor",
+              "Private Lender",
+              "Family Office",
+              "Institutional Funder",
+              "Broker",
+              "Introducer",
+            ].map((item) => (
+              <button
+                key={item}
+                onClick={() =>
+                  update(
+                    "partnerType",
+                    item
+                  )
+                }
+                style={{
+                  width: "100%",
+                  padding: "16px",
+                  marginBottom: "10px",
+                  border: "none",
+                  borderRadius: "10px",
+                  background:
+                    data.partnerType ===
+                    item
+                      ? "#1d4ed8"
+                      : "#334155",
+                  color: "#fff",
+                  cursor: "pointer",
+                }}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {step === 2 && (
+          <div style={cardStyle}>
+            <h2>
+              Organisation Details
+            </h2>
+
+            <input
+              style={inputStyle}
+              placeholder="Organisation Name"
+              value={
+                data.organisationName
+              }
+              onChange={(e) =>
+                update(
+                  "organisationName",
+                  e.target.value
+                )
+              }
+            />
+
+            <input
+              style={inputStyle}
+              placeholder="Headline"
+              value={data.headline}
+              onChange={(e) =>
+                update(
+                  "headline",
+                  e.target.value
+                )
+              }
+            />
+
+            <textarea
+              style={{
+                ...inputStyle,
+                minHeight: "120px",
+              }}
+              placeholder="Describe your business"
+              value={
+                data.description
+              }
+              onChange={(e) =>
+                update(
+                  "description",
+                  e.target.value
+                )
+              }
+            />
+          </div>
+        )}
+
+        {step === 3 && (
+          <div style={cardStyle}>
+            <h2>
+              Funding Products
+            </h2>
+
+            {[
+              "Personal Loans",
+              "Business Loans",
+              "Residential Mortgages",
+              "Commercial Mortgages",
+              "Bridging Finance",
+              "Development Finance",
+              "Asset Finance",
+              "Invoice Finance",
+              "Equity Investment",
+            ].map((product) => (
+              <label
+                key={product}
+                style={{
+                  display:
+                    "block",
+                  marginBottom:
+                    "12px",
+                }}
+              >
+                <input
+                  type="checkbox"
+                  checked={data.products.includes(
+                    product
+                  )}
+                  onChange={() =>
+                    toggleProduct(
+                      product
+                    )
+                  }
+                />{" "}
+                {product}
+              </label>
+            ))}
+          </div>
+        )}
+
+        {step === 4 && (
+          <div style={cardStyle}>
+            <h2>
+              Funding Criteria
+            </h2>
+
+            <input
+              style={inputStyle}
+              placeholder="Minimum Funding"
+              value={
+                data.minFunding
+              }
+              onChange={(e) =>
+                update(
+                  "minFunding",
+                  e.target.value
+                )
+              }
+            />
+
+            <input
+              style={inputStyle}
+              placeholder="Maximum Funding"
+              value={
+                data.maxFunding
+              }
+              onChange={(e) =>
+                update(
+                  "maxFunding",
+                  e.target.value
+                )
+              }
+            />
+
+            <input
+              style={inputStyle}
+              placeholder="Coverage Area"
+              value={data.coverage}
+              onChange={(e) =>
+                update(
+                  "coverage",
+                  e.target.value
+                )
+              }
+            />
+
+            <input
+              style={inputStyle}
+              placeholder="Borrower Types"
+              value={
+                data.borrowerTypes
+              }
+              onChange={(e) =>
+                update(
+                  "borrowerTypes",
+                  e.target.value
+                )
+              }
+            />
+          </div>
+        )}
+
+        {step === 5 && (
+          <div style={cardStyle}>
+            <h2>
+              Contact Details
+            </h2>
+
+            <input
+      tyle={inputStyle}
+              placeholder="Website"
+              value={data.website}
+              onChange={(e) =>
+                update(
+                  "website",
+                  e.target.value
+                )
+              }
+            />
+
+            <input
+              style={inputStyle}
+              placeholder="Email"
+              value={data.email}
+              onChange={(e) =>
+                update(
+                  "email",
+                  e.target.value
+                )
+              }
+            />
+
+            <input
+              style={inputStyle}
+              placeholder="Telephone"
+              value={data.phone}
+              onChange={(e) =>
+                update(
+                  "phone",
+                  e.target.value
+                )
+              }
+            />
+          </div>
+        )}
+
+{step === 6 && (
+  <div style={cardStyle}>
+    <h2>
+      Free Marketplace Advertisement
+    </h2>
+
+    <p>
+      Would you like to create a
+      free advertisement card on
+      this site?
+    </p>
+
+    <div
+      style={{
+        display: "flex",
+        gap: "12px",
+        marginTop: "20px",
+      }}
+    >
+      <button
+        onClick={() =>
+          update(
+            "createAdvert",
+            true
+          )
+        }
+        style={{
+          flex: 1,
+          padding: "16px",
+          border: "none",
+          borderRadius: "12px",
+          cursor: "pointer",
+          background:
+            data.createAdvert === true
+              ? "#22c55e"
+              : "#334155",
+          color: "#fff",
+          fontWeight: 700,
+        }}
+      >
+        ✅ Yes
+      </button>
+
+      <button
+        onClick={() =>
+          update(
+            "createAdvert",
+            false
+          )
+        }
+        style={{
+          flex: 1,
+          padding: "16px",
+          border: "none",
+          borderRadius: "12px",
+          cursor: "pointer",
+          background:
+            data.createAdvert === false
+              ? "#ef4444"
+              : "#334155",
+          color: "#fff",
+          fontWeight: 700,
+        }}
+      >
+        ❌ No
+      </button>
+    </div>
+
+    <div
+      style={{
+        marginTop: "20px",
+        padding: "16px",
+        borderRadius: "12px",
+        background: "#0f172a",
+      }}
+    >
+      {data.createAdvert ? (
+        <p>
+          Andy will create a public
+          marketplace advertisement
+          for your organisation.
+        </p>
+      ) : (
+        <p>
+          Your profile will remain
+          private and will not appear
+          in the marketplace.
+        </p>
+      )}
+    </div>
+  </div>
+)}
+
+{step > 1 && (
+  <button
+    onClick={() =>
+      setStep(step - 1)
+    }
+    style={{
+      flex: 1,
+      padding: "16px",
+    }}
+  >
+    ← Back
+  </button>
+)}
+          <button
+            onClick={() => {
+              localStorage.setItem(
+                "funding-partner-draft",
+                JSON.stringify(data)
+              );
+              alert(
+                "Draft Saved"
+              );
+            }}
+            style={{
+              flex: 1,
+              padding: "16px",
+            }}
+          >
+            Save Draft
+          </button>
+
+          {step < 7 ? (
+            <button
+onClick={() => {
+  if (step === 6) {
+    if (data.createAdvert) {
+      router.push(
+        "/andy/funding-partner/advert-card"
+      );
+    } else {
+      setStep(7);
+    }
+    return;
+  }
+
+  setStep(step + 1);
+}}
+              style={{
+                flex: 1,
+                padding: "16px",
+                background:
+                  "#d4af37",
+                color: "#000",
+              }}
+            >
+              Continue →
+            </button>
+          ) : (
+            <button
+              onClick={
+                publishProfile
+              }
+              style={{
+                flex: 1,
+                padding: "16px",
+                background:
+                  "#22c55e",
+                color: "#000",
+              }}
+            >
+              Publish Profile
+            </button>
+          )}
+        </div>
+      </div>
+    </main>
+  );
+}

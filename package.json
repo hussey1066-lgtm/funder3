@@ -5,14 +5,18 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start -p 3001",
+    "start": "next start",
     "lint": "next lint",
-
+    "test": "vitest",
+    "test:watch": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "andy:test": "./run-andy-tests.sh",
     "andy:test:core": "node --no-warnings app/lib/andy/performanceScoring.test.js",
     "andy:test:edge": "node --no-warnings app/lib/andy/performanceScoring.edge.test.js"
   },
   "dependencies": {
+    "@tanstack/react-query": "^5.104.4",
     "lucide-react": "^1.49.0",
     "next": "15.5.23",
     "react": "18.3.1",
@@ -22,11 +26,13 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",
     "@types/react": "19.2.18",
+    "@vitest/coverage-v8": "^4.1.12",
     "autoprefixer": "^10.5.5",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.3.8",
     "postcss": "^8.5.28",
     "tailwindcss": "^4.3.3",
-    "typescript": "5.8.2"
+    "typescript": "5.8.2",
+    "vitest": "^4.1.12"
   }
 }

@@ -107,7 +107,7 @@ export default function BubbleCard({
 
       <div
         style={{
-          fontSize: "10px",
+          fontSize: "14px",
           lineHeight: "1.3",
           maxWidth: "95px",
           opacity: 0.95,

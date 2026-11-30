@@ -73,18 +73,20 @@ export class PerformanceScoring {
       conversion +
       commercial;
 
-    return {
-      listingQuality,
-       Math.round(listingQuality),
-      visibility,
-      buyerInterest,
-      conversion,
-      commercial,
+return {
+  listingQuality,
+listingQualityScore:
+  Math.round(listingQuality),
+  ),
+  visibility,
+  buyerInterest,
+  conversion,
+  commercial,
 
-      score: Math.max(
-        0,
-        Math.min(
-          100,
+  score: Math.max(
+    0,
+    Math.min(
+      100,
           Math.round(total)
         )
       )
