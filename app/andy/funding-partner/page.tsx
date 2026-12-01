@@ -531,75 +531,250 @@ export default function FundingPartnerPage() {
       Review Profile
     </h2>
 
-    <p>
-      <strong>Partner Type:</strong>{" "}
-      {form.partnerType}
-    </p>
-
-    <p>
-      <strong>Organisation:</strong>{" "}
-      {form.organisationName}
-    </p>
-
-    <p>
-      <strong>Products:</strong>{" "}
-      {form.products.join(", ")}
-    </p>
-
-    <p>
-      <strong>Funding:</strong>{" "}
-      £{form.minFunding} -
-      £{form.maxFunding}
-    </p>
-
-    <p>
-      <strong>Coverage:</strong>{" "}
-      {form.coverage}
-    </p>
-
-    <p>
-      <strong>Borrowers:</strong>{" "}
-      {form.borrowerTypes}
-    </p>
-
-    <p>
-      <strong>Email:</strong>{" "}
-      {form.email}
-    </p>
-
-    <p>
-      <strong>Phone:</strong>{" "}
-      {form.phone}
-    </p>
-
-    <button
-      style={buttonStyle}
-      onClick={() => setStep(1)}
+    <div
+      style={{
+        marginBottom: "20px",
+      }}
     >
-      Edit Partner Type
-    </button>
+      <h3>
+        Partner Type
+      </h3>
 
-    <button
-      style={buttonStyle}
-      onClick={() => setStep(2)}
-    >
-      Edit Organisation
-    </button>
+      <p>
+        {form.partnerType}
+      </p>
 
-    <button
-      style={buttonStyle}
-      onClick={() => setStep(3)}
+      <button
+        style={buttonStyle}
+        onClick={() => setStep(1)}
+      >
+        Edit Partner Type
+      </button>
+    </div>
+
+    <hr />
+
+    <div
+      style={{
+        marginTop: "20px",
+        marginBottom: "20px",
+      }}
     >
-      Edit Products
-    </button>
+      <h3>
+        Organisation
+      </h3>
+
+      <p>
+        <strong>Name:</strong>{" "}
+        {form.organisationName}
+      </p>
+
+      <p>
+        <strong>Trading:</strong>{" "}
+        {form.tradingName}
+      </p>
+
+      <p>
+        <strong>Headline:</strong>{" "}
+        {form.headline}
+      </p>
+
+      <button
+        style={buttonStyle}
+        onClick={() => setStep(2)}
+      >
+        Edit Organisation
+      </button>
+    </div>
+
+    <hr />
+
+    <div
+      style={{
+        marginTop: "20px",
+        marginBottom: "20px",
+      }}
+    >
+      <h3>
+        Products
+      </h3>
+
+      <p>
+        {form.products.join(", ")}
+      </p>
+
+      <button
+        style={buttonStyle}
+        onClick={() => setStep(3)}
+      >
+        Edit Products
+      </button>
+    </div>
+
+    <hr />
+
+    <div
+      style={{
+        marginTop: "20px",
+        marginBottom: "20px",
+      }}
+    >
+      <h3>
+        Funding Criteria
+      </h3>
+
+      <p>
+        £{form.minFunding}
+        {" - "}
+        £{form.maxFunding}
+      </p>
+
+      <button
+        style={buttonStyle}
+        onClick={() => setStep(4)}
+      >
+        Edit Funding
+      </button>
+    </div>
+
+    <hr />
+
+    <div
+      style={{
+        marginTop: "20px",
+        marginBottom: "20px",
+      }}
+    >
+      <h3>
+        Coverage
+      </h3>
+
+      <p>
+        {form.coverage}
+      </p>
+
+      <button
+        style={buttonStyle}
+        onClick={() => setStep(5)}
+      >
+        Edit Coverage
+      </button>
+    </div>
+
+    <hr />
+
+    <div
+      style={{
+        marginTop: "20px",
+        marginBottom: "20px",
+      }}
+    >
+      <h3>
+        Borrower Types
+      </h3>
+
+      <p>
+        {form.borrowerTypes}
+      </p>
+
+      <button
+        style={buttonStyle}
+        onClick={() => setStep(6)}
+      >
+        Edit Borrowers
+      </button>
+    </div>
+
+    <hr />
+
+    <div
+      style={{
+        marginTop: "20px",
+        marginBottom: "20px",
+      }}
+    >
+      <h3>
+        Contact Details
+      </h3>
+
+      <p>
+        <strong>Email:</strong>{" "}
+        {form.email}
+      </p>
+
+      <p>
+        <strong>Phone:</strong>{" "}
+        {form.phone}
+      </p>
+
+      <p>
+        <strong>Website:</strong>{" "}
+        {form.website}
+      </p>
+
+      <button
+        style={buttonStyle}
+        onClick={() => setStep(7)}
+      >
+        Edit Contact
+      </button>
+    </div>
+
+    <hr />
+
+    <div
+      style={{
+        marginTop: "20px",
+      }}
+    >
+      <h3>
+        Advertisement
+      </h3>
+
+      <p>
+        {form.createAdvert
+          ? "Advertisement Enabled"
+          : "Advertisement Disabled"}
+      </p>
+
+      {form.createAdvert && (
+        <>
+          <p>
+            <strong>
+              Heading:
+            </strong>{" "}
+            {form.advertHeading}
+          </p>
+
+          <p>
+            <strong>
+              Description:
+            </strong>{" "}
+            {form.advertDescription}
+          </p>
+        </>
+      )}
+
+      <button
+        style={buttonStyle}
+        onClick={() => setStep(8)}
+      >
+        Edit Advertisement
+      </button>
+    </div>
   </div>
 )}
-
 {step === 11 && (
   <div style={cardStyle}>
     <h2>
       Publish Profile
     </h2>
+
+    <p>
+      Your Funding Partner
+      profile is ready to be
+      published.
+    </p>
 
     <button
       style={{
