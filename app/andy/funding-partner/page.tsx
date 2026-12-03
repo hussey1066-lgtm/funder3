@@ -221,24 +221,73 @@ if (published) {
         }}
       >
         <div style={cardStyle}>
-          <h2>
-            ✅ Funding Partner Published
-          </h2>
+          <h1>
+            Funding Partner Published
+          </h1>
 
-          <p>
-            Your Funding Partner profile
-            has been published
-            successfully.
-          </p>
-
-          <button
-            style={buttonStyle}
-            onClick={() => {
-              window.location.href = "/";
+          <p
+            style={{
+              fontSize: "18px",
+              marginBottom: "20px",
             }}
           >
-            Return Home
-          </button>
+            Your Funding Partner profile
+            is now live on Funder.
+          </p>
+
+          <div
+            style={{
+              background: "#0f172a",
+              border: "1px solid #334155",
+              borderRadius: "12px",
+              padding: "20px",
+              marginBottom: "24px",
+            }}
+          >
+            <p>
+              ✅ Profile successfully
+              published
+            </p>
+
+            <p>
+              ✅ Contact details saved
+            </p>
+
+            <p>
+              ✅ Funding criteria saved
+            </p>
+
+            <p>
+              ✅ Advertisement preferences
+              saved
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              gap: "12px",
+              flexWrap: "wrap",
+            }}
+          >
+            <button
+              style={buttonStyle}
+              onClick={() => {
+                window.location.href = "/";
+              }}
+            >
+              Return Home
+            </button>
+
+            <button
+              style={buttonStyle}
+              onClick={() => {
+                window.location.reload();
+              }}
+            >
+              Create Another Profile
+            </button>
+          </div>
         </div>
       </div>
     </main>
