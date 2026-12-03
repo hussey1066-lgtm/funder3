@@ -211,6 +211,39 @@ export default function FundingPartnerPage() {
     );
   }
 
+if (published) {
+  return (
+    <main style={mainStyle}>
+      <div
+        style={{
+          maxWidth: "900px",
+          margin: "0 auto",
+        }}
+      >
+        <div style={cardStyle}>
+          <h2>
+            ✅ Funding Partner Published
+          </h2>
+
+          <p>
+            Your Funding Partner profile
+            has been published
+            successfully.
+          </p>
+
+          <button
+            style={buttonStyle}
+            onClick={() => {
+              window.location.href = "/";
+            }}
+          >
+            Return Home
+          </button>
+        </div>
+      </div>
+    </main>
+  );
+}
   return (
     <main style={mainStyle}>
       <div
