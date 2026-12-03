@@ -26,6 +26,8 @@ const DRAFT_KEY = "funding-partner-draft";
 
 export default function FundingPartnerPage() {
   const [step, setStep] = useState(1);
+  const [published, setPublished] =
+  useState(false);
   const [hasUnsavedChanges, setHasUnsavedChanges] =
     useState(false);
 
@@ -389,6 +391,9 @@ export default function FundingPartnerPage() {
             <p>
               Contact Details
             </p>
+
+            </div>
+          )}
 
 {step === 8 && (
   <div style={cardStyle}>
@@ -792,53 +797,48 @@ export default function FundingPartnerPage() {
           "funding-partner-draft"
         );
 
-        alert(
-          "Funding Partner Profile Published"
-        );
+setPublished(true);
       }}
     >
       Publish Profile
     </button>
   </div>
 )}
-            <p>Publish</p>
-          </div>
-        )}
 
-        <div
-          style={{
-            display: "flex",
-            gap: "12px",
-            marginTop: "20px",
-          }}
-        >
-          {step > 1 && (
-            <button
-              style={buttonStyle}
-              onClick={
-                previousStep
-              }
-            >
-              Back
-            </button>
-          )}
 
-          <button
-            style={buttonStyle}
-            onClick={saveDraft}
-          >
-            Save Draft
-          </button>
+  <div
+    style={{
+      display: "flex",
+      gap: "12px",
+      marginTop: "20px",
+    }}
+  >
+    {step > 1 && (
+      <button
+        style={buttonStyle}
+        onClick={previousStep}
+      >
+        Back
+      </button>
+    )}
 
-        {step < 11 && (
-            <button
-              style={buttonStyle}
-              onClick={nextStep}
-            >
-              Continue
-            </button>
-          )}
-        </div>
+    <button
+      style={buttonStyle}
+      onClick={saveDraft}
+    >
+      Save Draft
+    </button>
+
+    {step < 11 && (
+      <button
+        style={buttonStyle}
+        onClick={nextStep}
+      >
+        Continue
+      </button>
+)}
+
+  </div>
       </div>
     </main>
   );
