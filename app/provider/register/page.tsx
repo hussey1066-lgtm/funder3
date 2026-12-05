@@ -4,36 +4,63 @@ import { useState } from "react";
 
 export default function ProviderRegistrationPage() {
   const [step, setStep] = useState(1);
+const [form, setForm] = useState({
+  category: "",
 
-  const [form, setForm] = useState({
-    category: "",
+  businessName: "",
+  tradingName: "",
+  companyNumber: "",
+  website: "",
 
-    businessName: "",
-    tradingName: "",
-    companyNumber: "",
-    website: "",
+  contactName: "",
+  email: "",
+  phone: "",
 
-    contactName: "",
-    email: "",
-    phone: "",
+  plan: "",
+  feedType: "",
 
-    plan: "",
-    feedType: "",
+  products: [] as string[],
+  borrowerTypes: [] as string[],
 
-    terms: false,
-    privacy: false,
-    authority: false,
-  });
+  minimumLoan: "",
+  maximumLoan: "",
+  maxLTV: "",
+  coverage: "",
 
-  const updateField = (
-    field: string,
-    value: string | boolean
-  ) => {
-    setForm((prev) => ({
+  terms: false,
+  privacy: false,
+  authority: false,
+});
+
+const updateField = (
+  field: string,
+  value: string | boolean
+) => {
+  setForm((prev) => ({
+    ...prev,
+    [field]: value,
+  }));
+};
+
+const toggleArrayValue = (
+  field: "products" | "borrowerTypes",
+  value: string
+) => {
+  setForm((prev) => {
+    const current =
+      prev[field] as string[];
+
+    return {
       ...prev,
-      [field]: value,
-    }));
-  };
+      [field]: current.includes(value)
+        ? current.filter(
+            (item) => item !== value
+          )
+        : [...current, value],
+    };
+  });
+};
+
 
   const next = () =>
     setStep((prev) => prev + 1);
@@ -299,55 +326,159 @@ export default function ProviderRegistrationPage() {
             </div>
           )}
 
-        {step === 4 &&
-          form.category ===
-            "Estate Agent" && (
-            <div style={cardStyle}>
-              <h2>
-                Feed Provider
-              </h2>
+{step === 4 &&
+  form.category ===
+    "Funding Partner" && (
+    <div style={cardStyle}>
+      <h2>
+        Funding Criteria
+      </h2>
 
-              <select
-                style={inputStyle}
-                value={form.feedType}
-                onChange={(e) =>
-                  updateField(
-                    "feedType",
-                    e.target.value
-                  )
-                }
-              >
-                <option value="">
-                  Select Feed
-                </option>
+      <h3>
+        Funding Products
+      </h3>
 
-                <option>
-                  Reapit
-                </option>
+      {[
+        "Bridging",
+        "Development",
+        "Commercial",
+        "Buy To Let",
+        "Refurbishment",
+        "Auction"
+      ].map((product) => (
+        <label
+          key={product}
+          style={labelStyle}
+        >
+          <input
+            type="checkbox"
+            checked={form.products.includes(
+              product
+            )}
+            onChange={() =>
+              toggleArrayValue(
+                "products",
+                product
+              )
+            }
+          />
+          {" "}
+          {product}
+        </label>
+      ))}
 
-                <option>
-                  Jupix
-                </option>
+      <h3>
+        Loan Range
+      </h3>
 
-                <option>
-                  Street
-                </option>
+      <input
+        style={inputStyle}
+        placeholder="Minimum Loan"
+        value={form.minimumLoan}
+        onChange={(e) =>
+          updateField(
+            "minimumLoan",
+            e.target.value
+          )
+        }
+      />
 
-                <option>
-                  Dezrez
-                </option>
+      <input
+        style={inputStyle}
+        placeholder="Maximum Loan"
+        value={form.maximumLoan}
+        onChange={(e) =>
+          updateField(
+            "maximumLoan",
+            e.target.value
+          )
+        }
+      />
 
-                <option>
-                  Expert Agent
-                </option>
+      <input
+        style={inputStyle}
+        placeholder="Maximum LTV %"
+        value={form.maxLTV}
+        onChange={(e) =>
+          updateField(
+            "maxLTV",
+            e.target.value
+          )
+        }
+      />
 
-                <option>
-                  Custom API
-                </option>
-              </select>
-            </div>
-          )}
+      <h3>
+        Coverage
+      </h3>
 
+      <select
+        style={inputStyle}
+        value={form.coverage}
+        onChange={(e) =>
+          updateField(
+            "coverage",
+            e.target.value
+          )
+        }
+      >
+        <option value="">
+          Select Coverage
+        </option>
+
+        <option>
+          United Kingdom
+        </option>
+
+        <option>
+          England
+        </option>
+
+        <option>
+          Scotland
+        </option>
+
+        <option>
+          Wales
+        </option>
+
+        <option>
+          Northern Ireland
+        </option>
+      </select>
+
+      <h3>
+        Borrower Types
+      </h3>
+
+      {[
+        "Individuals",
+        "SPVs",
+        "Limited Companies",
+        "Developers",
+        "Landlords"
+      ].map((borrower) => (
+        <label
+          key={borrower}
+          style={labelStyle}
+        >
+          <input
+            type="checkbox"
+            checked={form.borrowerTypes.includes(
+              borrower
+            )}
+            onChange={() =>
+              toggleArrayValue(
+                "borrowerTypes",
+                borrower
+              )
+            }
+          />
+          {" "}
+          {borrower}
+        </label>
+      ))}
+    </div>
+)}
         {step === 5 && (
           <div style={cardStyle}>
             <h2>
