@@ -485,6 +485,59 @@ const toggleArrayValue = (
     </div>
 )}
 
+
+{step === 6 &&
+  form.category !==
+    "Estate Agent" && (
+  <div style={cardStyle}>
+    <h2>
+      Choose Plan
+    </h2>
+
+    <label style={labelStyle}>
+      <input
+        type="radio"
+        name="plan"
+        onChange={() =>
+          updateField(
+            "plan",
+            "free"
+          )
+        }
+      />
+      Free
+    </label>
+
+    <label style={labelStyle}>
+      <input
+        type="radio"
+        name="plan"
+        onChange={() =>
+          updateField(
+            "plan",
+            "professional"
+          )
+        }
+      />
+      Professional £9.99
+    </label>
+
+    <label style={labelStyle}>
+      <input
+        type="radio"
+        name="plan"
+        onChange={() =>
+          updateField(
+            "plan",
+            "premium"
+          )
+        }
+      />
+      Premium £49.99
+    </label>
+  </div>
+)}
+
 {step === 5 &&
   form.category ===
     "Funding Partner" && (
@@ -546,55 +599,6 @@ const toggleArrayValue = (
   </div>
 )}
 
-{step === 6 && (
-  <div style={cardStyle}>
-    <h2>
-      Choose Plan
-    </h2>
-
-    <label style={labelStyle}>
-      <input
-        type="radio"
-        name="plan"
-        onChange={() =>
-          updateField(
-            "plan",
-            "free"
-          )
-        }
-      />
-      Free
-    </label>
-
-    <label style={labelStyle}>
-      <input
-        type="radio"
-        name="plan"
-        onChange={() =>
-          updateField(
-            "plan",
-            "professional"
-          )
-        }
-      />
-      Professional £9.99
-    </label>
-
-    <label style={labelStyle}>
-      <input
-        type="radio"
-        name="plan"
-        onChange={() =>
-          updateField(
-            "plan",
-            "premium"
-          )
-        }
-      />
-      Premium £29.99
-    </label>
-  </div>
-)}
         {step === 7 && (
           <div style={cardStyle}>
             <h2>
