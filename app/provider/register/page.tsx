@@ -52,11 +52,43 @@ export default function ProviderRegistrationPage() {
   return (
     <main style={mainStyle}>
       <div style={containerStyle}>
-        <h1>Join Funder</h1>
 
-        <p>
-          Step {step} of 6
-        </p>
+<h1
+  style={{
+    marginBottom: "10px",
+  }}
+>
+  Join Funder
+</h1>
+
+<p
+  style={{
+    color: "#94a3b8",
+    marginBottom: "12px",
+  }}
+>
+  Step {step} of 6
+</p>
+
+<div
+  style={{
+    width: "100%",
+    height: "10px",
+    background: "#1e293b",
+    borderRadius: "999px",
+    marginBottom: "24px",
+    overflow: "hidden",
+  }}
+>
+  <div
+    style={{
+      width: `${(step / 6) * 100}%`,
+      height: "100%",
+      background: "#16a34a",
+      transition: "0.3s",
+    }}
+  />
+</div>
 
         {step === 1 && (
           <div style={cardStyle}>
@@ -262,7 +294,7 @@ export default function ProviderRegistrationPage() {
                     )
                   }
                 />
-                Premium £49.99
+                Premium £29.99
               </label>
             </div>
           )}
@@ -399,6 +431,7 @@ export default function ProviderRegistrationPage() {
             display: "flex",
             gap: "12px",
             marginTop: "20px",
+            flexWrap: "wrap"
           }}
         >
           {step > 1 && (
@@ -444,23 +477,26 @@ const mainStyle = {
 const containerStyle = {
   maxWidth: "900px",
   margin: "0 auto",
+  width: "100%",
 };
-
 const cardStyle = {
   background: "#111827",
   border: "1px solid #334155",
   borderRadius: "16px",
   padding: "24px",
+  marginBottom: "20px",
 };
 
 const inputStyle = {
   width: "100%",
+  minHeight: "48px",
   padding: "12px",
   marginBottom: "12px",
-  borderRadius: "8px",
+  borderRadius: "10px",
   border: "1px solid #475569",
   background: "#1e293b",
   color: "#fff",
+  fontSize: "16px",
 };
 
 const labelStyle = {
@@ -469,6 +505,8 @@ const labelStyle = {
 };
 
 const buttonStyle = {
+  flex: 1,
+  minHeight: "50px",
   padding: "12px 18px",
   borderRadius: "10px",
   border: "none",
