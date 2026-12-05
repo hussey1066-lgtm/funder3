@@ -3,15 +3,23 @@
 import { useState } from "react";
 
 export default function ProviderRegistrationPage() {
+  const [step, setStep] = useState(1);
+
   const [form, setForm] = useState({
     category: "",
+
     businessName: "",
     tradingName: "",
     companyNumber: "",
     website: "",
+
     contactName: "",
     email: "",
     phone: "",
+
+    plan: "",
+    feedType: "",
+
     terms: false,
     privacy: false,
     authority: false,
@@ -27,18 +35,13 @@ export default function ProviderRegistrationPage() {
     }));
   };
 
-  const submitForm = () => {
-    if (
-      !form.terms ||
-      !form.privacy ||
-      !form.authority
-    ) {
-      alert(
-        "Please accept all consent options."
-      );
-      return;
-    }
+  const next = () =>
+    setStep((prev) => prev + 1);
 
+  const back = () =>
+    setStep((prev) => prev - 1);
+
+  const submit = () => {
     console.log(form);
 
     alert(
@@ -51,200 +54,380 @@ export default function ProviderRegistrationPage() {
       <div style={containerStyle}>
         <h1>Join Funder</h1>
 
-        <div style={cardStyle}>
-          <h2>Category</h2>
+        <p>
+          Step {step} of 6
+        </p>
 
-          <select
-            style={inputStyle}
-            value={form.category}
-            onChange={(e) =>
-              updateField(
-                "category",
-                e.target.value
-              )
-            }
-          >
-            <option value="">
-              Select Category
-            </option>
+        {step === 1 && (
+          <div style={cardStyle}>
+            <h2>
+              Choose Category
+            </h2>
 
-            <option>
-              Funding Partner
-            </option>
-
-            <option>
-              Solicitor
-            </option>
-
-            <option>
-              Surveyor
-            </option>
-
-            <option>
-              Accountant
-            </option>
-
-            <option>
-              Insurance Broker
-            </option>
-
-            <option>
-              Property Professional
-            </option>
-
-            <option>
-              Estate Agent
-            </option>
-          </select>
-        </div>
-
-        <div style={cardStyle}>
-          <h2>Business Details</h2>
-
-          <input
-            style={inputStyle}
-            placeholder="Business Name"
-            value={form.businessName}
-            onChange={(e) =>
-              updateField(
-                "businessName",
-                e.target.value
-              )
-            }
-          />
-
-          <input
-            style={inputStyle}
-            placeholder="Trading Name"
-            value={form.tradingName}
-            onChange={(e) =>
-              updateField(
-                "tradingName",
-                e.target.value
-              )
-            }
-          />
-
-          <input
-            style={inputStyle}
-            placeholder="Company Number"
-            value={form.companyNumber}
-            onChange={(e) =>
-              updateField(
-                "companyNumber",
-                e.target.value
-              )
-            }
-          />
-
-          <input
-            style={inputStyle}
-            placeholder="Website"
-            value={form.website}
-            onChange={(e) =>
-              updateField(
-                "website",
-                e.target.value
-              )
-            }
-          />
-        </div>
-
-        <div style={cardStyle}>
-          <h2>Contact Details</h2>
-
-          <input
-            style={inputStyle}
-            placeholder="Contact Name"
-            value={form.contactName}
-            onChange={(e) =>
-              updateField(
-                "contactName",
-                e.target.value
-              )
-            }
-          />
-
-          <input
-            style={inputStyle}
-            placeholder="Email"
-            value={form.email}
-            onChange={(e) =>
-              updateField(
-                "email",
-                e.target.value
-              )
-            }
-          />
-
-          <input
-            style={inputStyle}
-            placeholder="Phone"
-            value={form.phone}
-            onChange={(e) =>
-              updateField(
-                "phone",
-                e.target.value
-              )
-            }
-          />
-        </div>
-
-        <div style={cardStyle}>
-          <h2>Consent</h2>
-
-          <label style={labelStyle}>
-            <input
-              type="checkbox"
-              checked={form.terms}
+            <select
+              style={inputStyle}
+              value={form.category}
               onChange={(e) =>
                 updateField(
-                  "terms",
-                  e.target.checked
+                  "category",
+                  e.target.value
+                )
+              }
+            >
+              <option value="">
+                Select Category
+              </option>
+
+              <option>
+                Funding Partner
+              </option>
+
+              <option>
+                Solicitor
+              </option>
+
+              <option>
+                Surveyor
+              </option>
+
+              <option>
+                Accountant
+              </option>
+
+              <option>
+                Insurance Broker
+              </option>
+
+              <option>
+                Property Professional
+              </option>
+
+              <option>
+                Estate Agent
+              </option>
+            </select>
+          </div>
+        )}
+
+        {step === 2 && (
+          <div style={cardStyle}>
+            <h2>
+              Business Details
+            </h2>
+
+            <input
+              style={inputStyle}
+              placeholder="Business Name"
+              value={form.businessName}
+              onChange={(e) =>
+                updateField(
+                  "businessName",
+                  e.target.value
                 )
               }
             />
-            I agree to the Terms &
-            Conditions
-          </label>
 
-          <label style={labelStyle}>
             <input
-              type="checkbox"
-              checked={form.privacy}
+              style={inputStyle}
+              placeholder="Trading Name"
+              value={form.tradingName}
               onChange={(e) =>
                 updateField(
-                  "privacy",
-                  e.target.checked
+                  "tradingName",
+                  e.target.value
                 )
               }
             />
-            I agree to the Privacy
-            Policy
-          </label>
 
-          <label style={labelStyle}>
             <input
-              type="checkbox"
-              checked={form.authority}
+              style={inputStyle}
+              placeholder="Company Number"
+              value={form.companyNumber}
               onChange={(e) =>
                 updateField(
-                  "authority",
-                  e.target.checked
+                  "companyNumber",
+                  e.target.value
                 )
               }
             />
-            I confirm I am authorised
-            to represent this business
-          </label>
-        </div>
 
-        <button
-          style={buttonStyle}
-          onClick={submitForm}
+            <input
+              style={inputStyle}
+              placeholder="Website"
+              value={form.website}
+              onChange={(e) =>
+                updateField(
+                  "website",
+                  e.target.value
+                )
+              }
+            />
+          </div>
+        )}
+
+        {step === 3 && (
+          <div style={cardStyle}>
+            <h2>
+              Contact Details
+            </h2>
+
+            <input
+              style={inputStyle}
+              placeholder="Contact Name"
+              value={form.contactName}
+              onChange={(e) =>
+                updateField(
+                  "contactName",
+                  e.target.value
+                )
+              }
+            />
+
+            <input
+              style={inputStyle}
+              placeholder="Email"
+              value={form.email}
+              onChange={(e) =>
+                updateField(
+                  "email",
+                  e.target.value
+                )
+              }
+            />
+
+            <input
+              style={inputStyle}
+              placeholder="Phone"
+              value={form.phone}
+              onChange={(e) =>
+                updateField(
+                  "phone",
+                  e.target.value
+                )
+              }
+            />
+          </div>
+        )}
+
+        {step === 4 &&
+          form.category !==
+            "Estate Agent" && (
+            <div style={cardStyle}>
+              <h2>
+                Choose Plan
+              </h2>
+
+              <label
+                style={labelStyle}
+              >
+                <input
+                  type="radio"
+                  name="plan"
+                  onChange={() =>
+                    updateField(
+                      "plan",
+                      "free"
+                    )
+                  }
+                />
+                Free
+              </label>
+
+              <label
+                style={labelStyle}
+              >
+                <input
+                  type="radio"
+                  name="plan"
+                  onChange={() =>
+                    updateField(
+                      "plan",
+                      "professional"
+                    )
+                  }
+                />
+                Professional £9.99
+              </label>
+
+              <label
+                style={labelStyle}
+              >
+                <input
+                  type="radio"
+                  name="plan"
+                  onChange={() =>
+                    updateField(
+                      "plan",
+                      "premium"
+                    )
+                  }
+                />
+                Premium £49.99
+              </label>
+            </div>
+          )}
+
+        {step === 4 &&
+          form.category ===
+            "Estate Agent" && (
+            <div style={cardStyle}>
+              <h2>
+                Feed Provider
+              </h2>
+
+              <select
+                style={inputStyle}
+                value={form.feedType}
+                onChange={(e) =>
+                  updateField(
+                    "feedType",
+                    e.target.value
+                  )
+                }
+              >
+                <option value="">
+                  Select Feed
+                </option>
+
+                <option>
+                  Reapit
+                </option>
+
+                <option>
+                  Jupix
+                </option>
+
+                <option>
+                  Street
+                </option>
+
+                <option>
+                  Dezrez
+                </option>
+
+                <option>
+                  Expert Agent
+                </option>
+
+                <option>
+                  Custom API
+                </option>
+              </select>
+            </div>
+          )}
+
+        {step === 5 && (
+          <div style={cardStyle}>
+            <h2>
+              Consent
+            </h2>
+
+            <label
+              style={labelStyle}
+            >
+              <input
+                type="checkbox"
+                checked={form.terms}
+                onChange={(e) =>
+                  updateField(
+                    "terms",
+                    e.target.checked
+                  )
+                }
+              />
+              Accept Terms
+            </label>
+
+            <label
+              style={labelStyle}
+            >
+              <input
+                type="checkbox"
+                checked={form.privacy}
+                onChange={(e) =>
+                  updateField(
+                    "privacy",
+                    e.target.checked
+                  )
+                }
+              />
+              Accept Privacy Policy
+            </label>
+
+            <label
+              style={labelStyle}
+            >
+              <input
+                type="checkbox"
+                checked={form.authority}
+                onChange={(e) =>
+                  updateField(
+                    "authority",
+                    e.target.checked
+                  )
+                }
+              />
+              Authorised
+              Representative
+            </label>
+          </div>
+        )}
+
+        {step === 6 && (
+          <div style={cardStyle}>
+            <h2>
+              Review
+            </h2>
+
+            <pre
+              style={{
+                whiteSpace:
+                  "pre-wrap",
+              }}
+            >
+              {JSON.stringify(
+                form,
+                null,
+                2
+              )}
+            </pre>
+          </div>
+        )}
+
+        <div
+          style={{
+            display: "flex",
+            gap: "12px",
+            marginTop: "20px",
+          }}
         >
-          Register Business
-        </button>
+          {step > 1 && (
+            <button
+              style={buttonStyle}
+              onClick={back}
+            >
+              Back
+            </button>
+          )}
+
+          {step < 6 && (
+            <button
+              style={buttonStyle}
+              onClick={next}
+            >
+              Continue
+            </button>
+          )}
+
+          {step === 6 && (
+            <button
+              style={buttonStyle}
+              onClick={submit}
+            >
+              Submit
+            </button>
+          )}
+        </div>
       </div>
     </main>
   );
@@ -268,7 +451,6 @@ const cardStyle = {
   border: "1px solid #334155",
   borderRadius: "16px",
   padding: "24px",
-  marginBottom: "20px",
 };
 
 const inputStyle = {
@@ -287,8 +469,7 @@ const labelStyle = {
 };
 
 const buttonStyle = {
-  width: "100%",
-  padding: "14px",
+  padding: "12px 18px",
   borderRadius: "10px",
   border: "none",
   background: "#16a34a",
