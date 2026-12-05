@@ -22,10 +22,15 @@ const [form, setForm] = useState({
   products: [] as string[],
   borrowerTypes: [] as string[],
 
-  minimumLoan: "",
-  maximumLoan: "",
-  maxLTV: "",
-  coverage: "",
+minimumLoan: "",
+maximumLoan: "",
+maxLTV: "",
+coverage: "",
+
+headline: "",
+summary: "",
+websiteUrl: "",
+linkedinUrl: "",
 
   terms: false,
   privacy: false,
@@ -94,7 +99,7 @@ const toggleArrayValue = (
     marginBottom: "12px",
   }}
 >
-  Step {step} of 6
+  Step {step} of 8
 </p>
 
 <div
@@ -109,7 +114,7 @@ const toggleArrayValue = (
 >
   <div
     style={{
-      width: `${(step / 6) * 100}%`,
+      width: `${(step / 8) * 100}%`,
       height: "100%",
       background: "#16a34a",
       transition: "0.3s",
@@ -479,7 +484,118 @@ const toggleArrayValue = (
       ))}
     </div>
 )}
-        {step === 5 && (
+
+{step === 5 &&
+  form.category ===
+    "Funding Partner" && (
+  <div style={cardStyle}>
+    <h2>
+      Profile & Branding
+    </h2>
+
+    <input
+      style={inputStyle}
+      placeholder="Headline"
+      value={form.headline}
+      onChange={(e) =>
+        updateField(
+          "headline",
+          e.target.value
+        )
+      }
+    />
+
+    <textarea
+      style={{
+        ...inputStyle,
+        minHeight: "120px",
+      }}
+      placeholder="Company Summary"
+      value={form.summary}
+      onChange={(e) =>
+        updateField(
+          "summary",
+          e.target.value
+        )
+      }
+    />
+
+    <input
+      style={inputStyle}
+      placeholder="Website URL"
+      value={form.websiteUrl}
+      onChange={(e) =>
+        updateField(
+          "websiteUrl",
+          e.target.value
+        )
+      }
+    />
+
+    <input
+      style={inputStyle}
+      placeholder="LinkedIn URL"
+      value={form.linkedinUrl}
+      onChange={(e) =>
+        updateField(
+          "linkedinUrl",
+          e.target.value
+        )
+      }
+    />
+  </div>
+)}
+
+{step === 6 && (
+  <div style={cardStyle}>
+    <h2>
+      Choose Plan
+    </h2>
+
+    <label style={labelStyle}>
+      <input
+        type="radio"
+        name="plan"
+        onChange={() =>
+          updateField(
+            "plan",
+            "free"
+          )
+        }
+      />
+      Free
+    </label>
+
+    <label style={labelStyle}>
+      <input
+        type="radio"
+        name="plan"
+        onChange={() =>
+          updateField(
+            "plan",
+            "professional"
+          )
+        }
+      />
+      Professional £9.99
+    </label>
+
+    <label style={labelStyle}>
+      <input
+        type="radio"
+        name="plan"
+        onChange={() =>
+          updateField(
+            "plan",
+            "premium"
+          )
+        }
+      />
+      Premium £29.99
+    </label>
+  </div>
+)}
+        {step === 7 && (
           <div style={cardStyle}>
             <h2>
               Consent
@@ -536,7 +652,7 @@ const toggleArrayValue = (
           </div>
         )}
 
-        {step === 6 && (
+        {step === 8 && (
           <div style={cardStyle}>
             <h2>
               Review
@@ -574,7 +690,7 @@ const toggleArrayValue = (
             </button>
           )}
 
-          {step < 6 && (
+          {step < 8 && (
             <button
               style={buttonStyle}
               onClick={next}
@@ -583,7 +699,7 @@ const toggleArrayValue = (
             </button>
           )}
 
-          {step === 6 && (
+          {step === 8 && (
             <button
               style={buttonStyle}
               onClick={submit}
