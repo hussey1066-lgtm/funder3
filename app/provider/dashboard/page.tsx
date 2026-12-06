@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function ProviderDashboardPage() {
   return (
     <main
@@ -22,12 +24,49 @@ export default function ProviderDashboardPage() {
         <p
           style={{
             color: "#94a3b8",
-            marginBottom: "30px",
+            marginBottom: "24px",
           }}
         >
           Manage your profile, leads,
           matching and subscription.
         </p>
+
+        <div
+          style={{
+            display: "flex",
+            gap: "12px",
+            flexWrap: "wrap",
+            marginBottom: "24px",
+          }}
+        >
+          <Link
+            href="/provider/profile"
+            style={{
+              background: "#1d4ed8",
+              color: "#fff",
+              padding: "12px 16px",
+              borderRadius: "10px",
+              textDecoration: "none",
+              fontWeight: 600,
+            }}
+          >
+            View Profile
+          </Link>
+
+          <Link
+            href="/provider/leads"
+            style={{
+              background: "#16a34a",
+              color: "#fff",
+              padding: "12px 16px",
+              borderRadius: "10px",
+              textDecoration: "none",
+              fontWeight: 600,
+            }}
+          >
+            View Leads
+          </Link>
+        </div>
 
         <div
           style={{
@@ -37,20 +76,36 @@ export default function ProviderDashboardPage() {
             gap: "20px",
           }}
         >
-          <DashboardCard
-            title="Profile"
-            value="Complete"
-          />
+          <Link
+            href="/provider/profile"
+            style={{
+              textDecoration: "none",
+              color: "inherit",
+            }}
+          >
+            <DashboardCard
+              title="Profile"
+              value="Complete"
+            />
+          </Link>
 
           <DashboardCard
             title="Plan"
             value="Professional £9.99"
           />
 
-          <DashboardCard
-            title="Leads"
-            value="0"
-          />
+          <Link
+            href="/provider/leads"
+            style={{
+              textDecoration: "none",
+              color: "inherit",
+            }}
+          >
+            <DashboardCard
+              title="Leads"
+              value="3"
+            />
+          </Link>
 
           <DashboardCard
             title="Matches"
@@ -83,10 +138,10 @@ function DashboardCard({
     <div
       style={{
         background: "#111827",
-        border:
-          "1px solid #334155",
+        border: "1px solid #334155",
         borderRadius: "16px",
         padding: "24px",
+        cursor: "pointer",
       }}
     >
       <div
