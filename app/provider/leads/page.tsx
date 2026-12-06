@@ -81,12 +81,14 @@ export default function ProviderLeadsPage() {
           />
         </div>
 
-        <div
-          style={{
-            display: "grid",
-            gap: "16px",
-          }}
-        >
+<div
+  style={{
+    display: "grid",
+    gridTemplateColumns:
+     "repeat(auto-fit,minmax(450px,1fr))",
+    gap: "16px",
+  }}
+>
           {leads.map((lead) => (
             <div
               key={lead.id}
