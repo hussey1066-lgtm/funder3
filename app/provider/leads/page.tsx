@@ -85,69 +85,104 @@ export default function ProviderLeadsPage() {
   style={{
     display: "grid",
     gridTemplateColumns:
-     "repeat(auto-fit,minmax(450px,1fr))",
+      "repeat(auto-fit,minmax(450px,1fr))",
     gap: "16px",
   }}
 >
-          {leads.map((lead) => (
-            <div
-              key={lead.id}
-              style={{
-                background: "#111827",
-                border:
-                  "1px solid #334155",
-                borderRadius: "16px",
-                padding: "20px",
-              }}
-            >
-              <h3
-                style={{
-                  marginTop: 0,
-                }}
-              >
-                {lead.name}
-              </h3>
+  {leads.map((lead) => (
+    <div
+      key={lead.id}
+      style={{
+        background: "#111827",
+        border: "1px solid #334155",
+        borderRadius: "16px",
+        padding: "20px",
+        display: "flex",
+        flexDirection: "column",
+        gap: "12px",
+      }}
+    >
+      <div>
+        <h3
+          style={{
+            margin: 0,
+            marginBottom: "8px",
+          }}
+        >
+          {lead.name}
+        </h3>
 
-              <p>
-                <strong>
-                  Funding Required:
-                </strong>{" "}
-                {lead.loan}
-              </p>
-
-              <p>
-                <strong>
-                  Purpose:
-                </strong>{" "}
-                {lead.purpose}
-              </p>
-
-              <p>
-                <strong>
-                  Status:
-                </strong>{" "}
-                {lead.status}
-              </p>
-
-              <button
-                style={{
-                  background:
-                    "#16a34a",
-                  border: "none",
-                  color: "#fff",
-                  padding:
-                    "10px 16px",
-                  borderRadius:
-                    "10px",
-                  cursor: "pointer",
-                  fontWeight: 600,
-                }}
-              >
-                View Lead
-              </button>
-            </div>
-          ))}
+        <div
+          style={{
+            color: "#94a3b8",
+            fontSize: "14px",
+          }}
+        >
+          Funding Required
         </div>
+
+        <div
+          style={{
+            fontWeight: 700,
+            marginBottom: "12px",
+          }}
+        >
+          {lead.loan}
+        </div>
+
+        <div
+          style={{
+            color: "#94a3b8",
+            fontSize: "14px",
+          }}
+        >
+          Purpose
+        </div>
+
+        <div
+          style={{
+            marginBottom: "12px",
+          }}
+        >
+          {lead.purpose}
+        </div>
+
+        <div
+          style={{
+            display: "inline-block",
+            padding: "6px 12px",
+            borderRadius: "999px",
+            background:
+              lead.status === "New"
+                ? "#166534"
+                : lead.status === "In Progress"
+                ? "#92400e"
+                : "#1d4ed8",
+            fontSize: "13px",
+            fontWeight: 600,
+          }}
+        >
+          {lead.status}
+        </div>
+      </div>
+
+      <button
+        style={{
+          width: "100%",
+          height: "48px",
+          background: "#16a34a",
+          border: "none",
+          borderRadius: "12px",
+          color: "#fff",
+          fontWeight: 700,
+          cursor: "pointer",
+        }}
+      >
+        View Lead
+      </button>
+    </div>
+  ))}
+</div>
       </div>
     </main>
   );
