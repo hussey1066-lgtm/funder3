@@ -66,6 +66,20 @@ export default function ProviderDashboardPage() {
           >
             View Leads
           </Link>
+
+          <Link
+            href="/provider/billing"
+            style={{
+              background: "#f59e0b",
+              color: "#000",
+              padding: "12px 16px",
+              borderRadius: "10px",
+              textDecoration: "none",
+              fontWeight: 600,
+            }}
+          >
+            Billing
+          </Link>
         </div>
 
         <div
@@ -112,10 +126,18 @@ export default function ProviderDashboardPage() {
             value="0"
           />
 
-          <DashboardCard
-            title="Billing"
-            value="Active"
-          />
+          <Link
+            href="/provider/billing"
+            style={{
+              textDecoration: "none",
+              color: "inherit",
+            }}
+          >
+            <DashboardCard
+              title="Billing"
+              value="Active"
+            />
+          </Link>
 
           <DashboardCard
             title="Applications"
