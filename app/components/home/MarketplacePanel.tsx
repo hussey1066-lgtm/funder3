@@ -69,7 +69,7 @@ export default function MarketplacePanel({
     <button
       style={buttonStyle}
       onClick={() =>
-        router.push("/andy/funding-partner")
+      router.push("/provider/register")
       }
     >
       Become A Funding Partner
