@@ -73,14 +73,12 @@ const toggleArrayValue = (
   const back = () =>
     setStep((prev) => prev - 1);
 
-  const submit = () => {
-    console.log(form);
+const submit = () => {
+  console.log(form);
 
-    alert(
-      "Provider registration submitted."
-    );
-  };
-
+  window.location.href =
+    "/provider/dashboard";
+};
   return (
     <main style={mainStyle}>
       <div style={containerStyle}>
@@ -533,7 +531,7 @@ const toggleArrayValue = (
           )
         }
       />
-      Premium £49.99
+      Premium £29.99
     </label>
   </div>
 )}
